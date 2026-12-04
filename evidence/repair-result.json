@@ -1,0 +1,2449 @@
+{
+  "基线": {
+    "批次": "aafbd0befd72",
+    "条件": "plain",
+    "计分题": 979,
+    "通过": 903,
+    "失分": 76,
+    "逐题成绩来源": "cosql/reports/formal/912b51723212/模型编排/aafbd0befd72/原库评分/全量/逐题.csv",
+    "逐题成绩SHA256": "4753a235785fe3d323d82035d710bc9c85923ff98c80cb699aca1d16646f1e88",
+    "参考SHA256": "b1844fc0f2dec710c10ff4c39a5128fdd72bc2df98410dcd51b14e0a315e2194"
+  },
+  "口径": "按已知失分题替换。回执须匹配同一原库和截至本轮的实际用户消息，包括补充。旧回执的助手答复由其原运行产生。该成绩用于逐题回放。",
+  "只用专项回执": {
+    "替换": 35,
+    "通过": 938,
+    "失分": 41
+  },
+  "合并其他历史回执后": {
+    "替换": 56,
+    "通过": 959,
+    "失分": 20,
+    "其余失分": [
+      "dev3_turn3",
+      "dev17_turn3",
+      "dev36_turn3",
+      "dev36_turn4",
+      "dev47_turn4",
+      "dev52_turn3",
+      "dev64_turn3",
+      "dev110_turn4",
+      "dev114_turn3",
+      "dev124_turn3",
+      "dev134_turn4",
+      "dev135_turn4",
+      "dev135_turn5",
+      "dev161_turn2",
+      "dev204_turn3",
+      "dev229_turn3",
+      "dev248_turn2",
+      "dev252_turn5",
+      "dev264_turn5",
+      "dev287_turn2"
+    ]
+  },
+  "同输入且有SQL回执的原错题数": 58,
+  "原库复放候选数": 113,
+  "模型请求": 0,
+  "逐题替换证据": [
+    {
+      "题号": "dev3_turn3",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "For that student, list his last name followed by his current address fields.",
+      "基线交付SQL": "SELECT s.last_name, a.* FROM Students AS s LEFT JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE s.cell_mobile_number = '09700166582'",
+      "用户前缀SHA256": "1a17dcf94ea176b709a1ab7e0e9bfdcf3b69ebc850630d367d3402fa677a6a4d",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev16_turn2",
+      "数据库": "car_1",
+      "用户原问": "Okay, now can you list the number of countries belonging to each continent, including the continent id as well?",
+      "基线交付SQL": "SELECT c.ContId AS continent_id, COUNT(k.CountryId) AS country_count FROM continents AS c LEFT JOIN countries AS k ON k.Continent = c.ContId GROUP BY c.ContId ORDER BY c.ContId",
+      "用户前缀SHA256": "b30a873451d41c70fcc974c169a75a894df6847bddc04bfae5580146528d8f35",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT ct.ContId, ct.Continent, COUNT(c.CountryId) AS CountryCount FROM continents ct LEFT JOIN countries c ON c.Continent = ct.ContId GROUP BY ct.ContId, ct.Continent ORDER BY ct.ContId",
+        "交付行数": 5,
+        "交付整表SHA256": "a4f708921764bbcff19994a6a5fbd6bb265dc389815369263e67284d5b895040"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev17_turn1",
+      "数据库": "car_1",
+      "用户原问": "which models are lighter than 3500?",
+      "基线交付SQL": "SELECT n.Model FROM car_names AS n JOIN cars_data AS d ON d.Id = n.MakeId WHERE d.Weight < 3500",
+      "用户前缀SHA256": "c807f6e9daa4d882c8bddf0beab62aec5e43fbe5287a46a88f4e2c28127ad698",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev17_turn1.json",
+        "实验": "候选策略版本对照",
+        "条件": "v1",
+        "交付SQL": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+        "交付行数": 29,
+        "交付整表SHA256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev17_turn1.json",
+          "实验": "候选策略版本对照",
+          "条件": "v1",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev17_turn1.json",
+          "实验": "候选策略版本对照",
+          "条件": "v2",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev17_turn1.json",
+          "实验": "候选策略版本对照",
+          "条件": "v3",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_cosql_candidate_pilot_v3/state.sqlite3",
+          "实验": "候选表 v3 试跑",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_cosql_dataset_repairs/实跑抽查/state.sqlite3",
+          "实验": "211 道修订题中的抽查",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev17_turn3",
+      "数据库": "car_1",
+      "用户原问": "what is the name of the id 2?",
+      "基线交付SQL": "SELECT Make AS name FROM car_names WHERE MakeId = 2",
+      "用户前缀SHA256": "e0fcdbac032a7775ab49fe14ec9c76eda1e3ad87388ea5ef81df5d8173544a92",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 5
+    },
+    {
+      "题号": "dev28_turn1",
+      "数据库": "flight_2",
+      "用户原问": "how many flights are landing in the city of aberdeen or abilene",
+      "基线交付SQL": "SELECT COUNT(*) AS flight_count FROM flights AS f JOIN airports AS a ON f.DestAirport = a.AirportCode WHERE a.City COLLATE NOCASE IN ('Aberdeen', 'Abilene')",
+      "用户前缀SHA256": "c4609a2e7bda0be4204bb3232dfdb728d41c675854f82d653264e5dcfb376937",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev28_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · a1bc3c5a8f31542aa18202753e2a422d",
+        "交付SQL": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND LOWER(TRIM(a.City)) IN ('aberdeen','abilene'))",
+        "交付行数": 1,
+        "交付整表SHA256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev28_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · a1bc3c5a8f31542aa18202753e2a422d",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev28_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev30_turn2",
+      "数据库": "tvshow",
+      "用户原问": "What are their original air dates?",
+      "基线交付SQL": "SELECT Original_air_date FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+      "用户前缀SHA256": "c9cf8560671a468cb77921e7d2623dd50f6e6f1e33e32999024103e75d7583b5",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev30_turn2.json",
+        "实验": "专项引用的续问版本对照",
+        "条件": "存值版",
+        "交付SQL": "SELECT Title, Original_air_date FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+        "交付行数": 8,
+        "交付整表SHA256": "e1b284ef1bad94cb8052a5547e4ac579ccf61d126fe646234ef2481d67767a25"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev30_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev30_turn3",
+      "数据库": "tvshow",
+      "用户原问": "Who are the writers of these cartoons?",
+      "基线交付SQL": "SELECT Written_by FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+      "用户前缀SHA256": "71d75a9fd2c0cdb7785f9412dd82fab9c49acba49a24bd6c87895d37b9b9c1b3",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev30_turn3.json",
+        "实验": "专项引用的续问版本对照",
+        "条件": "存值版",
+        "交付SQL": "SELECT Title, Written_by FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+        "交付行数": 8,
+        "交付整表SHA256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev30_turn3.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev36_turn3",
+      "数据库": "flight_2",
+      "用户原问": "Where is flight 28 going to?",
+      "基线交付SQL": "SELECT a.City FROM flights f JOIN airports a ON f.DestAirport = a.AirportCode WHERE f.Airline = 1 AND f.FlightNo = 28;",
+      "用户前缀SHA256": "967f88cf5a4f7698101df7cbf3b6e8cf9ea7934f931e87544adda2fbe206f905",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 4
+    },
+    {
+      "题号": "dev36_turn4",
+      "数据库": "flight_2",
+      "用户原问": "What about flight 29?",
+      "基线交付SQL": "SELECT a.City FROM flights f JOIN airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) WHERE f.FlightNo = 29 AND f.Airline = 1;",
+      "用户前缀SHA256": "665a9c34ab3253f98f8997b932636371b998938403f0948d71dd2ad1b5249c9c",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 3
+    },
+    {
+      "题号": "dev37_turn1",
+      "数据库": "wta_1",
+      "用户原问": "hi, what are the names of the players?",
+      "基线交付SQL": "SELECT TRIM(COALESCE(first_name, '') || ' ' || COALESCE(last_name, '')) AS player_name FROM players",
+      "用户前缀SHA256": "9ed022e92f4b558c96c3cfc9b9565f93776d9ac56a26f36eb4caebe74e97e6c2",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT first_name, last_name FROM players",
+        "交付行数": 20662,
+        "交付整表SHA256": "f1a3f1702ac9d2b6cd8274ed46ca42824d337550b5f14250346478358a94c82c"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev38_turn1",
+      "数据库": "flight_2",
+      "用户原问": "How many United Airlines flights go to the city called Aberdeen?",
+      "基线交付SQL": "SELECT COUNT(*) AS flight_count FROM flights AS f JOIN airlines AS a ON f.Airline = a.uid JOIN airports AS p ON f.DestAirport = p.AirportCode WHERE a.Airline = 'United Airlines' AND p.City = 'Aberdeen'",
+      "用户前缀SHA256": "7201e44893aa8234fdf7048fecf3301c2f6ec66e1e8d2a20ac675c44cd9a4a91",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 082dcc56f85952069aad08b1d1547d92",
+        "交付SQL": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE TRIM(a.Airline)='United Airlines' AND TRIM(p.City)='Aberdeen'",
+        "交付行数": 1,
+        "交付整表SHA256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 082dcc56f85952069aad08b1d1547d92",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev38_turn2",
+      "数据库": "flight_2",
+      "用户原问": "What other cities does United Airlines go to?",
+      "基线交付SQL": "SELECT DISTINCT p.City FROM flights AS f JOIN airlines AS a ON f.Airline = a.uid JOIN airports AS p ON f.DestAirport = p.AirportCode WHERE a.Airline = 'United Airlines' AND p.City <> 'Aberdeen' ORDER BY p.City",
+      "用户前缀SHA256": "a0280765ae42bcfcfce9227e437a34637296a860c6891e5b675eefeb55c90558",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn2.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 082dcc56f85952069aad08b1d1547d92",
+        "交付SQL": "SELECT DISTINCT TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE TRIM(a.Airline)='United Airlines' AND TRIM(p.City)<>'Aberdeen' ORDER BY city",
+        "交付行数": 53,
+        "交付整表SHA256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 082dcc56f85952069aad08b1d1547d92",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev42_turn1",
+      "数据库": "pets_1",
+      "用户原问": "Can you show me a list of all of the students IDs for students who have dogs as their pet type?",
+      "基线交付SQL": "SELECT h.StuID FROM Has_Pet AS h JOIN Pets AS p ON p.PetID = h.PetID WHERE p.PetType = 'dog';",
+      "用户前缀SHA256": "3702ec82eca59a83c99960b9ea4d9620368e53fce6fe533345d1b5018ca09920",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT s.StuID FROM Student s WHERE EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND p.PetType = 'dog') ORDER BY s.StuID",
+        "交付行数": 1,
+        "交付整表SHA256": "ac3adf33337d2683cff4f1bf4be3435a267724de765b5bd44ccf161e55b7626f"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev47_turn4",
+      "数据库": "car_1",
+      "用户原问": "For the cars with 4 cylinders, which model has the largest horspower?",
+      "基线交付SQL": "SELECT n.Model FROM cars_data AS d JOIN car_names AS n ON n.MakeId = d.Id WHERE d.Cylinders = 4 AND CAST(d.Horsepower AS REAL) = (SELECT MAX(CAST(Horsepower AS REAL)) FROM cars_data WHERE Cylinders = 4)",
+      "用户前缀SHA256": "9ff070fd90f736c74948160c60b8de55a5741605daa579b3bbfadffc9653c13b",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev52_turn3",
+      "数据库": "flight_2",
+      "用户原问": "how many country name are there",
+      "基线交付SQL": "SELECT COUNT(*) AS country_count FROM (SELECT TRIM(Country) AS country FROM airports WHERE Country IS NOT NULL UNION SELECT TRIM(Country) FROM airlines WHERE Country IS NOT NULL)",
+      "用户前缀SHA256": "3306b9888f520bdb51f9fd3d470e4b3fe66f1123535974aaf02dbafc3e302c80",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev62_turn1",
+      "数据库": "wta_1",
+      "用户原问": "what are the names of the tourneys?",
+      "基线交付SQL": "SELECT tourney_name FROM matches",
+      "用户前缀SHA256": "4f11c4fe893901f5be05e11e19995617a474cd0ff9ce333aea4d50affeb20051",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT DISTINCT tourney_name FROM matches ORDER BY tourney_name",
+        "交付行数": 53,
+        "交付整表SHA256": "7321d54fe4ea56ba73783b09b42fae7160196ba9eacd2e6bb14c112fc5ae7a5c"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev63_turn1",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "How many graduates of the school are there?",
+      "基线交付SQL": "",
+      "用户前缀SHA256": "96a18ca903142519b54d854e709fb6d6ff68b91d103d4c1d19fe39693d609860",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT COUNT(*) AS graduate_count FROM Students WHERE NULLIF(TRIM(date_left), '') IS NOT NULL",
+        "交付行数": 1,
+        "交付整表SHA256": "bc54a496c58cd6946984014c34865e5dcc1443494b29dce0c089e80f4690c9c7"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev64_turn3",
+      "数据库": "flight_2",
+      "用户原问": "Can Show the names of airports which do not have any flight in and out?",
+      "基线交付SQL": "SELECT a.AirportName FROM airports a WHERE NOT EXISTS (SELECT 1 FROM flights f WHERE f.SourceAirport = a.AirportCode OR f.DestAirport = a.AirportCode)",
+      "用户前缀SHA256": "296625bd82935233ba2ce4bf0f7e48fe6ff1fd20e986360b42f82b702b502b51",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev76_turn5",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "For students enrolled in a Bachelor's program, give their first, middle and last names and the summary name of their Bachelor's program.",
+      "基线交付SQL": "SELECT s.first_name, s.middle_name, s.last_name, d.degree_summary_name FROM Students s JOIN Student_Enrolment e ON e.student_id = s.student_id JOIN Degree_Programs d ON d.degree_program_id = e.degree_program_id WHERE d.degree_summary_name = 'Bachelor' ORDER BY s.student_id, e.student_enrolment_id;",
+      "用户前缀SHA256": "27c5557bc3819ec510d886e888ccf8f9bff90e6a133acf6736f48813fcaf4b16",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev76_turn5.json",
+        "实验": "指代与范围筛查",
+        "条件": "候选基线",
+        "交付SQL": "SELECT s.first_name,s.middle_name,s.last_name,d.degree_summary_name FROM Students s JOIN Student_Enrolment e ON e.student_id=s.student_id JOIN Degree_Programs d ON d.degree_program_id=e.degree_program_id WHERE TRIM(d.degree_summary_name)='Bachelor' GROUP BY s.student_id,d.degree_summary_name ORDER BY s.last_name,s.first_name",
+        "交付行数": 5,
+        "交付整表SHA256": "4d6819f2c326ad00e2ae0be3b376f666a965544f4260456c5ed0057ddbe9e856"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev76_turn5.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev78_turn2",
+      "数据库": "course_teach",
+      "用户原问": "Show me the teacher id with the number of courses they teach.",
+      "基线交付SQL": "SELECT t.Teacher_ID, COUNT(c.Course_ID) AS course_count FROM teacher AS t LEFT JOIN course_arrange AS c ON c.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID ORDER BY t.Teacher_ID",
+      "用户前缀SHA256": "7724bfeabeeacf4e3c3c1b3ac6f9a5fdeebf2c90738541daf0a72624290556e1",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev78_turn2.json",
+        "实验": "专项引用的续问版本对照",
+        "条件": "存值版",
+        "交付SQL": "SELECT t.Teacher_ID, COUNT(DISTINCT a.Course_ID) AS course_count FROM teacher AS t JOIN course_arrange AS a ON a.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID",
+        "交付行数": 5,
+        "交付整表SHA256": "54c99aadcb4a983c0dc863f1ccde7875c40a1b60894bfc5e680c88c6571f2e47"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev78_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev85_turn1",
+      "数据库": "museum_visit",
+      "用户原问": "What is the membership level of Gonzalo Higuaín ?",
+      "基线交付SQL": "SELECT Level_of_membership FROM visitor WHERE Name = 'Gonzalo Higuaín';",
+      "用户前缀SHA256": "dd22a9fed332d07036d4bfe39b8d1c9a8107bd4819d2b7585a2ce7de9bd66222",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev85_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 70dc93bd4f1154218477d2dcbb71a4d9",
+        "交付SQL": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+        "交付行数": 1,
+        "交付整表SHA256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev85_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 70dc93bd4f1154218477d2dcbb71a4d9",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev85_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev85_turn1.json",
+          "实验": "专项引用的查值工具对照",
+          "条件": "开",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev89_turn3",
+      "数据库": "cre_Doc_Template_Mgt",
+      "用户原问": "Can you provide me with the template type code for these three Temple ids?",
+      "基线交付SQL": "WITH ids(pos,id) AS (VALUES (1,6),(2,7),(3,10)) SELECT t.Template_Type_Code FROM ids JOIN Templates t ON t.Template_ID=ids.id ORDER BY ids.pos",
+      "用户前缀SHA256": "27bd9fb0ed9955d8ec814d571b7e54b03e44a29fe8b1b0b14273452ffb51d675",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev89_turn3.json",
+        "实验": "专项引用的续问版本对照",
+        "条件": "存值版",
+        "交付SQL": "SELECT Template_ID, Template_Type_Code FROM Templates WHERE Template_ID IN (6, 7, 10) ORDER BY Template_ID",
+        "交付行数": 3,
+        "交付整表SHA256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev89_turn3.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev92_turn2",
+      "数据库": "flight_2",
+      "用户原问": "How many have departing flights?",
+      "基线交付SQL": "SELECT COUNT(*) AS airport_count FROM airports AS a WHERE EXISTS (SELECT 1 FROM flights AS f WHERE f.SourceAirport = a.AirportCode)",
+      "用户前缀SHA256": "0a95e2071ad81beca49082ffc9d36a1f774b8931d59b403d94c00e5a11b03d43",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · c80b178d9a445dda9e95ddf71fccefad",
+        "交付SQL": "SELECT COUNT(*) AS airports_with_departing_flights FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+        "交付行数": 1,
+        "交付整表SHA256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · c80b178d9a445dda9e95ddf71fccefad",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "答后补问",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_answer_first_v2/state.sqlite3",
+          "实验": "先交付再补问",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev92_turn3",
+      "数据库": "flight_2",
+      "用户原问": "How many will arrive in ASY?",
+      "基线交付SQL": "SELECT COUNT(*) FROM flights WHERE DestAirport = 'ASY'",
+      "用户前缀SHA256": "c65c6f3a058a6fb8b43efe2645b3b2e6f0ed98d9dfd1038ae632e8e601fda7a4",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · c80b178d9a445dda9e95ddf71fccefad",
+        "交付SQL": "SELECT COUNT(*) AS arriving_flights FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+        "交付行数": 1,
+        "交付整表SHA256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · c80b178d9a445dda9e95ddf71fccefad",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "答后补问",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_answer_first_v2/state.sqlite3",
+          "实验": "先交付再补问",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev92_turn4",
+      "数据库": "flight_2",
+      "用户原问": "Of those flights arriving in ASY, how many in total depart from either APG or ABR?",
+      "基线交付SQL": "SELECT COUNT(*) FROM flights WHERE DestAirport = 'ASY' AND SourceAirport IN ('APG', 'ABR');",
+      "用户前缀SHA256": "7b4822cd9f68a78974a63283d0aeb3cc9592387e5b4f2551c0412cbb2b96e891",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn4.json",
+        "实验": "指代与范围筛查",
+        "条件": "候选基线",
+        "交付SQL": "SELECT COUNT(*) AS flight_count FROM flights WHERE TRIM(DestAirport) = 'ASY' AND TRIM(SourceAirport) IN ('APG', 'ABR')",
+        "交付行数": 1,
+        "交付整表SHA256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn4.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 2
+    },
+    {
+      "题号": "dev104_turn3",
+      "数据库": "flight_2",
+      "用户原问": "how many of those flights go to airport \"ASY\"?",
+      "基线交付SQL": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE a.Airline = 'United Airlines' AND a.Country = 'USA' AND f.DestAirport = 'ASY';",
+      "用户前缀SHA256": "51049f29b632fb2035ddf57dda5517e7ff42a10fad9aae8369fa725d24456a05",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev104_turn3.json",
+        "实验": "专项引用的存值历史对照",
+        "条件": "存值版",
+        "交付SQL": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY' AND EXISTS (SELECT 1 FROM airports s WHERE TRIM(s.AirportCode)=TRIM(f.SourceAirport) AND TRIM(s.CountryAbbrev)='US') AND EXISTS (SELECT 1 FROM airports d WHERE TRIM(d.AirportCode)=TRIM(f.DestAirport) AND TRIM(d.CountryAbbrev)='US')",
+        "交付行数": 1,
+        "交付整表SHA256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev104_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev108_turn2",
+      "数据库": "cre_Doc_Template_Mgt",
+      "用户原问": "Can you show the number of paragraphs in each document?",
+      "基线交付SQL": "SELECT d.Document_ID, d.Document_Name, COUNT(p.Paragraph_ID) AS Paragraph_Count FROM Documents AS d LEFT JOIN Paragraphs AS p ON p.Document_ID = d.Document_ID GROUP BY d.Document_ID, d.Document_Name ORDER BY d.Document_ID",
+      "用户前缀SHA256": "b6c86e05975e9cdf54220ef6874a7cf10dd387eb046c5ab95411d7440ca3038e",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT d.Document_ID, COUNT(p.Paragraph_ID) AS Paragraph_Count FROM Documents d LEFT JOIN Paragraphs p ON p.Document_ID = d.Document_ID GROUP BY d.Document_ID ORDER BY d.Document_ID",
+        "交付行数": 15,
+        "交付整表SHA256": "ac4ec90865a72ff623080191959de689d43ddfb3965440be27775ec70635844e"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev110_turn4",
+      "数据库": "flight_2",
+      "用户原问": "Okay!  Can you tell me the airport city that has the most flights landing in it?",
+      "基线交付SQL": "SELECT a.City FROM flights f JOIN airports a ON f.DestAirport = a.AirportCode GROUP BY a.City ORDER BY COUNT(*) DESC LIMIT 1",
+      "用户前缀SHA256": "86837c573cb4eac4ab98197f7c9f7462ba215c35e1b78216d4e81cd0a3fddabc",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev111_turn1",
+      "数据库": "flight_2",
+      "用户原问": "How many flights are arriving in the city called Aberdeen?",
+      "基线交付SQL": "SELECT COUNT(*) AS \"How many flights\" FROM flights f JOIN airports a ON f.DestAirport = a.AirportCode WHERE a.City = 'Aberdeen';",
+      "用户前缀SHA256": "cf5c2f5eb130a74c77e304c24c46d4ea37d190770d2b0f9f429bf2afdf9f7312",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · f04cb4d3434e506c995bc30a23b2086c",
+        "交付SQL": "SELECT COUNT(*) AS arriving_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND TRIM(a.City)='Aberdeen')",
+        "交付行数": 1,
+        "交付整表SHA256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · f04cb4d3434e506c995bc30a23b2086c",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev111_turn2",
+      "数据库": "flight_2",
+      "用户原问": "How many flights are there departing Aberdeen?",
+      "基线交付SQL": "SELECT COUNT(*) FROM flights f JOIN airports a ON f.SourceAirport = a.AirportCode WHERE a.City = 'Aberdeen';",
+      "用户前缀SHA256": "5618f901d7aef160d136ce9c007b8d2b9af1f2097a2d4f24c065e78dace948f2",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn2.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · f04cb4d3434e506c995bc30a23b2086c",
+        "交付SQL": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND TRIM(a.City)='Aberdeen')",
+        "交付行数": 1,
+        "交付整表SHA256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · f04cb4d3434e506c995bc30a23b2086c",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev114_turn3",
+      "数据库": "car_1",
+      "用户原问": "What is the full name of the maker that produced the heaviest car in the year 1970?",
+      "基线交付SQL": "SELECT cm.FullName FROM cars_data d JOIN car_names n ON n.MakeId=d.Id JOIN model_list m ON m.Model=n.Model JOIN car_makers cm ON cm.Id=m.Maker WHERE d.Year=1970 AND d.Weight=(SELECT MAX(Weight) FROM cars_data WHERE Year=1970)",
+      "用户前缀SHA256": "55b4afc2ec7975bdd817cbedda00325bf26a8f1010cf846f1a41cd99d407e0fb",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev119_turn1",
+      "数据库": "world_1",
+      "用户原问": "What are the populations of every country in Africa?",
+      "基线交付SQL": "SELECT Population FROM country WHERE Continent = 'Africa'",
+      "用户前缀SHA256": "6f56114d613bab8bd62854ffe7b80fd546adeada4445e73a02e2104d07201d42",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev119_turn1.json",
+        "实验": "历史失分题定向复测",
+        "条件": "v3",
+        "交付SQL": "SELECT Name AS Country, Population FROM country WHERE Continent = 'Africa' ORDER BY Name",
+        "交付行数": 58,
+        "交付整表SHA256": "9ccd68438be6c3e322d9a3349cc5c515e649efa7fe78967f58f972e432aceaf1"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev119_turn1.json",
+          "实验": "历史失分题定向复测",
+          "条件": "v3",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_指代消解任务盘点/抽测/state.sqlite3",
+          "实验": "18 道指代历史错题抽测",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev124_turn3",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "Thank you!  Can you update this list to show the associated semester IDs and semester descriptions?",
+      "基线交付SQL": "SELECT s.semester_id, s.semester_description FROM Semesters AS s WHERE NOT EXISTS (SELECT 1 FROM Student_Enrolment AS e WHERE e.semester_id = s.semester_id)",
+      "用户前缀SHA256": "e95418023000b63a0e1078a5e7c0fb3a2fb67bcdc750289e69209de065ed2333",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev134_turn4",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "what is Timothy Anna Ward's date first registered?",
+      "基线交付SQL": "SELECT date_first_registered FROM Students WHERE first_name = 'Timothy' AND middle_name = 'Anna' AND last_name = 'Ward'",
+      "用户前缀SHA256": "23242654b553eff7414ea8049c0bd15720c1de2539c7ee4d760bdc034bfb739f",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 3
+    },
+    {
+      "题号": "dev135_turn2",
+      "数据库": "dog_kennels",
+      "用户原问": "What is their name?",
+      "基线交付SQL": "SELECT trim(coalesce(first_name,'') || ' ' || coalesce(last_name,'')) AS name FROM Owners WHERE upper(trim(state)) IN ('VA', 'VIRGINIA');",
+      "用户前缀SHA256": "90b18edba861487f5400e84652786d3e79e157715fb62d1368d97d4d42e69175",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn2.json",
+        "实验": "历史失分题定向复测",
+        "条件": "v3",
+        "交付SQL": "SELECT first_name, last_name FROM Owners WHERE UPPER(TRIM(state)) IN ('VA','VIRGINIA')",
+        "交付行数": 1,
+        "交付整表SHA256": "3d425c613b2cc4a04810135e4cfe1baea2d286ca6554e0249a331dd3e345b51c"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn2.json",
+          "实验": "历史失分题定向复测",
+          "条件": "v3",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn2.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "遗留题核验 · dev135-1 · 缺项策略",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_指代消解任务盘点/抽测/state.sqlite3",
+          "实验": "18 道指代历史错题抽测",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev135_turn4",
+      "数据库": "dog_kennels",
+      "用户原问": "What breed of dog is bessie?",
+      "基线交付SQL": "SELECT b.breed_name FROM Dogs AS d JOIN Breeds AS b ON d.breed_code = b.breed_code WHERE d.name = 'Bessie' COLLATE NOCASE;",
+      "用户前缀SHA256": "253183371fc3e70174b9d994376ff0dce056ec560fe3f3a1db60d21cc8a94169",
+      "基线待复核": "业务口径待复核",
+      "替换": null,
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn4.json",
+          "实验": "历史失分题定向复测",
+          "条件": "v3",
+          "整表通过": false
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn4.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "遗留题核验 · dev135-1 · 缺项策略",
+          "整表通过": false
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": false
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_指代消解任务盘点/抽测/state.sqlite3",
+          "实验": "18 道指代历史错题抽测",
+          "整表通过": false
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev135_turn5",
+      "数据库": "dog_kennels",
+      "用户原问": "And what size dog is she?",
+      "基线交付SQL": "SELECT s.size_description FROM Owners o JOIN Dogs d ON d.owner_id = o.owner_id JOIN Sizes s ON s.size_code = d.size_code WHERE upper(trim(o.state)) IN ('VA', 'VIRGINIA');",
+      "用户前缀SHA256": "1acea042cf6e79bb2479fd95356292df8bd8c2a4238f68cd0565f53c3ea9a2d8",
+      "基线待复核": "业务口径待复核",
+      "替换": null,
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn5.json",
+          "实验": "历史失分题定向复测",
+          "条件": "v3",
+          "整表通过": false
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn5.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "遗留题核验 · dev135-1 · 缺项策略",
+          "整表通过": false
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": false
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_指代消解任务盘点/抽测/state.sqlite3",
+          "实验": "18 道指代历史错题抽测",
+          "整表通过": false
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev137_turn1",
+      "数据库": "flight_2",
+      "用户原问": "How many 'United Airlines' flights go to the Airport 'ASY'?",
+      "基线交付SQL": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE a.Airline = 'United Airlines' AND f.DestAirport = 'ASY';",
+      "用户前缀SHA256": "f07ddcaef4bd3c43170dd3ffac540d685d9ae19868db3e377721a92472404819",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · a6b4f68267e45fb19b029839ae428016",
+        "交付SQL": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY'",
+        "交付行数": 1,
+        "交付整表SHA256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · a6b4f68267e45fb19b029839ae428016",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev137_turn3",
+      "数据库": "flight_2",
+      "用户原问": "How many airlines with airline id 1 go to the destination airport ASY?",
+      "基线交付SQL": "SELECT COUNT(DISTINCT Airline) AS airline_count FROM flights WHERE Airline = 1 AND DestAirport = 'ASY';",
+      "用户前缀SHA256": "fa85620c9c9da53fd1390cf2a9e377da09f1254d4783b9f90306242e73834cd4",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn3.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · a6b4f68267e45fb19b029839ae428016",
+        "交付SQL": "SELECT COUNT(DISTINCT a.uid) AS airline_count FROM airlines a JOIN flights f ON f.Airline=a.uid WHERE a.uid=1 AND TRIM(f.DestAirport)='ASY'",
+        "交付行数": 1,
+        "交付整表SHA256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn3.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · a6b4f68267e45fb19b029839ae428016",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev140_turn1",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "Which semester did bachelor students enroll? List the id.",
+      "基线交付SQL": "SELECT e.semester_id FROM Student_Enrolment e JOIN Degree_Programs d ON e.degree_program_id = d.degree_program_id WHERE d.degree_summary_name = 'Bachelor';",
+      "用户前缀SHA256": "60dd54d9f19574288d31705eefa54e65de66a5107afc5c13fe1afaca7c2907cb",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT DISTINCT e.semester_id FROM Student_Enrolment AS e JOIN Degree_Programs AS d ON d.degree_program_id = e.degree_program_id WHERE d.degree_summary_name = 'Bachelor'",
+        "交付行数": 4,
+        "交付整表SHA256": "4e7606db49425ca52c351c92d90e3502235556ce0f2b330b1f3ccbf61f653610"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev145_turn2",
+      "数据库": "car_1",
+      "用户原问": "what models have a weight greater than 3500",
+      "基线交付SQL": "SELECT n.Model FROM cars_data AS d JOIN car_names AS n ON d.Id = n.MakeId WHERE d.Weight > 3500",
+      "用户前缀SHA256": "e2952c8d1da1d3e887d5869658b80fd580a5b452ea97dc68d23c60a6dc2caba9",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Weight>3500",
+        "交付行数": 14,
+        "交付整表SHA256": "ff4b2a41799872a68449d943776162a98db7f5a88e59fc96904b751d7933939e"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev147_turn4",
+      "数据库": "world_1",
+      "用户原问": "Is there an official language for the country?",
+      "基线交付SQL": "SELECT CASE WHEN EXISTS (SELECT 1 FROM country c JOIN countrylanguage l ON l.CountryCode=c.Code WHERE c.Name='Aruba' AND l.IsOfficial='T') THEN 'Yes' ELSE 'No' END AS \"Is there an official language\";",
+      "用户前缀SHA256": "e4bbf1ef85639b21fd7e42f7b42729779e8a3cb018a5d4c88fb7dad65468c5ca",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT cl.Language FROM countrylanguage AS cl JOIN country AS c ON c.Code = cl.CountryCode WHERE c.Name = 'Aruba' AND cl.IsOfficial = 'T'",
+        "交付行数": 1,
+        "交付整表SHA256": "1856962d0ccf7a746df9ea9e6cb4408eb0cbf6bfebab896c17c29f3586f8e9fc"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev149_turn1",
+      "数据库": "museum_visit",
+      "用户原问": "What age of Gonzalo Higuaín?",
+      "基线交付SQL": "SELECT Age FROM visitor WHERE Name = 'Gonzalo Higuaín'",
+      "用户前缀SHA256": "3cdb9ffd33e52920e56ec8f685b7e86729c60fa71d838ebb4d130897840bffac",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT Age FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+        "交付行数": 1,
+        "交付整表SHA256": "82712f790a1d18c6fe08d88403992901d6d8833369ef6440019becb434944c2c"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev150_turn1",
+      "数据库": "world_1",
+      "用户原问": "What are the regions that use English, please?",
+      "基线交付SQL": "SELECT c.Region FROM country AS c JOIN countrylanguage AS cl ON c.Code = cl.CountryCode WHERE cl.Language = 'English'",
+      "用户前缀SHA256": "45718f62f25cbaa9b25bfb64b71c5a91cdf078ac9e9e8ba183a6dcf293d20cc6",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn1.json",
+        "实验": "指代与范围筛查",
+        "条件": "候选基线",
+        "交付SQL": "SELECT DISTINCT c.Region FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE l.Language='English' ORDER BY c.Region",
+        "交付行数": 20,
+        "交付整表SHA256": "b9da1ea72d016b7d255288fc772174ab9c116004d776d6509a07cbaf886263e5"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn1.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev150_turn2",
+      "数据库": "world_1",
+      "用户原问": "What are the regions that use Dutch, please?",
+      "基线交付SQL": "SELECT c.Region FROM country AS c JOIN countrylanguage AS l ON c.Code = l.CountryCode WHERE l.Language = 'Dutch'",
+      "用户前缀SHA256": "a2b05918b13d92293548d8006d0072dfa0323cf2f32e9ba9191de5f196ff2dbe",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn2.json",
+        "实验": "指代与范围筛查",
+        "条件": "候选基线",
+        "交付SQL": "SELECT DISTINCT c.Region FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE l.Language='Dutch' ORDER BY c.Region",
+        "交付行数": 3,
+        "交付整表SHA256": "37cbc5018b624bf4022326f4f99319584fa1aea273608fca2bcb2d0993459e2b"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn2.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev150_turn3",
+      "数据库": "world_1",
+      "用户原问": "Among countries in those regions with a recorded Dutch language entry, list their distinct national life expectancy values.",
+      "基线交付SQL": "SELECT DISTINCT LifeExpectancy FROM country WHERE Region IN (SELECT c.Region FROM country AS c JOIN countrylanguage AS l ON c.Code = l.CountryCode WHERE l.Language = 'Dutch')",
+      "用户前缀SHA256": "503f86deae5bd2cc07aa1060a81e765c065621ff11cae47c2a91da9cea93e912",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn3.json",
+        "实验": "指代与范围筛查",
+        "条件": "候选基线",
+        "交付SQL": "SELECT DISTINCT c.LifeExpectancy FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE c.Region IN ('Caribbean','North America','Western Europe') AND l.Language='Dutch' AND c.LifeExpectancy IS NOT NULL ORDER BY c.LifeExpectancy",
+        "交付行数": 5,
+        "交付整表SHA256": "c721090470ea3c222cb926b92e67e334d976f0e94b383f449b7fc28ff6930877"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn3.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev155_turn4",
+      "数据库": "car_1",
+      "用户原问": "What about France?",
+      "基线交付SQL": "",
+      "用户前缀SHA256": "54e18fa25f98446471d0143815fe63ade82a5138d8f2c4fa4e5f0a465f73fc22",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev155_turn4.json",
+        "实验": "专项引用的续问版本对照",
+        "条件": "存值版",
+        "交付SQL": "SELECT COUNT(m.Id) AS car_maker_count FROM countries c JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE c.CountryName = 'france'",
+        "交付行数": 1,
+        "交付整表SHA256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev155_turn4.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev161_turn2",
+      "数据库": "concert_singer",
+      "用户原问": "Can you tell me which countries a singer below age 30 are from please?",
+      "基线交付SQL": "SELECT Country FROM singer WHERE Age < 30",
+      "用户前缀SHA256": "87209f39685cb15f542fdc7af4b599345fe54ff78156cabd9caa14ded5efe4e2",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev172_turn1",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "how many students live in North Carolina?",
+      "基线交付SQL": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE LOWER(TRIM(a.state_province_county)) IN ('north carolina', 'nc', 'n.c.');",
+      "用户前缀SHA256": "412792cf7c514de283bf1ca2ca714cc4d2ec8b3b176146dd93827296be260f2c",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925",
+        "交付SQL": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE lower(replace(trim(a.state_province_county),' ',''))='northcarolina'",
+        "交付行数": 1,
+        "交付整表SHA256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn1.json",
+          "实验": "专项引用的查值工具对照",
+          "条件": "开",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev172_turn2",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "What are their first and last names?",
+      "基线交付SQL": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE LOWER(TRIM(a.state_province_county)) IN ('north carolina', 'nc', 'n.c.');",
+      "用户前缀SHA256": "8d95a67bacc98336ca964766fd6c7364b2713eabaed8aeb255c4510ade8ebf47",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925",
+        "交付SQL": "SELECT s.first_name,s.last_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE lower(replace(trim(a.state_province_county),' ',''))='northcarolina'",
+        "交付行数": 3,
+        "交付整表SHA256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+          "实验": "专项引用的查值工具对照",
+          "条件": "开",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev172_turn3",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "Which of those do not have degree program id?",
+      "基线交付SQL": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE LOWER(TRIM(a.state_province_county)) IN ('north carolina', 'nc', 'n.c.') AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id AND e.degree_program_id IS NOT NULL);",
+      "用户前缀SHA256": "f850340f8400b65ff313a5704efc467b56c723746d7f5168b27c6d59ff864083",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925",
+        "交付SQL": "SELECT s.first_name,s.last_name FROM Students s JOIN Addresses a ON a.address_id=s.current_address_id WHERE lower(replace(trim(a.state_province_county),' ',''))='northcarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id=s.student_id AND NULLIF(trim(e.degree_program_id),'') IS NOT NULL)",
+        "交付行数": 2,
+        "交付整表SHA256": "7b10d68661cd0030dd0e3f719bb6f2ca3a591b1304775306a763994e00121559"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+          "实验": "专项引用的查值工具对照",
+          "条件": "开",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev176_turn2",
+      "数据库": "dog_kennels",
+      "用户原问": "What is the role of each of the professionals?",
+      "基线交付SQL": "SELECT role_code FROM Professionals",
+      "用户前缀SHA256": "c7817bb09926d112f5cd400ebb0f4121fb155e63ce1abd5acaf821608218c83e",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT professional_id, role_code FROM Professionals ORDER BY professional_id",
+        "交付行数": 15,
+        "交付整表SHA256": "d1d92b94f9085bdf53803f79aa6c438912996eb2f94e02b72dc79fda536b7f50"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/49fb929e665c/修订题定向复测/state.sqlite3",
+          "实验": "11-25 修订题复测",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev201_turn3",
+      "数据库": "dog_kennels",
+      "用户原问": "Could you tell me the first names of all employees with the role code \" Employee\"?",
+      "基线交付SQL": "SELECT first_name FROM Professionals WHERE role_code = ' Employee'",
+      "用户前缀SHA256": "7fbdb481b0a16421007e37681d3b62f0f098c8015767816e5affcf700aeb2a4b",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT first_name FROM Professionals WHERE role_code = 'Employee'",
+        "交付行数": 8,
+        "交付整表SHA256": "00ffdfd1088b9952dda8febaead12e44ca963645b54c0c909bec565a615790e9"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev204_turn3",
+      "数据库": "flight_2",
+      "用户原问": "Which airlines have at least one flight departing from airport CVO? List one name per airline.",
+      "基线交付SQL": "SELECT a.Airline FROM airlines AS a WHERE EXISTS (SELECT 1 FROM flights AS f WHERE f.Airline = a.uid AND f.SourceAirport = 'CVO')",
+      "用户前缀SHA256": "afbb5fb5943a64a81acd8424576aad36cdf158f83ccfb30aac9df1da164c057d",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 4
+    },
+    {
+      "题号": "dev206_turn1",
+      "数据库": "wta_1",
+      "用户原问": "What is the player id for the youngest player?",
+      "基线交付SQL": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players)",
+      "用户前缀SHA256": "118d75d69b78977b8fd4a4de036c09f33f1ba259c83694e593b3de8af2d21c40",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev206_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 233669017bac5e2ba62979ee91903165",
+        "交付SQL": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players WHERE typeof(birth_date) = 'integer')",
+        "交付行数": 1,
+        "交付整表SHA256": "f90c8199a17009a86b95aa64af11452622a4b309699ab6d323709b04630624af"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev206_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 233669017bac5e2ba62979ee91903165",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev206_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev226_turn2",
+      "数据库": "flight_2",
+      "用户原问": "How many airlines have flights departing from APG?",
+      "基线交付SQL": "SELECT COUNT(DISTINCT Airline) AS \"How many airlines\" FROM flights WHERE SourceAirport = 'APG'",
+      "用户前缀SHA256": "aa7a2e4437779bc6d9a018007894c9412259aa1a43ebb92acef74924ee651e14",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev226_turn2.json",
+        "实验": "指代与范围筛查",
+        "条件": "隐式切换候选",
+        "交付SQL": "SELECT COUNT(DISTINCT Airline) AS AirlineCount FROM flights WHERE TRIM(SourceAirport) = 'APG'",
+        "交付行数": 1,
+        "交付整表SHA256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev226_turn2.json",
+          "实验": "指代与范围筛查",
+          "条件": "隐式切换候选",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 3
+    },
+    {
+      "题号": "dev229_turn3",
+      "数据库": "flight_2",
+      "用户原问": "what is the source airport of ASY",
+      "基线交付SQL": "SELECT TRIM(SourceAirport) AS SourceAirport FROM flights WHERE Airline = 1 AND TRIM(DestAirport) = 'ASY'",
+      "用户前缀SHA256": "00d8f2be6f654060190990501004323f6341395ad0b9a3bb79c022b7d7e1b15d",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 5
+    },
+    {
+      "题号": "dev233_turn2",
+      "数据库": "tvshow",
+      "用户原问": "find the channel of the most recently aired cartoon.",
+      "基线交付SQL": "SELECT Channel FROM Cartoon ORDER BY Original_air_date DESC LIMIT 1",
+      "用户前缀SHA256": "7242db4f51fca4d2a77bf98acd90ea96e618722c3be9bc0f3a1b1b1f4f2859f7",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "WITH months(m,n) AS (VALUES ('January',1),('February',2),('March',3),('April',4),('May',5),('June',6),('July',7),('August',8),('September',9),('October',10),('November',11),('December',12)), dated AS (SELECT Channel, CAST(substr(Original_air_date,instr(Original_air_date,',')+1) AS INTEGER)*10000+n*100+CAST(substr(Original_air_date,length(m)+1,instr(Original_air_date,',')-length(m)-1) AS INTEGER) AS d FROM Cartoon JOIN months ON Original_air_date LIKE m||'%' WHERE instr(Original_air_date,',')>0) SELECT Channel FROM dated WHERE d=(SELECT MAX(d) FROM dated)",
+        "交付行数": 1,
+        "交付整表SHA256": "c7e0753d3ab768a4c6b714115cb6198d60b50126516d65a567fef33f0ae7516e"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev235_turn1",
+      "数据库": "flight_2",
+      "用户原问": "Can you list all the flight numbers that have a source airport value of AHD?",
+      "基线交付SQL": "SELECT FlightNo FROM flights WHERE SourceAirport = 'AHD'",
+      "用户前缀SHA256": "fa2fbfdb80a4bc40d93d2ca3420dbcaf21f74bcb7604692c13680984c8407fb9",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · e7debf1360af5d1fa094819a89498ca5",
+        "交付SQL": "SELECT FlightNo FROM flights WHERE TRIM(SourceAirport) = 'AHD' ORDER BY FlightNo",
+        "交付行数": 10,
+        "交付整表SHA256": "a5bc1c8e08cd97475181cbd1d5c20adebdbe332a2fcaf68a66a3824e578c859e"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · e7debf1360af5d1fa094819a89498ca5",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev235-1 · 缺项策略",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "答后补问",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_answer_first_v2/state.sqlite3",
+          "实验": "先交付再补问",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev235_turn2",
+      "数据库": "flight_2",
+      "用户原问": "Can you list the names of all the unique airlines that belong to those flight numbers?",
+      "基线交付SQL": "SELECT DISTINCT a.Airline FROM airlines AS a JOIN flights AS f ON f.Airline = a.uid WHERE f.FlightNo IN (SELECT FlightNo FROM flights WHERE SourceAirport = 'AHD')",
+      "用户前缀SHA256": "e0c83583ea581cecb575087763085c81bb7cef8791c3d5d41e50ef2b3eb65e61",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · e7debf1360af5d1fa094819a89498ca5",
+        "交付SQL": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE TRIM(f.SourceAirport) = 'AHD' ORDER BY a.Airline",
+        "交付行数": 8,
+        "交付整表SHA256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · e7debf1360af5d1fa094819a89498ca5",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev235-1 · 缺项策略",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "答后补问",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_answer_first_v2/state.sqlite3",
+          "实验": "先交付再补问",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev242_turn1",
+      "数据库": "car_1",
+      "用户原问": "Show me continent IDs of each continent",
+      "基线交付SQL": "SELECT ContId FROM continents;",
+      "用户前缀SHA256": "c663c22c746529980f7d37e1c6845773475016a8c6551df6e6f5fb979d891c7a",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT Continent, ContId FROM continents",
+        "交付行数": 5,
+        "交付整表SHA256": "4e2d66ac813b4d890d58e01677be840af8a53fe95a21ad724e38f33d85a77242"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev248_turn1",
+      "数据库": "wta_1",
+      "用户原问": "find the total ranking point for each player and their first name",
+      "基线交付SQL": "SELECT COALESCE(SUM(r.ranking_points), 0) AS total_ranking_points, p.first_name FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id GROUP BY p.player_id, p.first_name",
+      "用户前缀SHA256": "0a084209c2f88982fb8472f1d0af0a6256a8dfb5c28a83ecc854b6ef745fd459",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT p.first_name, SUM(r.ranking_points) AS total_ranking_points FROM players p JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id, p.first_name",
+        "交付行数": 2775,
+        "交付整表SHA256": "041f667f5e553147cfb0573b4da4eb0ba874f322d2575441c81210fce69dcf2c"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/49fb929e665c/dev248_turn2复测/state.sqlite3",
+          "实验": "榜首题复测",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev248_turn2",
+      "数据库": "wta_1",
+      "用户原问": "which player got first rank and their name",
+      "基线交付SQL": "SELECT p.player_id, p.first_name, p.last_name FROM rankings AS r JOIN players AS p ON p.player_id = r.player_id WHERE r.ranking = 1",
+      "用户前缀SHA256": "a2a7995b3b4ef5dc0c1284219586ef4d9229b825b6b280ef8246d2d65815feb9",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev252_turn1",
+      "数据库": "wta_1",
+      "用户原问": "Could you list the average ranking for each player with their first name?",
+      "基线交付SQL": "SELECT AVG(r.ranking) AS average_ranking, p.first_name FROM players p LEFT JOIN rankings r ON r.player_id = p.player_id GROUP BY p.player_id, p.first_name",
+      "用户前缀SHA256": "f361b9986965df58ec9beae6d4d2cc5b15ce67d4dfe9e8de9b913e498a34c23d",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+        "实验": "缺项与报表范围对照",
+        "条件": "范围与交付复测 · dev252-1 · 缺项策略",
+        "交付SQL": "SELECT p.first_name, AVG(NULLIF(TRIM(r.ranking),'')) AS average_ranking FROM players p JOIN rankings r ON r.player_id=p.player_id AND TRIM(r.player_id)<>'' WHERE NULLIF(TRIM(r.ranking),'') IS NOT NULL GROUP BY p.player_id ORDER BY p.first_name,p.player_id",
+        "交付行数": 2775,
+        "交付整表SHA256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 76b8dfc1e2d85f629bd2afab5c36495d",
+          "整表通过": false
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "范围与交付复测 · dev252-1 · 缺项策略",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev252-1 · 缺项策略",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev252-2 · 缺项策略",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev252-3 · 缺项策略",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "遗留题核验/dev252全段 · dev252-1 · 缺项策略",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev252_turn5",
+      "数据库": "wta_1",
+      "用户原问": "Would you also add in their rankings?",
+      "基线交付SQL": "SELECT p.last_name, r.ranking FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id WHERE p.hand = 'L'",
+      "用户前缀SHA256": "7cab119954ebac53b31393fba28b052f28879b76958478c2a7c5e1312a3634de",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 2
+    },
+    {
+      "题号": "dev255_turn1",
+      "数据库": "concert_singer",
+      "用户原问": "show the stadium names without any concern",
+      "基线交付SQL": "SELECT Name FROM stadium",
+      "用户前缀SHA256": "618598cf70da708ec6630cbd0fcdd68fc3dd8d4a27301eb7c1362b5cbacc1580",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT s.Name FROM stadium AS s WHERE NOT EXISTS (SELECT 1 FROM concert AS c WHERE CAST(c.Stadium_ID AS INTEGER) = s.Stadium_ID)",
+        "交付行数": 4,
+        "交付整表SHA256": "0bdd62ebf7d1ff3cab44e777da1c788121ff6f32644273ebd09925b22d44bb00"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev261_turn1",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "Could you tell me the last names of all the students who live in the state of North Carolina?",
+      "基线交付SQL": "SELECT s.last_name FROM Students AS s JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE lower(trim(a.state_province_county)) IN ('north carolina', 'nc', 'n.c.', 'us-nc');",
+      "用户前缀SHA256": "c52abfe161f9fb2aa8dd5e8f76aa26338e8e63cc30604cc5fd1ddfb5040b1d45",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn1.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 1dfc22fb19b8568b99481ca5fbfb8564",
+        "交付SQL": "SELECT s.last_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE trim(a.state_province_county)='NorthCarolina' ORDER BY s.last_name",
+        "交付行数": 3,
+        "交付整表SHA256": "b7af839f78bdfae72ceffc662a4a24d7bed6a51a8456c09c22c6b38000c89cf5"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 1dfc22fb19b8568b99481ca5fbfb8564",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev261_turn2",
+      "数据库": "student_transcripts_tracking",
+      "用户原问": "What about their first names?",
+      "基线交付SQL": "SELECT s.first_name FROM Students AS s JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE lower(trim(a.state_province_county)) IN ('north carolina', 'nc', 'n.c.', 'us-nc');",
+      "用户前缀SHA256": "7bd6ad589de41d02ab94d60385ad3a5aa57603ce2e319b93c97be82a0df40212",
+      "基线待复核": "",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn2.json",
+        "实验": "RSI 连续对话",
+        "条件": "v3 · 1dfc22fb19b8568b99481ca5fbfb8564",
+        "交付SQL": "SELECT s.first_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE trim(a.state_province_county)='NorthCarolina' ORDER BY s.last_name",
+        "交付行数": 3,
+        "交付整表SHA256": "3b35eefd209fdc2ee958204722bd61bf8d7b76fe16bd1853f71ef89de1e79228"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 1dfc22fb19b8568b99481ca5fbfb8564",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev264_turn5",
+      "数据库": "network_1",
+      "用户原问": "what grade is gabriel",
+      "基线交付SQL": "SELECT grade FROM Highschooler WHERE name = 'Gabriel' COLLATE NOCASE",
+      "用户前缀SHA256": "598d2cd35e5ed929d747ffed71295aaf0ee97f9d8b051a3c14e8c266eddd29b8",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev269_turn3",
+      "数据库": "car_1",
+      "用户原问": "which of those has at least 3?",
+      "基线交付SQL": "SELECT c.CountryName, COUNT(m.Id) AS ManufacturerCount FROM countries c JOIN continents t ON c.Continent=t.ContId LEFT JOIN car_makers m ON m.Country=c.CountryId WHERE t.Continent='Europe' COLLATE NOCASE GROUP BY c.CountryId,c.CountryName HAVING COUNT(m.Id)>=3 ORDER BY c.CountryId",
+      "用户前缀SHA256": "98c1acd7e59fd9db802165663d66c951ed66fff55577b4e256670a2795fa5fa8",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": true,
+        "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev269_turn3.json",
+        "实验": "专项引用的续问版本对照",
+        "条件": "存值版",
+        "交付SQL": "SELECT c.CountryName FROM countries c JOIN continents t ON c.Continent = t.ContId JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE t.Continent = 'europe' GROUP BY c.CountryId, c.CountryName HAVING COUNT(m.Id) >= 3 ORDER BY c.CountryName",
+        "交付行数": 2,
+        "交付整表SHA256": "235db92f516de408896bc344687a5cd8f71acb19b3e5792d9d26b63de1e987b8"
+      },
+      "同输入回执": [
+        {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev269_turn3.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版",
+          "整表通过": true
+        },
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev272_turn2",
+      "数据库": "tvshow",
+      "用户原问": "What was the last cartoon to air?",
+      "基线交付SQL": "SELECT Title FROM Cartoon ORDER BY CAST(substr(Original_air_date,-4) AS INTEGER) DESC, CASE substr(Original_air_date,1,3) WHEN 'Jan' THEN 1 WHEN 'Feb' THEN 2 WHEN 'Mar' THEN 3 WHEN 'Apr' THEN 4 WHEN 'May' THEN 5 WHEN 'Jun' THEN 6 WHEN 'Jul' THEN 7 WHEN 'Aug' THEN 8 WHEN 'Sep' THEN 9 WHEN 'Oct' THEN 10 WHEN 'Nov' THEN 11 WHEN 'Dec' THEN 12 END DESC, CAST(substr(Original_air_date,instr(Original_air_date,' ')+1) AS INTEGER) DESC, Original_air_date DESC LIMIT 1",
+      "用户前缀SHA256": "99495e13fb96a45a4d2da711fe6e1b2fd60029bb8d7a4ba934d1f3f3d2e82fbd",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "WITH months(m,n) AS (VALUES ('January',1),('February',2),('March',3),('April',4),('May',5),('June',6),('July',7),('August',8),('September',9),('October',10),('November',11),('December',12)), dates AS (SELECT Title, cast(substr(Original_air_date,instr(Original_air_date,',')+1) AS integer)*10000+n*100+cast(substr(Original_air_date,length(m)+1) AS integer) AS d FROM Cartoon JOIN months ON Original_air_date LIKE m||'%' WHERE instr(Original_air_date,',')>0) SELECT Title FROM dates WHERE d=(SELECT max(d) FROM dates)",
+        "交付行数": 1,
+        "交付整表SHA256": "68cb29713b55f375f7f9a7251acf5cfcdf5d8a9b685b857a27cad2f8c41c0ae3"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev272_turn3",
+      "数据库": "tvshow",
+      "用户原问": "What channel was it on?",
+      "基线交付SQL": "SELECT Channel FROM Cartoon WHERE Title = 'The Eyes of Despero!'",
+      "用户前缀SHA256": "2c6f9edea0625f5eb3c1170d2830ae83792d4ddab3006a160cab87550f2f89ae",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT c.Channel FROM Cartoon c WHERE c.Title = 'Deep Cover for Batman!'",
+        "交付行数": 1,
+        "交付整表SHA256": "c7e0753d3ab768a4c6b714115cb6198d60b50126516d65a567fef33f0ae7516e"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev272_turn4",
+      "数据库": "tvshow",
+      "用户原问": "What is the production code?",
+      "基线交付SQL": "SELECT Production_code FROM Cartoon WHERE Title = 'The Eyes of Despero!' AND Channel = '728'",
+      "用户前缀SHA256": "e74399e1b0e6c7c4ae069d9e338635e7537bc6c0717aa10de6a432d16093b2ca",
+      "基线待复核": "两组结果有差异",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT Production_code FROM Cartoon WHERE Title = 'Deep Cover for Batman!'",
+        "交付行数": 1,
+        "交付整表SHA256": "69ad39ea00a101a203122bad390828de37c849c9ba56dc1d2fb7b0bf5ae63ea9"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev275_turn5",
+      "数据库": "world_1",
+      "用户原问": "Find the average life expectancy and total population for each continent where the average life expectancy is shorter than 72?",
+      "基线交付SQL": "SELECT AVG(LifeExpectancy) AS average_life_expectancy, SUM(Population) AS total_population FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72;",
+      "用户前缀SHA256": "5652a9a1abf6293c18177e7ed323399b1d33591abcd46d9f7d7c5d976ef1e2b3",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "SELECT Continent, AVG(LifeExpectancy) AS AverageLifeExpectancy, SUM(Population) AS TotalPopulation FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72 ORDER BY Continent",
+        "交付行数": 4,
+        "交付整表SHA256": "aac5ce9f149baf4da93fc5fc7908aabe56b544bfdc0a0e3e4fc9967d6f40f988"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    },
+    {
+      "题号": "dev287_turn2",
+      "数据库": "dog_kennels",
+      "用户原问": "For each professional, list the professional ID, first name and each distinct treatment type code they have performed. Keep professionals with no recorded treatments, with a blank code.",
+      "基线交付SQL": "SELECT DISTINCT p.professional_id, p.first_name, COALESCE(t.treatment_type_code, '') AS treatment_type_code FROM Professionals AS p LEFT JOIN Treatments AS t ON t.professional_id = p.professional_id ORDER BY p.professional_id, treatment_type_code",
+      "用户前缀SHA256": "0c366081ba0c574ea17f93751e2352e783a63f36083de032dabd8f28947a908b",
+      "基线待复核": "",
+      "替换": null,
+      "同输入回执": [],
+      "不同用户输入的回执数": 1
+    },
+    {
+      "题号": "dev291_turn3",
+      "数据库": "car_1",
+      "用户原问": "for the cars with 4 cylinders which model has the largest horsepower",
+      "基线交付SQL": "SELECT n.Model FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Cylinders=4 AND CAST(d.Horsepower AS REAL)=(SELECT MAX(CAST(Horsepower AS REAL)) FROM cars_data WHERE Cylinders=4)",
+      "用户前缀SHA256": "a972038d9f6e8f567179e90a90969a867410a424d5e51a925fed3a4b351d8f05",
+      "基线待复核": "",
+      "替换": {
+        "专项": false,
+        "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+        "实验": "11-25 全量基线",
+        "交付SQL": "WITH ranked AS (SELECT Id, RANK() OVER (ORDER BY CAST(Horsepower AS REAL) DESC) AS r FROM cars_data WHERE Cylinders = 4 AND TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT DISTINCT TRIM(n.Model) AS Model FROM ranked JOIN car_names n ON n.MakeId = ranked.Id WHERE r = 1",
+        "交付行数": 2,
+        "交付整表SHA256": "983fe3f6212a0e7cdb14c96a342633f6c8470149e3bfc77fb6dfea8a9766e704"
+      },
+      "同输入回执": [
+        {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线",
+          "整表通过": true
+        }
+      ],
+      "不同用户输入的回执数": 0
+    }
+  ]
+}

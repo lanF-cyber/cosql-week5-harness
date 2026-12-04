@@ -1,0 +1,2947 @@
+{
+  "dev0_turn1": [
+    "SELECT Count ( * )  ,  T2.FullName  FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker   =   T2.Id GROUP BY T2.id"
+  ],
+  "dev0_turn2": [
+    "WITH model_counts AS (\n    SELECT Model, COUNT(*) AS vehicle_count FROM Car_Names\n    WHERE Model IS NOT NULL GROUP BY Model\n)\nSELECT Model FROM model_counts WHERE vehicle_count = (SELECT MAX(vehicle_count) FROM model_counts)"
+  ],
+  "dev0_turn3": [
+    "SELECT c.FullName\nFROM Car_Makers AS c JOIN Model_List AS m ON m.Maker = c.Id\nGROUP BY c.Id, c.FullName\nHAVING COUNT(*) >= 3"
+  ],
+  "dev1_turn1": [
+    "SELECT name FROM singer"
+  ],
+  "dev1_turn2": [
+    "SELECT s.Name, COUNT(DISTINCT sc.concert_id) FROM Singer s LEFT JOIN Singer_In_Concert sc ON sc.singer_id = s.singer_id GROUP BY s.singer_id"
+  ],
+  "dev2_turn1": [
+    "SELECT count ( distinct template_id )  FROM Documents",
+    "SELECT COUNT(DISTINCT Template_ID) FROM Templates"
+  ],
+  "dev2_turn2": [
+    "SELECT COUNT(*) FROM (SELECT template_id FROM Documents GROUP BY template_id HAVING COUNT(*) > 1)"
+  ],
+  "dev2_turn3": [
+    "SELECT template_id, document_id FROM Documents WHERE template_id IN (SELECT template_id FROM Documents GROUP BY template_id HAVING COUNT(*) > 1)"
+  ],
+  "dev3_turn1": [
+    "SELECT T1.first_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.permanent_address_id   =   T2.address_id WHERE T2.country   =   'Haiti'"
+  ],
+  "dev3_turn2": [
+    "SELECT first_name FROM Students WHERE cell_mobile_number  =  '09700166582'"
+  ],
+  "dev3_turn3": [
+    "SELECT s.Last_Name, a.Line_1, a.Line_2, a.Line_3, a.City, a.State_Province_County, a.Zip_Postcode, a.Country\nFROM Students AS s JOIN Addresses AS a ON a.Address_ID = s.Current_Address_ID\nWHERE s.Cell_Mobile_Number = '09700166582'"
+  ],
+  "dev3_turn4": [
+    "SELECT email_address FROM Students where cell_mobile_number  =  '09700166582'"
+  ],
+  "dev4_turn1": [
+    "SELECT name FROM stadium EXCEPT SELECT T2.name FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id   =   T2.stadium_id WHERE T1.year   =   2014"
+  ],
+  "dev4_turn2": [
+    "select Capacity from stadium where name  =  'Balmoor'"
+  ],
+  "dev4_turn3": [
+    "select T2.Theme from stadium as T1 join concert as T2 on T1.Stadium_ID  =  T2.Stadium_ID where T1.Name  =  'Balmoor'"
+  ],
+  "dev6_turn1": [
+    "SELECT COUNT ( * )  FROM teacher"
+  ],
+  "dev6_turn2": [
+    "SELECT COUNT ( * )  FROM course_arrange"
+  ],
+  "dev6_turn3": [
+    "SELECT T2.Name , COUNT ( * )  FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID  =  T2.Teacher_ID GROUP BY T2.Name"
+  ],
+  "dev6_turn4": [
+    "SELECT Name, CAST(NULLIF(TRIM(Age), '') AS INTEGER) AS Age FROM Teacher"
+  ],
+  "dev7_turn1": [
+    "SELECT latin_commander FROM battle WHERE name  =  \"Battle of Serres\""
+  ],
+  "dev7_turn2": [
+    "SELECT result FROM battle WHERE date  =  \"31 January 1206\""
+  ],
+  "dev7_turn3": [
+    "SELECT bulgarian_commander FROM battle WHERE date  =  \"June 1205\""
+  ],
+  "dev7_turn4": [
+    "SELECT name FROM battle WHERE latin_commander  =  \"Baldwin I\""
+  ],
+  "dev8_turn1": [
+    "SELECT count ( * )  FROM TV_Channel"
+  ],
+  "dev8_turn2": [
+    "SELECT language FROM TV_Channel where series_name = 'Sky Music'"
+  ],
+  "dev8_turn3": [
+    "SELECT title FROM Cartoon where id = 2.0"
+  ],
+  "dev9_turn1": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT MAX(horsepower) FROM hp"
+  ],
+  "dev9_turn2": [
+    "SELECT count ( * )  FROM CARS_DATA"
+  ],
+  "dev9_turn3": [
+    "SELECT sum ( cylinders )  FROM CARS_DATA"
+  ],
+  "dev10_turn1": [
+    "SELECT district FROM shop ORDER BY number_products DESC LIMIT 1"
+  ],
+  "dev10_turn2": [
+    "SELECT manager_name FROM shop ORDER BY number_products DESC LIMIT 1"
+  ],
+  "dev10_turn3": [
+    "SELECT number_products FROM shop ORDER BY number_products DESC LIMIT 1"
+  ],
+  "dev10_turn4": [
+    "SELECT location FROM shop ORDER BY number_products DESC LIMIT 1"
+  ],
+  "dev10_turn5": [
+    "SELECT shop_ID FROM shop ORDER BY number_products DESC LIMIT 1"
+  ],
+  "dev11_turn1": [
+    "SELECT avg ( Population )  FROM city"
+  ],
+  "dev11_turn2": [
+    "SELECT DISTINCT District FROM City WHERE Population > (SELECT AVG(Population) FROM City)"
+  ],
+  "dev11_turn3": [
+    "SELECT count ( * )  ,  District FROM city WHERE Population  >   ( SELECT avg ( Population )  FROM city )  GROUP BY District"
+  ],
+  "dev12_turn1": [
+    "SELECT Name FROM country WHERE GovernmentForm   =   \"US Territory\""
+  ],
+  "dev12_turn2": [
+    "SELECT GNP, population FROM country WHERE GovernmentForm   =   \"US Territory\""
+  ],
+  "dev12_turn3": [
+    "SELECT avg ( GNP )  ,  sum ( population )  FROM country WHERE GovernmentForm   =   \"US Territory\""
+  ],
+  "dev13_turn1": [
+    "SELECT sum ( SurfaceArea )  FROM country WHERE Continent  =  \"Asia\""
+  ],
+  "dev13_turn2": [
+    "SELECT LocalName FROM country"
+  ],
+  "dev13_turn3": [
+    "SELECT Code FROM country WHERE Name  =  \"Aruba\""
+  ],
+  "dev14_turn1": [
+    "SELECT count ( * )  FROM shop"
+  ],
+  "dev14_turn2": [
+    "SELECT Name FROM Shop"
+  ],
+  "dev14_turn3": [
+    "SELECT s.name, COUNT(DISTINCT h.employee_id) FROM Shop s LEFT JOIN Hiring h ON h.shop_id = s.shop_id GROUP BY s.shop_id"
+  ],
+  "dev15_turn1": [
+    "SELECT name from singer"
+  ],
+  "dev15_turn2": [
+    "SELECT song_release_year from singer where Name  =  \"Joe Sharp\" and Song_Name  =  \"You\""
+  ],
+  "dev15_turn3": [
+    "SELECT COUNT(DISTINCT sc.concert_id) FROM Singer_In_Concert sc JOIN Singer s ON s.singer_id = sc.singer_id WHERE s.Name = 'Joe Sharp'"
+  ],
+  "dev15_turn4": [
+    "SELECT country from singer where name  =  \"Joe Sharp\""
+  ],
+  "dev16_turn1": [
+    "SELECT Continent FROM CONTINENTS"
+  ],
+  "dev16_turn2": [
+    "SELECT T1.ContId ,  T1.Continent ,  count ( * )  FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.Continent GROUP BY T1.ContId"
+  ],
+  "dev17_turn1": [
+    "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.Model   =   T2.Model JOIN CARS_DATA AS T3 ON T2.MakeId   =   T3.Id JOIN CAR_MAKERS AS T4 ON T1.Maker   =   T4.Id WHERE T3.weight  <  3500"
+  ],
+  "dev17_turn2": [
+    "SELECT TRIM(n.Make) AS Vehicle, d.Weight\nFROM Car_Names AS n JOIN Cars_Data AS d ON d.Id = n.MakeId\nWHERE LOWER(TRIM(n.Model)) = 'bmw'"
+  ],
+  "dev17_turn3": [
+    "SELECT FullName FROM Car_Makers WHERE Id = 2"
+  ],
+  "dev18_turn1": [
+    "SELECT count ( * )  from country"
+  ],
+  "dev18_turn2": [
+    "SELECT count ( distinct GovernmentForm )  from country"
+  ],
+  "dev18_turn3": [
+    "SELECT distinct GovernmentForm from country"
+  ],
+  "dev18_turn4": [
+    "SELECT count ( * )  from country where GovernmentForm  =  \"Republic\""
+  ],
+  "dev18_turn5": [
+    "SELECT name from country where GovernmentForm  =  \"Republic\""
+  ],
+  "dev18_turn6": [
+    "SELECT T2.language from country as T1 join countrylanguage as T2 on T1.Code  =  T2.CountryCode where  T1.name  =  \"Latvia\""
+  ],
+  "dev19_turn1": [
+    "SELECT count ( * )  FROM AIRLINES"
+  ],
+  "dev19_turn2": [
+    "SELECT Airline FROM Airlines WHERE Country = 'USA'"
+  ],
+  "dev19_turn3": [
+    "SELECT Abbreviation FROM AIRLINES WHERE Airline = \"US Airways\""
+  ],
+  "dev20_turn1": [
+    "SELECT count ( * )  from singer"
+  ],
+  "dev20_turn2": [
+    "SELECT citizenship from singer where name  =  \"Alice Walton\""
+  ],
+  "dev20_turn3": [
+    "SELECT Sales from song where song_id  =  3"
+  ],
+  "dev21_turn1": [
+    "SELECT country FROM AIRLINES where Airline  =  'Delta Airlines'"
+  ],
+  "dev21_turn2": [
+    "SELECT a.Airline, TRIM(f.DestAirport) AS Destination\nFROM Flights AS f JOIN Airlines AS a ON a.UID = f.Airline\nWHERE f.FlightNo = 44"
+  ],
+  "dev21_turn3": [
+    "WITH flight_counts AS (\n    SELECT a.UID, a.Airline, COUNT(*) AS flight_count\n    FROM Airlines AS a JOIN Flights AS f ON f.Airline = a.UID\n    GROUP BY a.UID, a.Airline\n)\nSELECT Airline FROM flight_counts\nWHERE flight_count = (SELECT MAX(flight_count) FROM flight_counts)"
+  ],
+  "dev22_turn1": [
+    "SELECT  count ( distinct course_id )  from courses"
+  ],
+  "dev22_turn2": [
+    "WITH enrollment_counts AS (\n    SELECT c.Course_ID, c.Course_Name, COUNT(*) AS enrollment_count\n    FROM Courses AS c JOIN Student_Enrolment_Courses AS e ON e.Course_ID = c.Course_ID\n    GROUP BY c.Course_ID, c.Course_Name\n)\nSELECT Course_Name FROM enrollment_counts\nWHERE enrollment_count = (SELECT MIN(enrollment_count) FROM enrollment_counts)"
+  ],
+  "dev23_turn1": [
+    "SELECT  count ( * )  FROM concert"
+  ],
+  "dev23_turn2": [
+    "SELECT s.Name, COUNT(c.concert_ID) FROM Stadium s LEFT JOIN Concert c ON c.Stadium_ID = s.Stadium_ID GROUP BY s.Stadium_ID"
+  ],
+  "dev23_turn3": [
+    "SELECT Capacity FROM Stadium WHERE Name = 'Stark''s Park'"
+  ],
+  "dev23_turn4": [
+    "SELECT concert_name from concert"
+  ],
+  "dev24_turn1": [
+    "select count ( * )  from  ( SELECT distinct treatment_type_code from treatments ) "
+  ],
+  "dev24_turn2": [
+    "SELECT * FROM Treatments WHERE Cost_Of_Treatment = (SELECT MAX(Cost_Of_Treatment) FROM Treatments)"
+  ],
+  "dev24_turn3": [
+    "SELECT cost_of_treatment FROM Treatments ORDER BY date_of_treatment DESC LIMIT 1"
+  ],
+  "dev26_turn1": [
+    "SELECT Nationality FROM people GROUP BY Nationality HAVING COUNT ( * )   >  1"
+  ],
+  "dev26_turn2": [
+    "SELECT People_ID FROM people WHERE Nationality  =  'Russia'"
+  ],
+  "dev26_turn3": [
+    "SELECT People_ID, name FROM people WHERE Nationality  =  'Russia'"
+  ],
+  "dev27_turn1": [
+    "SELECT avg ( loser_age )  FROM matches"
+  ],
+  "dev27_turn2": [
+    "SELECT avg ( winner_age )  FROM matches"
+  ],
+  "dev27_turn3": [
+    "SELECT avg ( minutes )  FROM matches"
+  ],
+  "dev27_turn4": [
+    "SELECT max ( minutes )  FROM matches"
+  ],
+  "dev27_turn5": [
+    "SELECT min ( minutes )  FROM matches"
+  ],
+  "dev28_turn1": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) IN ('aberdeen', 'abilene')"
+  ],
+  "dev29_turn1": [
+    "SELECT name from museum"
+  ],
+  "dev30_turn1": [
+    "SELECT Title FROM Cartoon WHERE Directed_by  =  \"Ben Jones\" OR Directed_by  =  \"Brandon Vietti\""
+  ],
+  "dev30_turn2": [
+    "SELECT Title, original_air_date FROM Cartoon WHERE Directed_by  =  \"Ben Jones\" OR Directed_by  =  \"Brandon Vietti\""
+  ],
+  "dev30_turn3": [
+    "SELECT Title, written_by FROM Cartoon WHERE Directed_by  =  \"Ben Jones\" OR Directed_by  =  \"Brandon Vietti\""
+  ],
+  "dev31_turn1": [
+    "SELECT Document_ID, Document_Name, Document_Description FROM Documents WHERE Document_Description LIKE '%w%'"
+  ],
+  "dev31_turn2": [
+    "SELECT document_name from Documents WHERE Document_Description LIKE \"%w%\""
+  ],
+  "dev31_turn3": [
+    "SELECT document_name , template_id FROM Documents WHERE Document_Description LIKE \"%w%\""
+  ],
+  "dev32_turn1": [
+    "SELECT avg ( loser_age )   FROM matches"
+  ],
+  "dev32_turn2": [
+    "SELECT avg ( winner_age )   FROM matches"
+  ],
+  "dev32_turn3": [
+    "SELECT count ( * )  from matches where winner_hand  =  \"L\""
+  ],
+  "dev32_turn4": [
+    "SELECT winner_name, loser_name from matches where minutes  =   ( select max ( minutes )  from matches ) "
+  ],
+  "dev33_turn1": [
+    "SELECT name FROM Dogs"
+  ],
+  "dev33_turn2": [
+    "WITH breed_counts AS (\n    SELECT Breed_Code, COUNT(*) AS dog_count\n    FROM Dogs\n    WHERE Breed_Code IS NOT NULL\n    GROUP BY Breed_Code\n), rare_breeds AS (\n    SELECT Breed_Code FROM breed_counts\n    WHERE dog_count = (SELECT MIN(dog_count) FROM breed_counts)\n)\nSELECT d.Name FROM Dogs AS d JOIN rare_breeds AS r ON r.Breed_Code = d.Breed_Code"
+  ],
+  "dev33_turn3": [
+    "WITH breed_counts AS (\n    SELECT Breed_Code, COUNT(*) AS dog_count\n    FROM Dogs\n    WHERE Breed_Code IS NOT NULL\n    GROUP BY Breed_Code\n), rare_breeds AS (\n    SELECT Breed_Code FROM breed_counts\n    WHERE dog_count = (SELECT MIN(dog_count) FROM breed_counts)\n)\nSELECT d.Name, d.Gender FROM Dogs AS d JOIN rare_breeds AS r ON r.Breed_Code = d.Breed_Code"
+  ],
+  "dev33_turn4": [
+    "WITH breed_counts AS (\n    SELECT Breed_Code, COUNT(*) AS dog_count\n    FROM Dogs\n    WHERE Breed_Code IS NOT NULL\n    GROUP BY Breed_Code\n), rare_breeds AS (\n    SELECT Breed_Code FROM breed_counts\n    WHERE dog_count = (SELECT MIN(dog_count) FROM breed_counts)\n)\nSELECT d.Name, t.Date_Of_Treatment\nFROM Dogs AS d JOIN rare_breeds AS r ON r.Breed_Code = d.Breed_Code\nJOIN Treatments AS t ON t.Dog_ID = d.Dog_ID"
+  ],
+  "dev34_turn1": [
+    "SELECT count ( * )  FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'"
+  ],
+  "dev34_turn2": [
+    "select count ( * )  from  ( SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid JOIN pets AS T3 ON T3.petid   =   T2.petid WHERE T3.pettype   =   'cat' ) "
+  ],
+  "dev34_turn3": [
+    "SELECT stuid FROM student EXCEPT SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid JOIN pets AS T3 ON T3.petid   =   T2.petid WHERE T3.pettype   =   'cat'"
+  ],
+  "dev35_turn1": [
+    "SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  <  2009 INTERSECT SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  >  2011"
+  ],
+  "dev35_turn2": [
+    "SELECT t3.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  <  2009 AND t1.name  =   ( SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  <  2009 INTERSECT SELECT t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id JOIN museum AS t3 ON t3.Museum_ID   =   t2.Museum_ID WHERE t3.open_year  >  2011 ) "
+  ],
+  "dev35_turn3": [
+    "SELECT level_of_membership FROM visitor WHERE name  =  \"Fernando Gago\""
+  ],
+  "dev35_turn4": [
+    "SELECT age FROM visitor WHERE name  =  \"Fernando Gago\""
+  ],
+  "dev36_turn1": [
+    "SELECT DISTINCT TRIM(f.SourceAirport)\nFROM Flights AS f JOIN Airlines AS a ON a.UID = f.Airline\nWHERE a.Airline = 'United Airlines'"
+  ],
+  "dev36_turn2": [
+    "SELECT T1.FlightNo FROM FLIGHTS AS T1 JOIN AIRLINES AS T2 ON T2.uid   =   T1.Airline WHERE T2.Airline   =   \"United Airlines\""
+  ],
+  "dev36_turn3": [
+    "SELECT f.DestAirport\nFROM Flights AS f\nJOIN Airlines AS a ON a.uid = f.Airline\nWHERE a.Airline = 'United Airlines' AND f.FlightNo = 28",
+    "SELECT TRIM(p.AirportName)\nFROM Flights AS f\nJOIN Airlines AS a ON a.uid = f.Airline\nJOIN Airports AS p ON TRIM(p.AirportCode) = TRIM(f.DestAirport)\nWHERE a.Airline = 'United Airlines' AND f.FlightNo = 28",
+    "SELECT TRIM(p.AirportName), TRIM(p.City)\nFROM Flights AS f\nJOIN Airlines AS a ON a.uid = f.Airline\nJOIN Airports AS p ON TRIM(p.AirportCode) = TRIM(f.DestAirport)\nWHERE a.Airline = 'United Airlines' AND f.FlightNo = 28"
+  ],
+  "dev36_turn4": [
+    "SELECT f.DestAirport\nFROM Flights AS f\nJOIN Airlines AS a ON a.uid = f.Airline\nWHERE a.Airline = 'United Airlines' AND f.FlightNo = 29",
+    "SELECT TRIM(p.AirportName)\nFROM Flights AS f\nJOIN Airlines AS a ON a.uid = f.Airline\nJOIN Airports AS p ON TRIM(p.AirportCode) = TRIM(f.DestAirport)\nWHERE a.Airline = 'United Airlines' AND f.FlightNo = 29",
+    "SELECT TRIM(p.AirportName), TRIM(p.City)\nFROM Flights AS f\nJOIN Airlines AS a ON a.uid = f.Airline\nJOIN Airports AS p ON TRIM(p.AirportCode) = TRIM(f.DestAirport)\nWHERE a.Airline = 'United Airlines' AND f.FlightNo = 29"
+  ],
+  "dev37_turn1": [
+    "SELECT first_name,  last_name FROM players"
+  ],
+  "dev37_turn2": [
+    "SELECT first_name FROM Players WHERE hand = 'L'"
+  ],
+  "dev38_turn1": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) JOIN Airlines l ON l.uid = f.Airline WHERE LOWER(TRIM(a.City)) = 'aberdeen' AND l.Airline = 'United Airlines'"
+  ],
+  "dev38_turn2": [
+    "SELECT DISTINCT TRIM(a.City) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) JOIN Airlines l ON l.uid = f.Airline WHERE LOWER(TRIM(a.City)) <> 'aberdeen' AND l.Airline = 'United Airlines'"
+  ],
+  "dev39_turn1": [
+    "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID WHERE T2.Course   =   \"Math\""
+  ],
+  "dev39_turn2": [
+    "SELECT T2.Staring_Date  FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID where T2.Course  =  \"Math\""
+  ],
+  "dev40_turn1": [
+    "SELECT T1.Birth_Date FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Earnings ASC LIMIT 1"
+  ],
+  "dev40_turn2": [
+    "SELECT name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Earnings ASC LIMIT 1"
+  ],
+  "dev40_turn3": [
+    "SELECT Nationality FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Earnings ASC LIMIT 1"
+  ],
+  "dev41_turn1": [
+    "SELECT count ( * )  FROM poker_player"
+  ],
+  "dev41_turn2": [
+    "SELECT count ( * )  FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID WHERE T1.Height  >  200"
+  ],
+  "dev41_turn3": [
+    "SELECT avg ( T2.Earnings )  FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID WHERE T1.Height  >  200"
+  ],
+  "dev42_turn1": [
+    "SELECT s.stuid FROM student s WHERE EXISTS (SELECT 1 FROM has_pet h JOIN pets p ON p.petid = h.petid WHERE h.stuid = s.stuid AND p.pettype = 'dog')"
+  ],
+  "dev42_turn2": [
+    "SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'dog' intersect SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat'"
+  ],
+  "dev42_turn3": [
+    "SELECT s.fname, s.Age FROM student s WHERE EXISTS (SELECT 1 FROM has_pet h JOIN pets p ON p.petid = h.petid WHERE h.stuid = s.stuid AND p.pettype = 'dog')"
+  ],
+  "dev43_turn1": [
+    "SELECT count ( * )  from country"
+  ],
+  "dev43_turn2": [
+    "SELECT countrycode  from city where name  =  \"Herat\""
+  ],
+  "dev43_turn3": [
+    "SELECT population  from city where name  =  \"Qandahar\""
+  ],
+  "dev44_turn1": [
+    "select id from tv_channel where country in  ( SELECT country FROM tv_channel GROUP BY country HAVING count ( * )   >  2 ) "
+  ],
+  "dev44_turn2": [
+    "select package_option from tv_channel where country in  ( SELECT country FROM tv_channel GROUP BY country HAVING count ( * )   >  2 ) "
+  ],
+  "dev44_turn3": [
+    "SELECT Series_Name FROM TV_Channel ORDER BY Series_Name COLLATE NOCASE, Series_Name"
+  ],
+  "dev45_turn1": [
+    "SELECT count ( * )  FROM Dogs WHERE dog_id IN  (  SELECT dog_id FROM Treatments  ) "
+  ],
+  "dev45_turn2": [
+    "SELECT MIN(CAST(TRIM(d.Age) AS INTEGER)) AS Age\nFROM Dogs AS d\nWHERE TRIM(d.Age) GLOB '[0-9]*' AND TRIM(d.Age) NOT GLOB '*[^0-9]*'\n  AND EXISTS (SELECT 1 FROM Treatments AS t WHERE t.Dog_ID = d.Dog_ID)"
+  ],
+  "dev45_turn3": [
+    "SELECT MAX(CAST(TRIM(d.Age) AS INTEGER)) AS Age\nFROM Dogs AS d\nWHERE TRIM(d.Age) GLOB '[0-9]*' AND TRIM(d.Age) NOT GLOB '*[^0-9]*'\n  AND EXISTS (SELECT 1 FROM Treatments AS t WHERE t.Dog_ID = d.Dog_ID)"
+  ],
+  "dev45_turn4": [
+    "SELECT avg ( age )  FROM Dogs WHERE dog_id IN  (  SELECT dog_id FROM Treatments  ) "
+  ],
+  "dev46_turn1": [
+    "SELECT Name FROM country WHERE Name NOT IN  ( SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"English\" ) "
+  ],
+  "dev46_turn2": [
+    "SELECT SUM(c.Population) FROM Country c WHERE NOT EXISTS (SELECT 1 FROM CountryLanguage l WHERE l.CountryCode = c.Code AND l.Language = 'English')"
+  ],
+  "dev47_turn1": [
+    "SELECT T2.Weight FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId   =   T2.Id WHERE T1.MakeID  =  1"
+  ],
+  "dev47_turn2": [
+    "SELECT MIN(d.Year) FROM Cars_Data AS d JOIN Car_Names AS n ON d.Id = n.MakeId WHERE TRIM(n.Model) = 'buick'"
+  ],
+  "dev47_turn3": [
+    "SELECT T2.Horsepower FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId   =   T2.Id WHERE T1.Model  =  \"plymouth\""
+  ],
+  "dev47_turn4": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*'), four AS (SELECT n.Model, h.horsepower FROM hp h JOIN CARS_DATA d ON d.Id = h.Id JOIN CAR_NAMES n ON n.MakeId = h.Id WHERE d.Cylinders = 4) SELECT DISTINCT Model FROM four WHERE horsepower = (SELECT MAX(horsepower) FROM four)"
+  ],
+  "dev48_turn1": [
+    "select count ( * )  from cars_data where year = '1974'"
+  ],
+  "dev48_turn2": [
+    "select id  from cars_data where year = '1974' and Cylinders  =  '8'"
+  ],
+  "dev49_turn1": [
+    "select name from shop"
+  ],
+  "dev49_turn2": [
+    "SELECT t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id   =   t2.shop_id GROUP BY t1.shop_id"
+  ],
+  "dev49_turn3": [
+    "SELECT t2.name FROM hiring AS t1 JOIN shop AS t2 ON t1.shop_id   =   t2.shop_id GROUP BY t1.shop_id ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev50_turn1": [
+    "select count ( distinct Singer_ID )  from Singer"
+  ],
+  "dev50_turn2": [
+    "SELECT count ( DISTINCT T1.Name )  FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID WHERE T2.Sales > 300000"
+  ],
+  "dev50_turn3": [
+    "SELECT DISTINCT T1.Name FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID  =  T2.Singer_ID WHERE T2.Sales > 300000"
+  ],
+  "dev51_turn1": [
+    "SELECT contestant_name FROM CONTESTANTS"
+  ],
+  "dev51_turn2": [
+    "SELECT COUNT ( contestant_name )  FROM CONTESTANTS"
+  ],
+  "dev51_turn3": [
+    "SELECT contestant_name FROM CONTESTANTS WHERE contestant_number  =  1"
+  ],
+  "dev51_turn4": [
+    "SELECT contestant_name FROM CONTESTANTS WHERE contestant_number  =  2"
+  ],
+  "dev52_turn1": [
+    "SELECT TRIM(AirportName) FROM Airports"
+  ],
+  "dev52_turn2": [
+    "SELECT COUNT ( DISTINCT Flightno )  FROM flights"
+  ],
+  "dev52_turn3": [
+    "SELECT COUNT ( DISTINCT country )  FROM airports"
+  ],
+  "dev53_turn1": [
+    "SELECT count ( * )  from Breeds"
+  ],
+  "dev53_turn2": [
+    "SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code   =   T2.breed_code GROUP BY T1.breed_name ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev53_turn3": [
+    "SELECT T2.size_code FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code   =   T2.breed_code where T1.breed_name = \"Bulldog\""
+  ],
+  "dev53_turn4": [
+    "SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code   =   T2.breed_code GROUP BY T1.breed_name ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev54_turn1": [
+    "SELECT Name FROM conductor ORDER BY Year_of_Work DESC LIMIT 1"
+  ],
+  "dev54_turn2": [
+    "SELECT Year_of_Work FROM conductor where name = 'Robert Craft'"
+  ],
+  "dev54_turn3": [
+    "SELECT Name FROM conductor ORDER BY Year_of_Work asc LIMIT 1"
+  ],
+  "dev56_turn1": [
+    "select name from country where code not in  ( SELECT CountryCode FROM countrylanguage WHERE LANGUAGE   =   \"English\" ) "
+  ],
+  "dev56_turn2": [
+    "SELECT c.Name\nFROM country AS c\nWHERE c.GovernmentForm = 'Republic'\n  AND NOT EXISTS (\n      SELECT 1 FROM countrylanguage AS l\n      WHERE l.CountryCode = c.Code AND l.Language = 'English'\n  )"
+  ],
+  "dev57_turn1": [
+    "SELECT count ( * )  FROM votes WHERE state   =   'NY' or  state   =   'CA'"
+  ],
+  "dev57_turn2": [
+    "SELECT distinct contestant_number FROM votes"
+  ],
+  "dev57_turn3": [
+    "SELECT count ( * )  from votes where contestant_number  =  '5'"
+  ],
+  "dev58_turn1": [
+    "SELECT distinct Nationality FROM people"
+  ],
+  "dev58_turn2": [
+    "SELECT Nationality FROM people"
+  ],
+  "dev58_turn3": [
+    "SELECT count ( * )  FROM people where Nationality  =  'Russia'"
+  ],
+  "dev58_turn4": [
+    "SELECT count ( * )  FROM people where Nationality  =  'Bulgaria'"
+  ],
+  "dev59_turn1": [
+    "SELECT c.FullName\nFROM Car_Makers AS c JOIN Model_List AS m ON m.Maker = c.Id\nGROUP BY c.Id, c.FullName\nHAVING COUNT(DISTINCT m.ModelId) > 3"
+  ],
+  "dev59_turn2": [
+    "SELECT T1.id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker GROUP BY T1.Id HAVING count ( * )   >  3"
+  ],
+  "dev59_turn3": [
+    "SELECT T1.FullName ,  T1.Id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker GROUP BY T1.Id HAVING count ( * )   >  3"
+  ],
+  "dev60_turn1": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT AVG(horsepower) FROM hp"
+  ],
+  "dev60_turn2": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT Id FROM hp WHERE horsepower = (SELECT MAX(horsepower) FROM hp)"
+  ],
+  "dev60_turn3": [
+    "SELECT Accelerate FROM CARS_DATA WHERE Id = 39"
+  ],
+  "dev60_turn4": [
+    "SELECT Id FROM CARS_DATA WHERE Accelerate > 19.0"
+  ],
+  "dev61_turn1": [
+    "SELECT year from concert where concert_name  =  \"Auditions\""
+  ],
+  "dev61_turn2": [
+    "SELECT year from concert where concert_name  =  \"Super bootcamp\""
+  ],
+  "dev61_turn3": [
+    "SELECT year from concert where concert_name  =  \"Home Visits\""
+  ],
+  "dev61_turn4": [
+    "SELECT count ( * )  FROM concert WHERE YEAR   =   2014 OR YEAR   =   2015"
+  ],
+  "dev61_turn5": [
+    "SELECT count ( * )  FROM concert WHERE YEAR   =   2014"
+  ],
+  "dev61_turn6": [
+    "SELECT count ( * )  FROM concert WHERE YEAR   =   2015"
+  ],
+  "dev62_turn1": [
+    "SELECT distinct tourney_name FROM matches"
+  ],
+  "dev63_turn1": [
+    "SELECT count ( * )   from students"
+  ],
+  "dev63_turn2": [
+    "SELECT first_name ,  middle_name ,  last_name FROM Students ORDER BY date_left ASC LIMIT 1"
+  ],
+  "dev64_turn1": [
+    "SELECT TRIM(SourceAirport) FROM Flights WHERE FlightNo = 28"
+  ],
+  "dev64_turn2": [
+    "SELECT TRIM(City) FROM Airports WHERE TRIM(AirportCode) = 'APG'"
+  ],
+  "dev64_turn3": [
+    "SELECT a.AirportName FROM Airports a WHERE NOT EXISTS (SELECT 1 FROM Flights f WHERE TRIM(f.SourceAirport) = TRIM(a.AirportCode) OR TRIM(f.DestAirport) = TRIM(a.AirportCode))"
+  ],
+  "dev65_turn1": [
+    "SELECT MIN(Transcript_Date) FROM Transcripts"
+  ],
+  "dev67_turn1": [
+    "SELECT count ( * )  FROM Friend"
+  ],
+  "dev67_turn2": [
+    "SELECT avg ( grade )  FROM Highschooler"
+  ],
+  "dev67_turn3": [
+    "SELECT Name FROM Highschooler"
+  ],
+  "dev68_turn1": [
+    "select count ( * )  from poker_player"
+  ],
+  "dev68_turn2": [
+    "SELECT count ( * )  FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID WHERE T2.Earnings  >  300000"
+  ],
+  "dev68_turn3": [
+    "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID WHERE T2.Earnings  >  300000"
+  ],
+  "dev69_turn1": [
+    "SELECT count ( * )  from museum"
+  ],
+  "dev69_turn2": [
+    "SELECT Name, Num_Of_Staff FROM Museum"
+  ],
+  "dev69_turn3": [
+    "SELECT Museum_ID, Name from museum order by Num_of_Staff desc limit 1"
+  ],
+  "dev70_turn1": [
+    "SELECT count ( * )  FROM Students"
+  ],
+  "dev70_turn2": [
+    "SELECT first_name,middle_name,last_name  FROM Students"
+  ],
+  "dev70_turn3": [
+    "SELECT first_name, middle_name, last_name, date_first_registered FROM Students"
+  ],
+  "dev71_turn1": [
+    "SELECT count ( StuID )  FROM student"
+  ],
+  "dev71_turn2": [
+    "SELECT Fname, Age FROM Student WHERE LName = 'Smith'"
+  ],
+  "dev71_turn3": [
+    "SELECT s.Fname, s.Age, p.PetID\nFROM Student AS s LEFT JOIN Has_Pet AS p ON p.StuID = s.StuID\nWHERE s.LName = 'Smith'"
+  ],
+  "dev72_turn1": [
+    "SELECT distinct T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid"
+  ],
+  "dev72_turn2": [
+    "SELECT distinct T1.Fname, T1.Lname, T1.major, T1.age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid"
+  ],
+  "dev72_turn3": [
+    "SELECT s.fname, s.lname, s.major, s.Age FROM Student s WHERE EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND p.PetType <> 'cat')"
+  ],
+  "dev73_turn1": [
+    "SELECT count ( * )  FROM Dogs"
+  ],
+  "dev73_turn2": [
+    "SELECT age FROM Dogs where name  =  \"Kacey\""
+  ],
+  "dev73_turn3": [
+    "SELECT name FROM Dogs order by weight desc limit 1"
+  ],
+  "dev73_turn4": [
+    "SELECT size_code FROM Dogs where breed_code  =  \"BUL\""
+  ],
+  "dev74_turn1": [
+    "SELECT Name FROM country ORDER BY Population ASC LIMIT 3"
+  ],
+  "dev74_turn2": [
+    "SELECT Name FROM country ORDER BY surfacearea desc LIMIT 1"
+  ],
+  "dev74_turn3": [
+    "SELECT population from country where name  =  \"Antarctica\""
+  ],
+  "dev75_turn1": [
+    "SELECT AVG ( friend_id )  FROM friend"
+  ],
+  "dev75_turn2": [
+    "SELECT AVG ( grade )  FROM Highschooler"
+  ],
+  "dev75_turn3": [
+    "SELECT MAX ( grade )  FROM Highschooler"
+  ],
+  "dev76_turn1": [
+    "SELECT COUNT(DISTINCT e.student_id) FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id = e.degree_program_id WHERE p.degree_summary_name = 'Bachelor'"
+  ],
+  "dev76_turn2": [
+    "SELECT DISTINCT e.student_id FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id = e.degree_program_id WHERE p.degree_summary_name = 'Bachelor'"
+  ],
+  "dev76_turn3": [
+    "SELECT DISTINCT t1.first_name, t1.middle_name, t1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE t1.student_id  =  9"
+  ],
+  "dev76_turn4": [
+    "SELECT DISTINCT t1.first_name, t1.middle_name, t1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE t1.student_id  =  7"
+  ],
+  "dev76_turn5": [
+    "SELECT DISTINCT T1.first_name ,  T1.middle_name ,  T1.last_name, T3.degree_summary_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE T3.degree_summary_name   =   'Bachelor'"
+  ],
+  "dev76_turn6": [
+    "SELECT DISTINCT T3.degree_summary_description FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id"
+  ],
+  "dev76_turn7": [
+    "SELECT DISTINCT T1.student_ID FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE T3.degree_summary_name   =   'Bachelor'"
+  ],
+  "dev76_turn8": [
+    "SELECT DISTINCT T1.first_name ,  T1.middle_name ,  T1.last_name FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id   =   T2.student_id JOIN Degree_Programs AS T3 ON T2.degree_program_id   =   T3.degree_program_id WHERE T3.degree_summary_name   =   'Bachelor'"
+  ],
+  "dev77_turn1": [
+    "SELECT count ( DISTINCT Make )  FROM CAR_NAMES WHERE Model  =  'chevrolet'"
+  ],
+  "dev77_turn2": [
+    "SELECT count ( DISTINCT Model )  FROM CAR_NAMES"
+  ],
+  "dev77_turn3": [
+    "SELECT Model FROM CAR_NAMES GROUP BY Model ORDER BY count ( DISTINCT Make )  DESC LIMIT 1"
+  ],
+  "dev78_turn1": [
+    "SELECT T2.Name, T1.course_id FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID   =   T2.Teacher_ID"
+  ],
+  "dev78_turn2": [
+    "SELECT a.Teacher_ID, COUNT(DISTINCT a.Course_ID) FROM Course_Arrange a GROUP BY a.Teacher_ID"
+  ],
+  "dev78_turn3": [
+    "SELECT name from teacher where age < 30"
+  ],
+  "dev79_turn1": [
+    "SELECT date FROM performance WHERE TYPE LIKE \"%audition%\""
+  ],
+  "dev80_turn1": [
+    "SELECT birth_date FROM players where player_id = 200002"
+  ],
+  "dev80_turn2": [
+    "SELECT first_name FROM players where player_id = 200001"
+  ],
+  "dev80_turn3": [
+    "SELECT country_code FROM players GROUP BY country_code HAVING count ( * )  > 50"
+  ],
+  "dev81_turn1": [
+    "SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Name   =   \"Kabul\""
+  ],
+  "dev81_turn2": [
+    "SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Name   =   \"Herat\""
+  ],
+  "dev81_turn3": [
+    "SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Name   =   \"Qandahar\""
+  ],
+  "dev82_turn1": [
+    "SELECT YEAR FROM matches GROUP BY YEAR ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev82_turn2": [
+    "SELECT YEAR FROM matches GROUP BY YEAR ORDER BY count ( * )  LIMIT 1"
+  ],
+  "dev82_turn3": [
+    "SELECT YEAR, count ( * )  FROM matches GROUP BY YEAR ORDER BY count ( * )  LIMIT 1"
+  ],
+  "dev82_turn4": [
+    "SELECT year, count ( * )  from matches where year  =  2016"
+  ],
+  "dev82_turn5": [
+    "SELECT COUNT(*) FROM Matches WHERE Year = 2016 AND Surface = 'Hard'"
+  ],
+  "dev83_turn1": [
+    "SELECT  Id  FROM CAR_MAKERS"
+  ],
+  "dev83_turn2": [
+    "SELECT Id, Country FROM Car_Makers"
+  ],
+  "dev84_turn1": [
+    "select avg ( percentage )  from countrylanguage"
+  ],
+  "dev84_turn2": [
+    "select countrycode from countrylanguage where language  =  \"Dutch\" order by percentage desc limit 1"
+  ],
+  "dev84_turn3": [
+    "SELECT ROUND(ABS(AVG(CASE WHEN Language = 'Dutch' THEN Percentage END) - AVG(CASE WHEN Language = 'Papiamento' THEN Percentage END)), 2)\nFROM CountryLanguage\nWHERE Language IN ('Dutch', 'Papiamento')"
+  ],
+  "dev85_turn1": [
+    "SELECT Level_of_membership FROM visitor WHERE name  =   \"Gonzalo Higuaín \""
+  ],
+  "dev85_turn2": [
+    "SELECT name FROM visitor WHERE Level_of_membership =  5"
+  ],
+  "dev85_turn3": [
+    "SELECT count ( * )  FROM visitor WHERE Level_of_membership>5"
+  ],
+  "dev85_turn4": [
+    "SELECT age FROM visitor WHERE Level_of_membership   = 8"
+  ],
+  "dev85_turn5": [
+    "SELECT count ( * )  FROM visitor WHERE Level_of_membership > 4"
+  ],
+  "dev85_turn6": [
+    "SELECT name ,  Level_of_membership FROM visitor WHERE Level_of_membership  >  4 ORDER BY age DESC"
+  ],
+  "dev86_turn1": [
+    "WITH language_counts AS (\n    SELECT CountryCode, COUNT(DISTINCT Language) AS language_count\n    FROM CountryLanguage GROUP BY CountryCode\n)\nSELECT c.Name FROM Country AS c JOIN language_counts AS n ON n.CountryCode = c.Code\nWHERE n.language_count = (SELECT MAX(language_count) FROM language_counts)"
+  ],
+  "dev86_turn2": [
+    "SELECT count ( * )  FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode where T1.name  =  \"Canada\""
+  ],
+  "dev86_turn3": [
+    "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode where T1.name  =  \"Canada\""
+  ],
+  "dev86_turn4": [
+    "SELECT count ( distinct CountryCode )  FROM countrylanguage WHERE Language  =  \"Chinese\""
+  ],
+  "dev86_turn5": [
+    "SELECT NAME FROM country WHERE Continent  =  \"North America\""
+  ],
+  "dev86_turn6": [
+    "SELECT LANGUAGE FROM countrylanguage WHERE countrycode in  ( SELECT Code FROM country WHERE Continent  =  \"North America\" )  and IsOfficial  =  \"T\""
+  ],
+  "dev86_turn7": [
+    "SELECT LifeExpectancy FROM country WHERE name  =  \"Canada\""
+  ],
+  "dev87_turn1": [
+    "SELECT COUNT(*) FROM (SELECT StuID FROM Has_Pet GROUP BY StuID HAVING COUNT(DISTINCT PetID) > 1)"
+  ],
+  "dev87_turn2": [
+    "SELECT T1.lname, T1.fname  FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid GROUP BY T1.stuid HAVING count ( * )   >  1"
+  ],
+  "dev87_turn3": [
+    "SELECT Sex FROM Student WHERE FName = 'Tracy' AND LName = 'Kim'"
+  ],
+  "dev88_turn1": [
+    "select count ( * )  from  ( SELECT region FROM country WHERE Continent   =   \"Asia\" group by region ) "
+  ],
+  "dev88_turn2": [
+    "select count ( * )  from  ( SELECT region FROM country WHERE Continent   =   \"Europe\" group by region ) "
+  ],
+  "dev88_turn3": [
+    "SELECT sum ( SurfaceArea )  FROM country WHERE Continent   =   \"Asia\" OR Continent   =   \"Europe\""
+  ],
+  "dev89_turn1": [
+    "SELECT count ( * )  FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code   =  T2.template_type_code WHERE T1.template_type_description   =   \"Presentation\""
+  ],
+  "dev89_turn2": [
+    "SELECT T2.template_id FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code   =  T2.template_type_code WHERE T1.template_type_description   =   \"Presentation\""
+  ],
+  "dev89_turn3": [
+    "SELECT T2.template_id, T2.Template_Type_Code FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code   =  T2.template_type_code WHERE T1.template_type_description   =   \"Presentation\""
+  ],
+  "dev90_turn1": [
+    "SELECT count ( * )   FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev90_turn2": [
+    "SELECT student_course_id FROM Transcript_Contents GROUP BY student_course_id ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev90_turn3": [
+    "WITH appearances AS (\n    SELECT Student_Course_ID, COUNT(DISTINCT Transcript_ID) AS transcript_count\n    FROM Transcript_Contents WHERE Student_Course_ID IS NOT NULL\n    GROUP BY Student_Course_ID\n)\nSELECT MIN(transcript_count) FROM appearances"
+  ],
+  "dev90_turn4": [
+    "WITH appearances AS (SELECT student_course_id, COUNT(DISTINCT transcript_id) AS n FROM Transcript_Contents GROUP BY student_course_id) SELECT student_course_id FROM appearances WHERE n = (SELECT MIN(n) FROM appearances)"
+  ],
+  "dev90_turn5": [
+    "SELECT avg ( student_course_id )  FROM Transcript_Contents"
+  ],
+  "dev91_turn1": [
+    "SELECT property_name FROM Properties WHERE room_count  >  1"
+  ],
+  "dev91_turn2": [
+    "SELECT property_name FROM Properties WHERE property_type_code   =   \"House\" UNION SELECT property_name FROM Properties WHERE property_type_code   =   \"Apartment\" AND room_count  >  1"
+  ],
+  "dev91_turn3": [
+    "SELECT property_name, room_count FROM Properties WHERE property_type_code   =   \"House\" UNION SELECT property_name, room_count FROM Properties WHERE property_type_code   =   \"Apartment\" AND room_count  >  1"
+  ],
+  "dev91_turn4": [
+    "SELECT avg ( agreed_selling_price )  FROM Properties WHERE property_type_code   =   \"House\" AND room_count  >  1"
+  ],
+  "dev92_turn1": [
+    "SELECT count ( * )  from airports"
+  ],
+  "dev92_turn2": [
+    "SELECT count ( distinct sourceairport )  from flights"
+  ],
+  "dev92_turn3": [
+    "SELECT count ( * )  from flights where destairport like \"%ASY%\""
+  ],
+  "dev92_turn4": [
+    "SELECT COUNT(*) FROM Flights WHERE TRIM(DestAirport) = 'ASY' AND TRIM(SourceAirport) IN ('APG', 'ABR')"
+  ],
+  "dev93_turn1": [
+    "SELECT count ( * )  FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country   =   T2.CountryId WHERE T2.CountryName   =   'germany'"
+  ],
+  "dev93_turn2": [
+    "SELECt T1.maker FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country   =   T2.CountryId WHERE T2.CountryName   =   'germany'"
+  ],
+  "dev93_turn3": [
+    "SELECT COUNT(*)\nFROM Car_Names AS n\nWHERE EXISTS (\n    SELECT 1\n    FROM Model_List AS m\n    JOIN Car_Makers AS a ON a.Id = m.Maker\n    JOIN Countries AS c ON c.CountryId = a.Country\n    WHERE TRIM(m.Model) = TRIM(n.Model) AND LOWER(TRIM(c.CountryName)) = 'usa'\n)"
+  ],
+  "dev93_turn4": [
+    "SELECT TRIM(n.Make) AS Name\nFROM Car_Names AS n\nWHERE EXISTS (\n    SELECT 1\n    FROM Model_List AS m\n    JOIN Car_Makers AS a ON a.Id = m.Maker\n    JOIN Countries AS c ON c.CountryId = a.Country\n    WHERE TRIM(m.Model) = TRIM(n.Model) AND LOWER(TRIM(c.CountryName)) = 'usa'\n)"
+  ],
+  "dev94_turn1": [
+    "SELECT first_name ,  last_name, state FROM Owners"
+  ],
+  "dev94_turn2": [
+    "SELECT first_name ,  last_name, email_address FROM Owners"
+  ],
+  "dev94_turn3": [
+    "SELECT first_name ,  last_name ,  email_address FROM Owners WHERE state LIKE '%North%'"
+  ],
+  "dev95_turn1": [
+    "SELECT city FROM employee WHERE age  <  30 GROUP BY city HAVING count ( * )   >  1"
+  ],
+  "dev95_turn2": [
+    "SELECT city FROM employee WHERE age  >  30 GROUP BY city HAVING count ( * )   >  1"
+  ],
+  "dev95_turn3": [
+    "SELECT Name, Age FROM employee WHERE age  >  30"
+  ],
+  "dev95_turn4": [
+    "SELECT Name, Age FROM employee WHERE age  <  30"
+  ],
+  "dev95_turn5": [
+    "SELECT City FROM employee WHERE age  <  29"
+  ],
+  "dev96_turn1": [
+    "SELECT count ( * )  FROM Owners"
+  ],
+  "dev96_turn2": [
+    "SELECT MIN(CAST(TRIM(d.Age) AS INTEGER)) AS Age\nFROM Dogs AS d\nWHERE TRIM(d.Age) GLOB '[0-9]*' AND TRIM(d.Age) NOT GLOB '*[^0-9]*'"
+  ],
+  "dev96_turn3": [
+    "SELECT name FROM Dogs ORDER BY age ASC LIMIT 1"
+  ],
+  "dev96_turn4": [
+    "SELECT T1.first_name, T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T2.name  =  \"Evangeline\""
+  ],
+  "dev97_turn1": [
+    "SELECT s.Singer_ID FROM Singer s WHERE NOT EXISTS (SELECT 1 FROM Song g WHERE g.Singer_ID = s.Singer_ID)"
+  ],
+  "dev98_turn1": [
+    "SELECT Name FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+  ],
+  "dev98_turn2": [
+    "SELECT Citizenship FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949"
+  ],
+  "dev98_turn3": [
+    "SELECT name FROM singer WHERE Birth_Year   =   1948 OR Birth_Year   =   1949 order by Net_Worth_Millions desc limit 1"
+  ],
+  "dev98_turn4": [
+    "SELECT CASE WHEN MAX(Net_Worth_Millions) > 30 THEN 'Yes' WHEN MAX(Net_Worth_Millions) <= 30 THEN 'No' END\nFROM Singer WHERE Birth_Year IN (1948, 1949)"
+  ],
+  "dev98_turn5": [
+    "SELECT MIN(Net_Worth_Millions) FROM Singer WHERE Birth_Year BETWEEN 1948 AND 1949"
+  ],
+  "dev99_turn1": [
+    "SELECT count ( * )  FROM battle WHERE id NOT IN  (  SELECT lost_in_battle FROM ship WHERE tonnage   =   '225'  ) "
+  ],
+  "dev99_turn2": [
+    "SELECT count ( * )  FROM battle WHERE id IN  (  SELECT lost_in_battle FROM ship WHERE tonnage   =   '225'  ) "
+  ],
+  "dev99_turn3": [
+    "SELECT count ( * )  FROM ship WHERE tonnage   =   '225'"
+  ],
+  "dev99_turn4": [
+    "SELECT result FROM battle WHERE id IN  (  SELECT lost_in_battle FROM ship WHERE tonnage   =   '225'  ) "
+  ],
+  "dev100_turn1": [
+    "SELECT Fullname FROM car_makers WHERE maker  =  \"amc\""
+  ],
+  "dev100_turn2": [
+    "SELECT CountryName FROM Countries WHERE CountryId IN (1, 2, 3)"
+  ],
+  "dev100_turn3": [
+    "SELECT modelid FROM model_list WHERE model  =  \"amc\""
+  ],
+  "dev100_turn4": [
+    "SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId   =   T2.Country GROUP BY T1.countryId HAVING count ( * )   >  3 UNION SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId   =   T2.Country JOIN MODEL_LIST AS T3 ON T2.Id   =   T3.Maker WHERE T3.Model   =   'fiat'"
+  ],
+  "dev101_turn1": [
+    "SELECT Money_Rank FROM poker_player ORDER BY Earnings DESC LIMIT 1"
+  ],
+  "dev101_turn2": [
+    "SELECT People_ID FROM poker_player ORDER BY Earnings DESC LIMIT 1"
+  ],
+  "dev101_turn3": [
+    "SELECT Best_Finish FROM poker_player ORDER BY Earnings DESC LIMIT 1"
+  ],
+  "dev101_turn4": [
+    "SELECT Earnings FROM poker_player order by Earnings desc limit 1"
+  ],
+  "dev102_turn1": [
+    "SELECT COUNT ( DISTINCT Orchestra )  FROM orchestra"
+  ],
+  "dev102_turn2": [
+    "SELECT COUNT ( Orchestra )  FROM orchestra WHERE Orchestra_ID NOT IN  ( SELECT Orchestra_ID FROM performance ) "
+  ],
+  "dev102_turn3": [
+    "SELECT Orchestra_ID, Orchestra FROM orchestra WHERE Orchestra_ID NOT IN  ( SELECT Orchestra_ID FROM performance ) "
+  ],
+  "dev103_turn1": [
+    "SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id   =   T2.stadium_id WHERE T1.Year   =   2014 INTERSECT SELECT T2.name ,  T2.location FROM concert AS T1 JOIN stadium AS T2 ON T1.stadium_id   =   T2.stadium_id WHERE T1.Year   =   2015"
+  ],
+  "dev103_turn2": [
+    "SELECT year from concert where concert_name like \"%Super bootcamp%\""
+  ],
+  "dev103_turn3": [
+    "SELECT year from concert where concert_name like \"%Auditions%\""
+  ],
+  "dev103_turn4": [
+    "SELECT T1.name from stadium as T1 join  concert as T2 on T1.stadium_id  =  T2.stadium_id where T2.concert_name like \"%Auditions%\""
+  ],
+  "dev103_turn5": [
+    "SELECT s.Name, s.Location FROM Stadium AS s\nWHERE EXISTS (SELECT 1 FROM Concert AS c WHERE c.Stadium_ID = s.Stadium_ID AND c.Year IN (2014, 2015))"
+  ],
+  "dev104_turn1": [
+    "SELECT count ( * )  FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline   =   T1.uid WHERE T1.Airline   =   \"United Airlines\""
+  ],
+  "dev104_turn2": [
+    "SELECT count ( distinct T2.DestAirport )  FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T2.Airline   =   T1.uid WHERE T1.Airline   =   \"United Airlines\""
+  ],
+  "dev104_turn3": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE l.Airline = 'United Airlines' AND TRIM(f.DestAirport) = 'ASY'"
+  ],
+  "dev105_turn1": [
+    "SELECT degree_program_id from Student_Enrolment"
+  ],
+  "dev105_turn2": [
+    "SELECT semester_id from Student_Enrolment"
+  ],
+  "dev105_turn3": [
+    "SELECT semester_name from semesters"
+  ],
+  "dev105_turn4": [
+    "SELECT T1.semester_name ,  T1.semester_id FROM Semesters AS T1 JOIN Student_Enrolment AS T2 ON T1.semester_id   =   T2.semester_id GROUP BY T1.semester_id ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev106_turn1": [
+    "SELECT GovernmentForm, avg ( LifeExpectancy )  FROM country GROUP BY GovernmentForm"
+  ],
+  "dev106_turn2": [
+    "SELECT GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+  ],
+  "dev106_turn3": [
+    "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+  ],
+  "dev107_turn1": [
+    "SELECT id FROM TV_Channel EXCEPT SELECT channel FROM cartoon WHERE directed_by   =   'Ben Jones'"
+  ],
+  "dev107_turn2": [
+    "SELECT id FROM TV_Channel where id in  ( SELECT channel FROM cartoon WHERE directed_by   =   'Ben Jones' ) "
+  ],
+  "dev107_turn3": [
+    "SELECT Title FROM Cartoon where directed_by   =   'Ben Jones'"
+  ],
+  "dev108_turn1": [
+    "SELECT Document_ID FROM Documents"
+  ],
+  "dev108_turn2": [
+    "SELECT d.Document_ID, COUNT(p.Paragraph_ID) FROM Documents d LEFT JOIN Paragraphs p ON p.Document_ID = d.Document_ID GROUP BY d.Document_ID"
+  ],
+  "dev108_turn3": [
+    "SELECT d.Document_ID, COUNT(p.Paragraph_ID) FROM Documents d LEFT JOIN Paragraphs p ON p.Document_ID = d.Document_ID GROUP BY d.Document_ID ORDER BY d.Document_ID"
+  ],
+  "dev109_turn1": [
+    "SELECT  \nowner_id,zip_code from Owners"
+  ],
+  "dev109_turn2": [
+    "SELECT T1.owner_id , T2.dog_id ,T3.cost_of_treatment  FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id"
+  ],
+  "dev109_turn3": [
+    "SELECT  T1.first_name,T1.owner_id  FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id GROUP BY T1.owner_id ORDER BY sum ( T3.cost_of_treatment )  DESC LIMIT 1"
+  ],
+  "dev109_turn4": [
+    "SELECT last_name  from Owners where first_name = \"Jaclyn\""
+  ],
+  "dev109_turn5": [
+    "SELECT T1.owner_id , T1.zip_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id  =  T2.owner_id JOIN Treatments AS T3 ON T2.dog_id  =  T3.dog_id GROUP BY T1.owner_id ORDER BY sum ( T3.cost_of_treatment )  DESC LIMIT 1"
+  ],
+  "dev110_turn1": [
+    "SELECT FlightNo FROM Flights"
+  ],
+  "dev110_turn2": [
+    "SELECT FlightNo, TRIM(DestAirport) FROM Flights"
+  ],
+  "dev110_turn3": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) IN ('aberdeen', 'abilene')"
+  ],
+  "dev110_turn4": [
+    "WITH arrivals AS (SELECT TRIM(a.City) AS City, COUNT(*) AS n FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) GROUP BY TRIM(a.City)) SELECT City FROM arrivals WHERE n = (SELECT MAX(n) FROM arrivals)"
+  ],
+  "dev111_turn1": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.DestAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+  ],
+  "dev111_turn2": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airports a ON TRIM(f.SourceAirport) = TRIM(a.AirportCode) WHERE LOWER(TRIM(a.City)) = 'aberdeen'"
+  ],
+  "dev112_turn1": [
+    "SELECT Name FROM country WHERE Continent   =   \"Africa\"  AND population  <   ( SELECT max ( population )  FROM country WHERE Continent   =   \"Asia\" ) "
+  ],
+  "dev112_turn2": [
+    "SELECT continent FROM country WHERE name  =  \"Aruba\""
+  ],
+  "dev112_turn3": [
+    "SELECT localname FROM country WHERE name  =  \"Angola\""
+  ],
+  "dev112_turn4": [
+    "SELECT SurfaceArea FROM country WHERE name  =  \"Afghanistan\""
+  ],
+  "dev112_turn5": [
+    "SELECT Code FROM country WHERE name  =  \"Aruba\""
+  ],
+  "dev113_turn1": [
+    "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs"
+  ],
+  "dev113_turn2": [
+    "SELECT email_address FROM Professionals WHERE First_Name  =  \"Taryn\""
+  ],
+  "dev113_turn3": [
+    "SELECT state FROM Professionals WHERE First_Name  =  \"Jayson\""
+  ],
+  "dev114_turn1": [
+    "SELECT DISTINCT T1.Maker FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker JOIN CAR_NAMES AS T3 ON T2.model   =   T3.model JOIN CARS_DATA AS T4 ON T3.MakeId   =   T4.id WHERE T4.year   =   '1970'"
+  ],
+  "dev114_turn2": [
+    "SELECT T3.model, T3.make FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker JOIN CAR_NAMES AS T3 ON T2.model   =   T3.model JOIN CARS_DATA AS T4 ON T3.MakeId   =   T4.id WHERE T4.year   =   '1970'",
+    "SELECT n.Model, n.Make\nFROM Car_Names AS n JOIN Cars_Data AS d ON d.Id = n.MakeId\nWHERE d.Year = 1970"
+  ],
+  "dev114_turn3": [
+    "SELECT DISTINCT c.FullName\nFROM Cars_Data AS d\nLEFT JOIN Car_Names AS n ON n.MakeId = d.Id\nLEFT JOIN Model_List AS m ON TRIM(m.Model) = TRIM(n.Model)\nLEFT JOIN Car_Makers AS c ON c.Id = m.Maker\nWHERE d.Year = 1970\n  AND d.Weight = (SELECT MAX(Weight) FROM Cars_Data WHERE Year = 1970)"
+  ],
+  "dev115_turn1": [
+    "SELECT Series_Name, ID FROM TV_Channel"
+  ],
+  "dev115_turn2": [
+    "SELECT series_name FROM TV_Channel EXCEPT SELECT series_name FROM TV_channel WHERE language  =  'Italian'"
+  ],
+  "dev115_turn3": [
+    "SELECT id FROM TV_Channel EXCEPT SELECT channel FROM cartoon WHERE directed_by  =  'Ben Jones'"
+  ],
+  "dev116_turn1": [
+    "select avg ( Number_products )  from shop"
+  ],
+  "dev116_turn2": [
+    "select Name from shop where Number_products > 6685"
+  ],
+  "dev116_turn3": [
+    "select count ( * )  from shop"
+  ],
+  "dev118_turn1": [
+    "SELECT c.Name FROM Country AS c\nWHERE EXISTS (\n    SELECT 1 FROM CountryLanguage AS l\n    WHERE l.CountryCode = c.Code AND l.IsOfficial = 'T' AND l.Language IN ('English', 'Dutch')\n)"
+  ],
+  "dev118_turn2": [
+    "SELECT T2.language FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T1.name  =  \"Belgium\" and T2.isofficial  =  \"T\""
+  ],
+  "dev118_turn3": [
+    "SELECT T1.name FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T2.language  =  \"Arabic\""
+  ],
+  "dev118_turn4": [
+    "SELECT T2.language FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T1.name  =  \"Egypt\""
+  ],
+  "dev118_turn5": [
+    "SELECT count ( T1.name )  FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T2.Language  =  \"Arabic\" and T2.isOfficial  =  \"T\""
+  ],
+  "dev118_turn6": [
+    "SELECT T1.name FROM country as T1 join countrylanguage as T2 on T1.code  =  T2.countrycode where T2.Language  =  \"Arabic\" and T2.isOfficial  =  \"T\""
+  ],
+  "dev119_turn1": [
+    "SELECT name,population FROM country WHERE Continent   =   \"Africa\""
+  ],
+  "dev119_turn2": [
+    "SELECT name,population FROM country WHERE Continent   =   \"Asia\""
+  ],
+  "dev119_turn3": [
+    "SELECT Name FROM country WHERE Continent   =   \"Asia\"  AND population  >   ( SELECT min ( population )  FROM country WHERE Continent   =   \"Africa\" ) "
+  ],
+  "dev119_turn4": [
+    "SELECT Name,population FROM country WHERE Continent   =   \"Asia\"  AND population  >   ( SELECT min ( population )  FROM country WHERE Continent   =   \"Africa\" ) "
+  ],
+  "dev119_turn5": [
+    "SELECT Name,GovernmentForm FROM country WHERE Continent   =   \"Asia\"  AND population  >   ( SELECT min ( population )  FROM country WHERE Continent   =   \"Africa\" ) "
+  ],
+  "dev120_turn1": [
+    "SELECT Name FROM country WHERE Continent   =   \"Asia\" ORDER BY LifeExpectancy LIMIT 1"
+  ],
+  "dev120_turn2": [
+    "SELECT Name FROM Country WHERE Continent = 'Africa' AND LifeExpectancy IS NOT NULL AND LifeExpectancy = (SELECT MIN(LifeExpectancy) FROM Country WHERE Continent = 'Africa')"
+  ],
+  "dev120_turn3": [
+    "SELECT GNP FROM country WHERE name = \"Afghanistan\""
+  ],
+  "dev120_turn4": [
+    "SELECT Population FROM country WHERE name = \"Afghanistan\""
+  ],
+  "dev121_turn1": [
+    "SELECT Earnings FROM Poker_Player WHERE Best_Finish = 1"
+  ],
+  "dev121_turn2": [
+    "SELECT p.Name, pp.Earnings\nFROM Poker_Player AS pp LEFT JOIN People AS p ON p.People_ID = pp.People_ID\nORDER BY pp.Earnings DESC, pp.Poker_Player_ID"
+  ],
+  "dev121_turn3": [
+    "SELECT Final_Table_Made FROM poker_player order by Earnings asc limit 1"
+  ],
+  "dev121_turn4": [
+    "SELECT Final_Table_Made FROM poker_player order by Earnings desc limit 1"
+  ],
+  "dev122_turn1": [
+    "SELECT t.Template_ID, d.Document_ID\nFROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID"
+  ],
+  "dev122_turn2": [
+    "SELECT t.Template_ID, d.Document_ID\nFROM Templates AS t LEFT JOIN Documents AS d ON d.Template_ID = t.Template_ID"
+  ],
+  "dev122_turn3": [
+    "SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents"
+  ],
+  "dev122_turn4": [
+    "SELECT t.template_id, t.template_type_code FROM Templates t WHERE NOT EXISTS (SELECT 1 FROM Documents d WHERE d.template_id = t.template_id)"
+  ],
+  "dev123_turn1": [
+    "SELECT count ( * )  FROM Dogs WHERE dog_id IN  (  SELECT dog_id FROM Treatments  ) "
+  ],
+  "dev123_turn2": [
+    "SELECT MIN(CAST(TRIM(d.Age) AS INTEGER)) AS Age\nFROM Dogs AS d\nWHERE TRIM(d.Age) GLOB '[0-9]*' AND TRIM(d.Age) NOT GLOB '*[^0-9]*'\n  AND EXISTS (SELECT 1 FROM Treatments AS t WHERE t.Dog_ID = d.Dog_ID)"
+  ],
+  "dev123_turn3": [
+    "SELECT MAX(CAST(TRIM(d.Age) AS INTEGER)) AS Age\nFROM Dogs AS d\nWHERE TRIM(d.Age) GLOB '[0-9]*' AND TRIM(d.Age) NOT GLOB '*[^0-9]*'\n  AND EXISTS (SELECT 1 FROM Treatments AS t WHERE t.Dog_ID = d.Dog_ID)"
+  ],
+  "dev123_turn4": [
+    "SELECT avg ( age )  FROM Dogs WHERE dog_id IN  (  SELECT dog_id FROM Treatments  ) "
+  ],
+  "dev124_turn1": [
+    "SELECT COUNT(DISTINCT semester_name) FROM Semesters"
+  ],
+  "dev124_turn2": [
+    "SELECT semester_name FROM Semesters WHERE semester_id NOT IN (  SELECT semester_id FROM Student_Enrolment  ) "
+  ],
+  "dev124_turn3": [
+    "SELECT semester_id,semester_name,semester_description FROM Semesters WHERE semester_id NOT IN (  SELECT semester_id FROM Student_Enrolment  ) "
+  ],
+  "dev125_turn1": [
+    "SELECT count ( * ) FROM student WHERE Sex = \"F\""
+  ],
+  "dev125_turn2": [
+    "SELECT TRIM(COALESCE(Fname, '') || ' ' || COALESCE(LName, '')) AS Full_Name\nFROM Student WHERE Age = (SELECT MIN(Age) FROM Student WHERE Age <> '')"
+  ],
+  "dev125_turn3": [
+    "SELECT avg ( age )  FROM student WHERE stuid NOT IN  ( SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid ) "
+  ],
+  "dev125_turn4": [
+    "SELECT city_code  FROM student WHERE \nStuID = 1003"
+  ],
+  "dev126_turn1": [
+    "SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id  =  T2.Channel WHERE T2.written_by   =   'Todd Casey'"
+  ],
+  "dev126_turn2": [
+    "SELECT title FROM cartoon  WHERE written_by   =   'Todd Casey'"
+  ],
+  "dev126_turn3": [
+    "SELECT directed_by FROM cartoon WHERE title  =  \"Enter the Outsiders!\""
+  ],
+  "dev127_turn1": [
+    "SELECT count ( distinct language )  from countrylanguage"
+  ],
+  "dev127_turn2": [
+    "SELECT population from country where name  =  \"Aruba\""
+  ],
+  "dev127_turn3": [
+    "SELECT GNPOLD from country where name  =  \"Afghanistan\""
+  ],
+  "dev128_turn1": [
+    "SELECT country_code FROM players GROUP BY country_code HAVING count ( * )   >  50"
+  ],
+  "dev128_turn2": [
+    "SELECT country_code FROM players GROUP BY country_code HAVING count ( * )   <  40"
+  ],
+  "dev128_turn3": [
+    "SELECT first_name,last_name FROM players where country_code = 'AHO'"
+  ],
+  "dev128_turn4": [
+    "SELECT player_id FROM players where country_code = 'AHO'"
+  ],
+  "dev128_turn5": [
+    "SELECT hand FROM players where player_id = 206449"
+  ],
+  "dev128_turn6": [
+    "SELECT COUNT(*) FROM Players p JOIN Players previous ON previous.player_id = 206449 AND p.hand = previous.hand WHERE p.player_id <> previous.player_id"
+  ],
+  "dev129_turn1": [
+    "SELECT name FROM battle EXCEPT SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel'"
+  ],
+  "dev129_turn2": [
+    "SELECT RESULT  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+  ],
+  "dev129_turn3": [
+    "SELECT bulgarian_commander FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+  ],
+  "dev129_turn4": [
+    "SELECT date FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+  ],
+  "dev129_turn5": [
+    "SELECT  latin_commander  FROM battle where name not in  ( SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle WHERE T2.location   =   'English Channel' ) "
+  ],
+  "dev130_turn1": [
+    "SELECT COUNT ( * )  FROM shop"
+  ],
+  "dev130_turn2": [
+    "SELECT MAX ( Number_products )  FROM shop"
+  ],
+  "dev130_turn3": [
+    "SELECT MIN ( Number_products )  FROM shop"
+  ],
+  "dev131_turn1": [
+    "SELECT T1.breed_name FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code   =   T2.breed_code GROUP BY T1.breed_name ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev131_turn2": [
+    "SELECT count ( * )  FROM Breeds AS T1 JOIN Dogs AS T2 ON T1.breed_code   =   T2.breed_code where T1.breed_name  =  \"Bulldog\""
+  ],
+  "dev132_turn1": [
+    "SELECT s.fname FROM student s WHERE EXISTS (SELECT 1 FROM has_pet h JOIN pets p ON p.petid = h.petid WHERE h.stuid = s.stuid AND p.pettype = 'dog')"
+  ],
+  "dev132_turn2": [
+    "SELECT COUNT(DISTINCT StuID) FROM Has_Pet"
+  ],
+  "dev132_turn3": [
+    "SELECT T3.pet_age FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid JOIN pets AS T3 ON T3.petid   =   T2.petid WHERE T1.Fname  =  \"Linda\""
+  ],
+  "dev133_turn1": [
+    "SELECT TRIM(Name) FROM Visitor WHERE Level_Of_Membership > 4"
+  ],
+  "dev133_turn2": [
+    "SELECT TRIM(Name), Age FROM Visitor WHERE Level_Of_Membership > 4"
+  ],
+  "dev133_turn3": [
+    "SELECT TRIM(Name), Age FROM Visitor WHERE Level_Of_Membership > 4 ORDER BY Age DESC"
+  ],
+  "dev133_turn4": [
+    "SELECT id FROM visitor WHERE Level_of_membership  >  4 ORDER BY age DESC"
+  ],
+  "dev134_turn1": [
+    "SELECT first_name, middle_name, last_name FROM Students WHERE student_id IN (SELECT student_id FROM Student_Enrolment GROUP BY student_id, semester_id HAVING COUNT(DISTINCT degree_program_id) = 2)"
+  ],
+  "dev134_turn2": [
+    "SELECT DISTINCT student_id FROM (SELECT student_id FROM Student_Enrolment GROUP BY student_id, semester_id HAVING COUNT(DISTINCT degree_program_id) = 2)"
+  ],
+  "dev134_turn3": [
+    "SELECT email_address FROM Students where student_id  =  4"
+  ],
+  "dev134_turn4": [
+    "SELECT date_first_registered FROM Students where first_name  =  'Timmothy' and middle_name  =  'Anna' and last_name  =  'Ward'"
+  ],
+  "dev135_turn1": [
+    "SELECT count ( * )  FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T1.state   =   'Virginia'"
+  ],
+  "dev135_turn2": [
+    "SELECT T1.first_name, T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T1.state   =   'Virginia'"
+  ],
+  "dev135_turn3": [
+    "SELECT T2.name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T1.state   =   'Virginia'"
+  ],
+  "dev135_turn4": [
+    "SELECT T2.breed_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T2.name  =  \"Bessie\""
+  ],
+  "dev135_turn5": [
+    "SELECT T2.size_code FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T2.name  =  \"Bessie\""
+  ],
+  "dev136_turn1": [
+    "SELECT COUNT(DISTINCT Record_Company) FROM Orchestra"
+  ],
+  "dev136_turn2": [
+    "SELECT count ( Orchestra_ID )  FROM orchestra"
+  ],
+  "dev136_turn3": [
+    "SELECT Orchestra FROM Orchestra ORDER BY Year_of_Founded, Orchestra COLLATE NOCASE, Orchestra"
+  ],
+  "dev136_turn4": [
+    "select year_of_founded  from orchestra where orchestra = 'Royal Danish Orchestra'"
+  ],
+  "dev136_turn5": [
+    "SELECT Record_Company FROM orchestra GROUP BY Record_Company ORDER BY COUNT ( * )  DESC LIMIT 1"
+  ],
+  "dev137_turn1": [
+    "SELECT COUNT(*) FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE l.Airline = 'United Airlines' AND TRIM(f.DestAirport) = 'ASY'"
+  ],
+  "dev137_turn2": [
+    "select uid from airlines where airline  =  \"United Airlines\""
+  ],
+  "dev137_turn3": [
+    "SELECT count ( * )  FROM FLIGHTS WHERE airline  =  1 and DestAirport   =   \" ASY\""
+  ],
+  "dev138_turn1": [
+    "SELECT count ( * )  FROM CAR_names where model  =  \"volvo\""
+  ],
+  "dev138_turn2": [
+    "SELECT T1.id FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Model  =  'volvo' ORDER BY T1.accelerate ASC LIMIT 1"
+  ],
+  "dev138_turn3": [
+    "SELECT T1.cylinders FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T2.Model  =  'volvo' ORDER BY T1.accelerate ASC LIMIT 1"
+  ],
+  "dev139_turn1": [
+    "SELECT count ( * )  FROM Highschooler"
+  ],
+  "dev139_turn2": [
+    "SELECT count ( * )  FROM Friend"
+  ],
+  "dev139_turn3": [
+    "SELECT s.Name FROM Highschooler AS s\nWHERE EXISTS (SELECT 1 FROM Friend AS f WHERE f.Student_ID = s.ID)"
+  ],
+  "dev140_turn1": [
+    "SELECT DISTINCT e.semester_id FROM Student_Enrolment e JOIN Degree_Programs p ON p.degree_program_id = e.degree_program_id WHERE p.degree_summary_name = 'Bachelor'"
+  ],
+  "dev140_turn2": [
+    "SELECT T1.degree_summary_description FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id  =  T2.degree_program_id WHERE T2.student_id  =  14"
+  ],
+  "dev141_turn1": [
+    "WITH rated AS (SELECT n.Model, CAST(d.MPG AS REAL) AS mpg FROM CARS_DATA d JOIN CAR_NAMES n ON n.MakeId = d.Id WHERE TRIM(d.MPG) GLOB '[0-9]*' AND TRIM(d.MPG) NOT GLOB '*[^0-9.]*') SELECT DISTINCT Model FROM rated WHERE mpg = (SELECT MAX(mpg) FROM rated)"
+  ],
+  "dev141_turn2": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*'), models AS (SELECT n.Model, h.horsepower FROM hp h JOIN CAR_NAMES n ON n.MakeId = h.Id) SELECT DISTINCT Model FROM models WHERE horsepower = (SELECT MAX(horsepower) FROM models)"
+  ],
+  "dev142_turn1": [
+    "SELECT Age from employee where Name = 'George Chuter'"
+  ],
+  "dev142_turn2": [
+    "SELECT Age from employee where Name = 'Lee Mears'"
+  ],
+  "dev142_turn3": [
+    "SELECT t1.name FROM employee AS t1 JOIN evaluation AS t2 ON t1.Employee_ID  =  t2.Employee_ID ORDER BY t2.bonus DESC LIMIT 1"
+  ],
+  "dev143_turn1": [
+    "SELECT Name FROM people WHERE People_ID NOT IN  ( SELECT People_ID FROM poker_player ) "
+  ],
+  "dev143_turn2": [
+    "SELECT Name FROM people WHERE People_ID IN  ( SELECT People_ID FROM poker_player ) "
+  ],
+  "dev145_turn1": [
+    "SELECT DISTINCT T2.Model FROM CAR_NAMES AS T1 JOIN MODEL_LIST AS T2 ON T1.Model   =   T2.Model JOIN CAR_MAKERS AS T3 ON T2.Maker   =   T3.Id JOIN CARS_DATA AS T4 ON T1.MakeId   =   T4.Id WHERE T3.FullName   =   'General Motors'"
+  ],
+  "dev145_turn2": [
+    "WITH model_flags AS (\n    SELECT m.Model,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Makers AS c\n               WHERE c.Id = m.Maker AND c.FullName = 'General Motors'\n           )) AS is_gm,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Names AS n\n               JOIN Cars_Data AS d ON d.Id = n.MakeId\n               WHERE TRIM(n.Model) = TRIM(m.Model) AND d.Weight > 3500\n           )) AS is_heavy\n    FROM Model_List AS m\n    GROUP BY m.Model\n)\nSELECT Model FROM model_flags WHERE is_heavy"
+  ],
+  "dev145_turn3": [
+    "WITH model_flags AS (\n    SELECT m.Model,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Makers AS c\n               WHERE c.Id = m.Maker AND c.FullName = 'General Motors'\n           )) AS is_gm,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Names AS n\n               JOIN Cars_Data AS d ON d.Id = n.MakeId\n               WHERE TRIM(n.Model) = TRIM(m.Model) AND d.Weight > 3500\n           )) AS is_heavy\n    FROM Model_List AS m\n    GROUP BY m.Model\n)\nSELECT Model FROM model_flags WHERE is_gm OR is_heavy"
+  ],
+  "dev145_turn4": [
+    "WITH model_flags AS (\n    SELECT m.Model,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Makers AS c\n               WHERE c.Id = m.Maker AND c.FullName = 'General Motors'\n           )) AS is_gm,\n           MAX(EXISTS (\n               SELECT 1 FROM Car_Names AS n\n               JOIN Cars_Data AS d ON d.Id = n.MakeId\n               WHERE TRIM(n.Model) = TRIM(m.Model) AND d.Weight > 3500\n           )) AS is_heavy\n    FROM Model_List AS m\n    GROUP BY m.Model\n)\nSELECT Model FROM model_flags WHERE is_gm <> is_heavy"
+  ],
+  "dev146_turn1": [
+    "SELECT height FROM people where name  =  \"Aleksey Ostapenko\""
+  ],
+  "dev146_turn2": [
+    "SELECT name FROM people where birth_date  =  \"August 16, 1982\""
+  ],
+  "dev146_turn3": [
+    "SELECT people_id FROM people where nationality  =  \"Russia\""
+  ],
+  "dev146_turn4": [
+    "SELECT Nationality FROM people GROUP BY Nationality HAVING COUNT ( * )    > =    2"
+  ],
+  "dev147_turn1": [
+    "SELECT Population FROM country where Name   =   \"Afghanistan\""
+  ],
+  "dev147_turn2": [
+    "SELECT Population FROM country where Name   =   \"Aruba\""
+  ],
+  "dev147_turn3": [
+    "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T1.Name   =   \"Aruba\""
+  ],
+  "dev147_turn4": [
+    "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T1.Name   =   \"Aruba\" and T2.IsOfficial = 'T'"
+  ],
+  "dev147_turn5": [
+    "SELECT T2.language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T1.Name   =   \"Afghanistan\" and T2.IsOfficial = 'T'"
+  ],
+  "dev147_turn6": [
+    "SELECT count ( * )  FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.language = 'Dari' and T1.name ! =  'Afghanistan'"
+  ],
+  "dev149_turn1": [
+    "SELECT Age FROM Visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'"
+  ],
+  "dev149_turn2": [
+    "SELECT num_of_ticket FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id where visitor_id  =  5"
+  ],
+  "dev149_turn3": [
+    "SELECT Total_spent FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id where name  =  \"Arjen Robben\""
+  ],
+  "dev149_turn4": [
+    "SELECT t1.name ,  t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id ORDER BY t2.num_of_ticket DESC LIMIT 1"
+  ],
+  "dev150_turn1": [
+    "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"English\""
+  ],
+  "dev150_turn2": [
+    "SELECT DISTINCT T1.Region FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"Dutch\""
+  ],
+  "dev150_turn3": [
+    "SELECT DISTINCT T1.LifeExpectancy FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"Dutch\""
+  ],
+  "dev151_turn1": [
+    "SELECT Winner_Name\nFROM Matches\nWHERE Winner_Age IS NOT NULL\nORDER BY Winner_Age, Tourney_ID, Match_Num\nLIMIT 3"
+  ],
+  "dev151_turn2": [
+    "SELECT Winner_Name, Winner_Rank\nFROM Matches\nWHERE Winner_Age IS NOT NULL\nORDER BY Winner_Age, Tourney_ID, Match_Num\nLIMIT 3"
+  ],
+  "dev151_turn3": [
+    "SELECT Loser_Name\nFROM Matches\nWHERE Winner_Age IS NOT NULL\nORDER BY Winner_Age, Tourney_ID, Match_Num\nLIMIT 3"
+  ],
+  "dev152_turn1": [
+    "SELECT first_name, last_name FROM professionals"
+  ],
+  "dev152_turn2": [
+    "SELECT first_name, last_name FROM professionals  WHERE city LIKE '%West%'"
+  ],
+  "dev152_turn3": [
+    "SELECT role_code , street , city , state FROM professionals WHERE first_name  =  \"Taryn\""
+  ],
+  "dev152_turn4": [
+    "SELECT First_Name, Last_Name, State FROM Professionals"
+  ],
+  "dev152_turn5": [
+    "SELECT First_Name, Last_Name FROM Professionals WHERE State = 'Indiana'"
+  ],
+  "dev153_turn1": [
+    "SELECT count ( * )  FROM death"
+  ],
+  "dev153_turn2": [
+    "SELECT ID, Note, Killed FROM Death WHERE Killed = (SELECT MAX(Killed) FROM Death)"
+  ],
+  "dev153_turn3": [
+    "SELECT ID, Note FROM Death WHERE Note LIKE '%East%'"
+  ],
+  "dev154_turn1": [
+    "SELECT T1.killed FROM death AS T1 JOIN ship AS t2 ON T1.caused_by_ship_id  =  T2.id WHERE T2.tonnage  =  't'"
+  ],
+  "dev154_turn2": [
+    "SELECT T1.injured FROM death AS T1 JOIN ship AS t2 ON T1.caused_by_ship_id  =  T2.id WHERE T2.tonnage  =  't'"
+  ],
+  "dev154_turn3": [
+    "SELECT COUNT ( T1.id )  FROM death AS T1 JOIN ship AS t2 ON T1.caused_by_ship_id  =  T2.id WHERE T2.tonnage  =  't'"
+  ],
+  "dev155_turn1": [
+    "SELECT co.Continent, COUNT(m.Id) FROM Continents co LEFT JOIN Countries c ON c.Continent = co.ContId LEFT JOIN Car_Makers m ON m.Country = c.CountryId GROUP BY co.ContId"
+  ],
+  "dev155_turn2": [
+    "seLECT count ( * )  FROM car_makers as T1 join countries as T2 on T2.CountryId   =   T1.Country where T2.countryname  =  \"usa\""
+  ],
+  "dev155_turn3": [
+    "seLECT count ( * )  FROM car_makers as T1 join countries as T2 on T2.CountryId   =   T1.Country where T2.countryname  =  \"germany\""
+  ],
+  "dev155_turn4": [
+    "seLECT count ( * )  FROM car_makers as T1 join countries as T2 on T2.CountryId   =   T1.Country where T2.countryname  =  \"france\""
+  ],
+  "dev156_turn1": [
+    "SELECT count ( * )  FROM country"
+  ],
+  "dev156_turn2": [
+    "SELECT count ( * )  FROM city"
+  ],
+  "dev156_turn3": [
+    "SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Name  =  \"Kabul\""
+  ],
+  "dev156_turn4": [
+    "SELECT count ( T2.name )  FROM country AS T1 JOIN city AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.region  =  \"Southern and Central Asia\""
+  ],
+  "dev157_turn1": [
+    "SELECT count ( * )  FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id   =   T2.template_id WHERE T1.template_type_code   =   \"BK\""
+  ],
+  "dev157_turn2": [
+    "SELECT T2.document_name FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id   =   T2.template_id WHERE T1.template_type_code   =   \"BK\""
+  ],
+  "dev157_turn3": [
+    "Select count ( * )  from documents where document_name not in \n ( SELECT T2.document_name FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id   =   T2.template_id WHERE T1.template_type_code   =   \"BK\" ) "
+  ],
+  "dev158_turn1": [
+    "SELECT c.Code FROM Country c WHERE NOT EXISTS (SELECT 1 FROM CountryLanguage l WHERE l.CountryCode = c.Code AND l.Language = 'English')"
+  ],
+  "dev158_turn2": [
+    "SELECT Code FROM country WHERE GovernmentForm ! =  \"Republic\" EXCEPT SELECT CountryCode FROM countrylanguage WHERE LANGUAGE   =   \"English\""
+  ],
+  "dev158_turn3": [
+    "SELECT CountryCode, Language FROM CountryLanguage\nWHERE CountryCode IN (\n    SELECT Code FROM Country WHERE GovernmentForm <> 'Republic'\n    EXCEPT SELECT CountryCode FROM CountryLanguage WHERE Language = 'English'\n)"
+  ],
+  "dev158_turn4": [
+    "SELECT Code FROM Country\nWHERE Continent = 'North America' AND Code IN (\n    SELECT Code FROM Country WHERE GovernmentForm <> 'Republic'\n    EXCEPT SELECT CountryCode FROM CountryLanguage WHERE Language = 'English'\n)"
+  ],
+  "dev159_turn1": [
+    "SELECT * FROM Professionals WHERE state   =   'Indiana'"
+  ],
+  "dev159_turn2": [
+    "SELECT cell_number FROM Professionals WHERE first_name  =  \"Taryn\""
+  ],
+  "dev160_turn1": [
+    "SELECT count ( * )  FROM Templates"
+  ],
+  "dev160_turn2": [
+    "SELECT Date_Effective_From, Date_Effective_To FROM Templates where Template_ID = 1"
+  ],
+  "dev160_turn3": [
+    "SELECT Template_Type_Code  FROM Templates where Template_ID = 4"
+  ],
+  "dev160_turn4": [
+    "SELECT Version_Number  FROM Templates where Template_ID = 0"
+  ],
+  "dev161_turn1": [
+    "SELECT DISTINCT Country FROM Singer WHERE Age > 40"
+  ],
+  "dev161_turn2": [
+    "SELECT DISTINCT ( country )  FROM singer WHERE age  < 30"
+  ],
+  "dev161_turn3": [
+    "SELECT country FROM singer WHERE age  >  40 INTERSECT SELECT country FROM singer WHERE age  <  30"
+  ],
+  "dev162_turn1": [
+    "SELECT d.Accelerate FROM CARS_DATA d JOIN CAR_NAMES n ON n.MakeId = d.Id WHERE REPLACE(LOWER(n.Make), ' ', '') = 'amchornetsportabout(sw)'"
+  ],
+  "dev162_turn2": [
+    "SELECT DISTINCT n.Model FROM Car_Names AS n JOIN Cars_Data AS d ON d.Id = n.MakeId\nWHERE d.Year = (SELECT MAX(Year) FROM Cars_Data)"
+  ],
+  "dev163_turn1": [
+    "SELECT template_id FROM Templates"
+  ],
+  "dev163_turn2": [
+    "SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents"
+  ],
+  "dev163_turn3": [
+    "SELECT Date_effective_to FROM Templates WHERE template_id IN  (  SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents ) "
+  ],
+  "dev163_turn4": [
+    "SELECT count ( * )  FROM Templates WHERE template_id in  ( SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents ) "
+  ],
+  "dev163_turn5": [
+    "SELECT template_id FROM Templates EXCEPT SELECT template_id FROM Documents"
+  ],
+  "dev164_turn1": [
+    "SELECT T2.concert_name , T2.theme , count ( * )  FROM singer_in_concert AS T1 JOIN concert AS T2 ON T1.concert_id  =  T2.concert_id GROUP BY T2.concert_id"
+  ],
+  "dev164_turn2": [
+    "SELECT Year FROM concert WHERE concert_Name  =  \"Super bootcamp\""
+  ],
+  "dev164_turn3": [
+    "SELECT Stadium_ID FROM concert WHERE concert_Name  =  \"Super bootcamp\""
+  ],
+  "dev165_turn1": [
+    "SELECT sum ( Population )  FROM country where Continent  =  'Asia'"
+  ],
+  "dev165_turn2": [
+    "SELECT Language FROM countrylanguage where Percentage  =  9.5"
+  ],
+  "dev165_turn3": [
+    "SELECT LifeExpectancy FROM country where LocalName  =  'Angola'"
+  ],
+  "dev165_turn4": [
+    "SELECT GNP FROM Country WHERE Name = 'Aruba'"
+  ],
+  "dev165_turn5": [
+    "SELECT GNPOld FROM country where Name  =  'Afghanistan'"
+  ],
+  "dev166_turn1": [
+    "SELECT Name FROM Singer WHERE Song_Release_Year > (SELECT AVG(Song_Release_Year) FROM Singer)"
+  ],
+  "dev166_turn2": [
+    "SELECT avg ( song_release_year )  FROM singer"
+  ],
+  "dev166_turn3": [
+    "SELECT song_name from singer order by song_release_year"
+  ],
+  "dev166_turn4": [
+    "SELECT song_name FROM singer WHERE age  >   ( SELECT avg ( age )  FROM singer ) "
+  ],
+  "dev167_turn1": [
+    "SELECT c.Name, o.Orchestra FROM Conductor AS c JOIN Orchestra AS o ON o.Conductor_ID = c.Conductor_ID"
+  ],
+  "dev167_turn2": [
+    "SELECT Name FROM conductor"
+  ],
+  "dev167_turn3": [
+    "SELECT Age FROM conductor WHERE Name  =  \"Colin Davis\""
+  ],
+  "dev168_turn1": [
+    "SELECT count ( * )  FROM Students"
+  ],
+  "dev168_turn2": [
+    "SELECT first_name FROM Students where student_id = 3"
+  ],
+  "dev168_turn3": [
+    "SELECT email_address FROM Students where student_id = 2"
+  ],
+  "dev168_turn4": [
+    "SELECT count ( * )  FROM Student_Enrolment"
+  ],
+  "dev169_turn1": [
+    "SELECT t.Template_ID FROM Templates AS t\nWHERE EXISTS (SELECT 1 FROM Documents AS d WHERE d.Template_ID = t.Template_ID)"
+  ],
+  "dev169_turn2": [
+    "SELECT r.Template_Type_Description\nFROM Templates AS t JOIN Ref_Template_Types AS r ON r.Template_Type_Code = t.Template_Type_Code\nWHERE EXISTS (SELECT 1 FROM Documents AS d WHERE d.Template_ID = t.Template_ID)"
+  ],
+  "dev169_turn3": [
+    "SELECT DISTINCT T1.template_type_description FROM Ref_template_types AS T1 JOIN Templates AS T2 ON T1.template_type_code  =  T2.template_type_code JOIN Documents AS T3 ON T2.Template_ID  =  T3.template_ID"
+  ],
+  "dev170_turn1": [
+    "SELECT Population FROM country ORDER BY SurfaceArea DESC LIMIT 1"
+  ],
+  "dev170_turn2": [
+    "SELECT HeadOfState FROM country ORDER BY SurfaceArea DESC LIMIT 1"
+  ],
+  "dev170_turn3": [
+    "SELECT Continent FROM country ORDER BY SurfaceArea DESC LIMIT 1"
+  ],
+  "dev171_turn1": [
+    "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID WHERE T2.Earnings  >  300000"
+  ],
+  "dev171_turn2": [
+    "SELECT count ( Poker_Player_ID )  from poker_player"
+  ],
+  "dev172_turn1": [
+    "SELECT count ( * )  FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+  ],
+  "dev172_turn2": [
+    "SELECT T1.first_name,T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+  ],
+  "dev172_turn3": [
+    "SELECT T1.first_name, T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina' EXCEPT SELECT T3.first_name, T3.last_name FROM Students AS T3 JOIN Student_Enrolment AS T4 ON T3.student_id   =   T4.student_id"
+  ],
+  "dev173_turn1": [
+    "select area_code from AREA_CODE_STATE"
+  ],
+  "dev173_turn2": [
+    "WITH area_codes AS (SELECT c.contestant_name, SUBSTR(CAST(v.phone_number AS TEXT), 1, 3) AS area_code FROM Contestants c JOIN Votes v ON v.contestant_number = c.contestant_number WHERE v.phone_number IS NOT NULL) SELECT DISTINCT area_code FROM area_codes WHERE contestant_name = 'Tabatha Gehling'"
+  ],
+  "dev173_turn3": [
+    "WITH area_codes AS (SELECT c.contestant_name, SUBSTR(CAST(v.phone_number AS TEXT), 1, 3) AS area_code FROM Contestants c JOIN Votes v ON v.contestant_number = c.contestant_number WHERE v.phone_number IS NOT NULL) SELECT DISTINCT area_code FROM area_codes WHERE contestant_name = 'Kelly Clauss'"
+  ],
+  "dev173_turn4": [
+    "WITH area_codes AS (SELECT c.contestant_name, SUBSTR(CAST(v.phone_number AS TEXT), 1, 3) AS area_code FROM Contestants c JOIN Votes v ON v.contestant_number = c.contestant_number WHERE v.phone_number IS NOT NULL) SELECT area_code FROM area_codes WHERE contestant_name = 'Kelly Clauss' INTERSECT SELECT area_code FROM area_codes WHERE contestant_name = 'Tabatha Gehling'"
+  ],
+  "dev174_turn1": [
+    "SELECT count ( * )  FROM shop"
+  ],
+  "dev174_turn2": [
+    "SELECT name FROM shop"
+  ],
+  "dev174_turn3": [
+    "SELECT location FROM shop where name  =  \"FC Haka\""
+  ],
+  "dev174_turn4": [
+    "SELECT Number_products FROM shop where name  =  \"HJK\""
+  ],
+  "dev175_turn1": [
+    "select department_id,department_name from Departments"
+  ],
+  "dev175_turn2": [
+    "WITH degree_counts AS (SELECT department_id, COUNT(*) AS n FROM Degree_Programs GROUP BY department_id), top_departments AS (SELECT department_id FROM degree_counts WHERE n = (SELECT MAX(n) FROM degree_counts)) SELECT degree_summary_name FROM Degree_Programs WHERE department_id IN (SELECT department_id FROM top_departments)"
+  ],
+  "dev176_turn1": [
+    "SELECT professional_id  FROM Professionals"
+  ],
+  "dev176_turn2": [
+    "SELECT professional_id, role_code  FROM Professionals"
+  ],
+  "dev176_turn3": [
+    "SELECT p.professional_id, p.email_address,\n       NOT EXISTS (\n           SELECT 1\n           FROM Treatments AS t\n           JOIN Dogs AS d ON d.dog_id = t.dog_id\n           WHERE t.professional_id = p.professional_id\n       ) AS no_dog_treatments\nFROM Professionals AS p"
+  ],
+  "dev177_turn1": [
+    "SELECT Id FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker WHERE T1.FullName   =   'American Motor Company'"
+  ],
+  "dev177_turn2": [
+    "SELECT ModelId FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker WHERE T1.Maker   =   'amc'"
+  ],
+  "dev177_turn3": [
+    "SELECT DISTINCT ( T1.Maker )  FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker WHERE T1.Id  =  2"
+  ],
+  "dev177_turn4": [
+    "SELECT count ( * )  FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id   =   T2.Maker WHERE T1.FullName   =   'American Motor Company'"
+  ],
+  "dev178_turn1": [
+    "SELECT T3.Name ,  T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID"
+  ],
+  "dev178_turn2": [
+    "SELECT T3.Name ,  T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID ORDER BY T3.Name"
+  ],
+  "dev178_turn3": [
+    "SELECT T3.Name ,  T2.Course, T1.teacher_ID FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID ORDER BY T3.Name"
+  ],
+  "dev179_turn1": [
+    "SELECT Name FROM country"
+  ],
+  "dev179_turn2": [
+    "SELECT Name, GovernmentForm FROM Country"
+  ],
+  "dev179_turn3": [
+    "SELECT Name, SurfaceArea FROM Country"
+  ],
+  "dev180_turn1": [
+    "SELECT Language FROM TV_Channel where series_name = 'Sky Music'"
+  ],
+  "dev180_turn2": [
+    "SELECT distinct Package_Option FROM TV_Channel"
+  ],
+  "dev180_turn3": [
+    "SELECT distinct  Content FROM TV_Channel"
+  ],
+  "dev181_turn1": [
+    "SELECT LANGUAGE FROM TV_Channel GROUP BY LANGUAGE ORDER BY count ( * )  ASC LIMIT 1"
+  ],
+  "dev181_turn2": [
+    "SELECT LANGUAGE FROM TV_Channel GROUP BY LANGUAGE ORDER BY count ( * )  desc LIMIT 1"
+  ],
+  "dev181_turn3": [
+    "SELECT content from tv_channel group by content order by count ( * )  desc limit 1"
+  ],
+  "dev181_turn4": [
+    "SELECT content from tv_channel group by content order by count ( * )  limit 1"
+  ],
+  "dev181_turn5": [
+    "WITH language_counts AS (\n    SELECT Language, COUNT(*) AS n FROM TV_Channel GROUP BY Language\n)\nSELECT t.series_name\nFROM TV_Channel AS t\nJOIN language_counts AS c ON c.Language = t.Language\nWHERE c.n = (SELECT MAX(n) FROM language_counts)"
+  ],
+  "dev182_turn1": [
+    "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners"
+  ],
+  "dev182_turn2": [
+    "SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners EXCEPT SELECT name FROM Dogs"
+  ],
+  "dev182_turn3": [
+    "WITH people AS (SELECT first_name FROM Professionals UNION SELECT first_name FROM Owners) SELECT first_name FROM people INTERSECT SELECT Name FROM Dogs"
+  ],
+  "dev183_turn1": [
+    "SELECT s.LName FROM Student AS s WHERE EXISTS (SELECT 1 FROM Has_Pet AS p WHERE p.StuID = s.StuID)"
+  ],
+  "dev183_turn2": [
+    "SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE  T3.pettype  =  'cat'"
+  ],
+  "dev183_turn3": [
+    "SELECT T1.lname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pet_age  =  3 AND T3.pettype  =  'cat'"
+  ],
+  "dev184_turn1": [
+    "SELECT orchestra, Major_Record_Format  FROM orchestra"
+  ],
+  "dev184_turn2": [
+    "SELECT orchestra FROM orchestra order by orchestra"
+  ],
+  "dev184_turn3": [
+    "SELECT Major_Record_Format FROM orchestra GROUP BY Major_Record_Format ORDER BY COUNT ( * )  ASC"
+  ],
+  "dev185_turn1": [
+    "SELECT count ( Museum_ID  )  FROM museum"
+  ],
+  "dev185_turn2": [
+    "SELECT Num_of_Staff FROM museum where museum.Museum_ID  =  3"
+  ],
+  "dev185_turn3": [
+    "SELECT Open_year FROM museum where Name = 'Capital Plaza Museum'"
+  ],
+  "dev186_turn1": [
+    "SELECT  t1.name FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id GROUP BY t1.id HAVING count ( * )   >  1"
+  ],
+  "dev186_turn2": [
+    "SELECT  t1.name, t1.id, t1.age FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id GROUP BY t1.id HAVING count ( * )   >  1"
+  ],
+  "dev186_turn3": [
+    "SELECT  name, Level_of_membership FROM visitor where age > 20"
+  ],
+  "dev186_turn4": [
+    "SELECT v.Name, v.Age\nFROM Visitor AS v\nWHERE EXISTS (SELECT 1 FROM Visit AS s WHERE s.Visitor_ID = v.ID AND s.Total_Spent > 100)"
+  ],
+  "dev187_turn1": [
+    "SELECT COUNT(DISTINCT GovernmentForm) FROM Country"
+  ],
+  "dev187_turn2": [
+    "SELECT COUNT(*) FROM (SELECT GovernmentForm FROM Country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72)"
+  ],
+  "dev187_turn3": [
+    "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+  ],
+  "dev187_turn4": [
+    "SELECT GovernmentForm, AVG(LifeExpectancy)\nFROM Country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72"
+  ],
+  "dev187_turn5": [
+    "SELECT sum ( Population )  ,  GovernmentForm FROM country GROUP BY GovernmentForm HAVING avg ( LifeExpectancy )   >  72"
+  ],
+  "dev188_turn1": [
+    "SELECT Level_of_membership FROM visitor WHERE ID  =  1"
+  ],
+  "dev188_turn2": [
+    "SELECT Name FROM visitor WHERE ID  =  1"
+  ],
+  "dev188_turn3": [
+    "SELECT Age FROM visitor WHERE ID  =  1"
+  ],
+  "dev189_turn1": [
+    "WITH flight_counts AS (\n    SELECT a.UID, a.Airline, COUNT(*) AS flight_count\n    FROM Airlines AS a JOIN Flights AS f ON f.Airline = a.UID\n    GROUP BY a.UID, a.Airline\n)\nSELECT Airline FROM flight_counts\nWHERE flight_count = (SELECT MAX(flight_count) FROM flight_counts)"
+  ],
+  "dev189_turn2": [
+    "WITH flight_counts AS (\n    SELECT a.UID, a.Airline, COUNT(*) AS flight_count\n    FROM Airlines AS a JOIN Flights AS f ON f.Airline = a.UID\n    GROUP BY a.UID, a.Airline\n)\nSELECT Airline FROM flight_counts\nWHERE flight_count = (SELECT MIN(flight_count) FROM flight_counts)"
+  ],
+  "dev189_turn3": [
+    "SELECT abbreviation from airlines where airline =  \"AirTran Airways\""
+  ],
+  "dev189_turn4": [
+    "SELECT country from airlines where airline =  \"AirTran Airways\""
+  ],
+  "dev190_turn1": [
+    "SELECT T1.id ,  T1.name FROM battle AS T1"
+  ],
+  "dev190_turn2": [
+    "SELECT T1.id ,  T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle JOIN death AS T3 ON T2.id   =   T3.caused_by_ship_id GROUP BY T1.id HAVING sum ( T3.killed )   >  10"
+  ],
+  "dev190_turn3": [
+    "SELECT T1.id ,  T1.name ,T1.date FROM battle AS T1 JOIN ship AS T2 ON T1.id   =   T2.lost_in_battle JOIN death AS T3 ON T2.id   =   T3.caused_by_ship_id GROUP BY T1.id HAVING sum ( T3.killed )   >  10"
+  ],
+  "dev191_turn1": [
+    "SELECT avg ( pet_age )  FROM pets WHERE PetType  =  'cat'"
+  ],
+  "dev191_turn2": [
+    "SELECT avg ( pet_age )  FROM pets WHERE PetType  =  'dog'"
+  ],
+  "dev191_turn3": [
+    "SELECT max ( pet_age )  FROM pets WHERE PetType  =  'dog'"
+  ],
+  "dev191_turn4": [
+    "SELECT max ( pet_age )  ,  pettype FROM pets GROUP BY pettype"
+  ],
+  "dev191_turn5": [
+    "SELECT max ( pet_age )  FROM pets WHERE PetType  =  'cat'"
+  ],
+  "dev192_turn1": [
+    "select fullname from car_makers where maker  =  \"amc\""
+  ],
+  "dev192_turn2": [
+    "SELECT T3.model FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId   =   T2.Country JOIN MODEL_LIST AS T3 ON T2.Id   =   T3.Maker WHERE T1.countryname  =  \"germany\""
+  ],
+  "dev192_turn3": [
+    "SELECT modelid from model_list where model  =  \"bmw\""
+  ],
+  "dev192_turn4": [
+    "SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId   =   T2.Country GROUP BY T1.countryId HAVING count ( * )   >  3 UNION SELECT T1.countryId ,  T1.CountryName FROM Countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.CountryId   =   T2.Country JOIN MODEL_LIST AS T3 ON T2.Id   =   T3.Maker WHERE T3.Model   =   'fiat'"
+  ],
+  "dev193_turn1": [
+    "SELECT T1.cell_number FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id   =   T2.professional_id GROUP BY T1.professional_id order by count ( * )   desc limit 1"
+  ],
+  "dev193_turn2": [
+    "SELECT professional_id FROM Treatments GROUP BY professional_id HAVING COUNT(DISTINCT treatment_type_code) >= 2"
+  ],
+  "dev193_turn3": [
+    "select count ( * )  from  ( SELECT *  FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id   =   T2.professional_id GROUP BY T1.professional_id HAVING count ( * )    =  1 ) "
+  ],
+  "dev194_turn1": [
+    "SELECT document_id FROM Paragraphs GROUP BY document_id HAVING count ( * )  BETWEEN 1 AND 2"
+  ],
+  "dev194_turn2": [
+    "SELECT p.Paragraph_Text FROM Paragraphs p WHERE p.Document_ID IN (SELECT Document_ID FROM Paragraphs GROUP BY Document_ID HAVING COUNT(*) BETWEEN 1 AND 2)"
+  ],
+  "dev195_turn1": [
+    "select name from teacher order by Age asc limit 1"
+  ],
+  "dev195_turn2": [
+    "select Hometown from teacher order by Age asc limit 1"
+  ],
+  "dev195_turn3": [
+    "select Age from teacher where Name = 'Vicente Carretero'"
+  ],
+  "dev196_turn1": [
+    "SELECT fname, lname FROM student WHERE sex   =   'F'"
+  ],
+  "dev196_turn2": [
+    "SELECT DISTINCT city_code FROM student"
+  ],
+  "dev196_turn3": [
+    "SELECT T3.weight FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid JOIN pets AS T3 ON T2.petid   =   T3.petid WHERE T1.sex   =   'F'"
+  ],
+  "dev197_turn1": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT Id FROM hp WHERE horsepower = (SELECT MIN(horsepower) FROM hp)"
+  ],
+  "dev197_turn2": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT AVG(horsepower) FROM hp"
+  ],
+  "dev197_turn3": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT Id FROM hp WHERE horsepower < (SELECT AVG(horsepower) FROM hp)"
+  ],
+  "dev197_turn4": [
+    "WITH hp AS (\n    SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM Cars_Data\n    WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*'\n)\nSELECT h.Id, TRIM(n.Model), TRIM(n.Make)\nFROM hp AS h LEFT JOIN Car_Names AS n ON n.MakeId = h.Id\nWHERE h.horsepower < (SELECT AVG(horsepower) FROM hp)"
+  ],
+  "dev198_turn1": [
+    "SELECT transcript_id FROM Transcripts ORDER BY transcript_date DESC LIMIT 1"
+  ],
+  "dev198_turn2": [
+    "SELECT transcript_date FROM Transcripts WHERE transcript_id  =  5"
+  ],
+  "dev199_turn1": [
+    "SELECT T2.transcript_date ,  T1.transcript_id FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id   =   T2.transcript_id GROUP BY T1.transcript_id HAVING count ( * )    > =    2"
+  ],
+  "dev199_turn2": [
+    "SELECT T2.other_details FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id   =   T2.transcript_id GROUP BY T1.transcript_id HAVING count ( * )    > =    2"
+  ],
+  "dev199_turn3": [
+    "SELECT T2.transcript_date FROM Transcript_Contents AS T1 JOIN Transcripts AS T2 ON T1.transcript_id   =   T2.transcript_id GROUP BY T1.transcript_id HAVING count ( * )    > =    2"
+  ],
+  "dev200_turn1": [
+    "SELECT ID FROM Highschooler"
+  ],
+  "dev201_turn1": [
+    "SELECT email_address FROM Professionals WHERE state   =   'Hawaii'"
+  ],
+  "dev201_turn2": [
+    "SELECT email_address FROM Professionals WHERE state   =   'Wisconsin'"
+  ],
+  "dev201_turn3": [
+    "SELECT first_name FROM Professionals WHERE role_code   =   'Employee'"
+  ],
+  "dev202_turn1": [
+    "SELECT T1.semester_name, count ( * )  from semesters as T1 join student_enrolment as T2 on T1.semester_id  =  T2.semester_id group by T2.semester_id"
+  ],
+  "dev202_turn2": [
+    "SELECT T1.semester_name from semesters as T1 join student_enrolment as T2 on T1.semester_id  =  T2.semester_id group by T2.semester_id order by count ( * )  desc limit 1"
+  ],
+  "dev202_turn3": [
+    "SELECT student_enrolment_id, degree_program_id from  Student_Enrolment"
+  ],
+  "dev202_turn4": [
+    "sELECT semester_name FROM Semesters WHERE semester_id NOT IN (  SELECT semester_id FROM Student_Enrolment  ) "
+  ],
+  "dev203_turn1": [
+    "SELECT name FROM country WHERE Name NOT IN  ( SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"English\" AND T2.IsOfficial   =   \"T\" ) "
+  ],
+  "dev203_turn2": [
+    "SELECT c.Name, c.LifeExpectancy FROM Country c WHERE NOT EXISTS (SELECT 1 FROM CountryLanguage l WHERE l.CountryCode = c.Code AND l.Language = 'English' AND l.IsOfficial = 'T')"
+  ],
+  "dev203_turn3": [
+    "SELECT avg ( LifeExpectancy )  FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE T2.Language   =   \"English\" AND T2.IsOfficial   =   \"T\""
+  ],
+  "dev204_turn1": [
+    "SELECT FlightNo FROM flights where SourceAirport = \"CVO\" and DestAirport = \"SNA\""
+  ],
+  "dev204_turn2": [
+    "SELECT * FROM flights where SourceAirport = \"CVO\" and DestAirport = \"DFW\""
+  ],
+  "dev204_turn3": [
+    "SELECT a.Airline FROM Airlines AS a\nWHERE EXISTS (SELECT 1 FROM Flights AS f WHERE f.Airline = a.UID AND TRIM(f.SourceAirport) = 'CVO')"
+  ],
+  "dev205_turn1": [
+    "SELECT T1.series_name FROM TV_Channel AS T1 JOIN TV_series AS T2 ON T1.id  =  T2.Channel WHERE T2.Episode  =  \"A Love of a Lifetime\""
+  ],
+  "dev205_turn2": [
+    "SELECT  Viewers_m FROM  TV_series  where Episode  =  \"A Love of a Lifetime\""
+  ],
+  "dev205_turn3": [
+    "SELECT Rating FROM TV_Series WHERE Episode = 'A Love of a Lifetime'"
+  ],
+  "dev205_turn4": [
+    "SELECT  Air_Date  FROM  TV_series  where Episode  =  \"A Love of a Lifetime\""
+  ],
+  "dev206_turn1": [
+    "WITH birth_dates AS (SELECT player_id, birth_date FROM Players WHERE typeof(birth_date) = 'integer' AND birth_date BETWEEN 10000101 AND 99991231) SELECT player_id FROM birth_dates WHERE birth_date = (SELECT MAX(birth_date) FROM birth_dates)"
+  ],
+  "dev206_turn2": [
+    "SELECT player_id FROM players ORDER BY birth_date LIMIT 1"
+  ],
+  "dev206_turn3": [
+    "SELECT first_name, country_code FROM players ORDER BY birth_date LIMIT 1"
+  ],
+  "dev207_turn1": [
+    "SELECT T2.Name FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID   =   T2.Teacher_ID GROUP BY T2.Name HAVING COUNT ( * )    > =    2"
+  ],
+  "dev207_turn2": [
+    "SELECT T2.age, t2.hometown FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID   =   T2.Teacher_ID GROUP BY T2.Name HAVING COUNT ( * )    > =    2"
+  ],
+  "dev207_turn3": [
+    "SELECT t1.grade FROM course_arrange AS T1 JOIN teacher AS T2 ON T1.Teacher_ID   =   T2.Teacher_ID order by t2.age desc limit 1"
+  ],
+  "dev208_turn1": [
+    "SELECT max ( num_of_ticket )  FROM visit"
+  ],
+  "dev208_turn2": [
+    "SELECT avg ( num_of_ticket )  FROM visit"
+  ],
+  "dev209_turn1": [
+    "SELECT   count ( * )   from ship"
+  ],
+  "dev209_turn2": [
+    "SELECT  name  from ship"
+  ],
+  "dev210_turn1": [
+    "SELECT Name FROM singer ORDER BY age LIMIT 1"
+  ],
+  "dev210_turn2": [
+    "SELECT Song_Name FROM singer where name  =  'Tribal King'"
+  ],
+  "dev210_turn3": [
+    "SELECT song_release_year FROM singer where name  =  'Tribal King'"
+  ],
+  "dev211_turn1": [
+    "SELECT Name FROM country WHERE continent   =   \"Europe\""
+  ],
+  "dev211_turn2": [
+    "SELECT Name FROM country WHERE continent   =   \"Europe\" AND Population   =   \"80000\""
+  ],
+  "dev212_turn1": [
+    "SELECT Name FROM singer"
+  ],
+  "dev213_turn1": [
+    "SELECT department_name FROM Departments WHERE department_name LIKE '%computer%'"
+  ],
+  "dev213_turn2": [
+    "SELECT department_description FROM Departments WHERE department_name LIKE '%computer%'"
+  ],
+  "dev213_turn3": [
+    "SELECT department_id FROM Departments WHERE department_name LIKE '%computer%'"
+  ],
+  "dev213_turn4": [
+    "SELECT other_details FROM Departments WHERE department_name  =  \"history\""
+  ],
+  "dev214_turn1": [
+    "SELECT sum ( Cylinders )  FROM cars_data"
+  ],
+  "dev214_turn2": [
+    "SELECT Weight FROM cars_data ORDER BY Weight DESC LIMIT 1"
+  ],
+  "dev214_turn3": [
+    "SELECT COUNT(DISTINCT Year) FROM CARS_DATA"
+  ],
+  "dev214_turn4": [
+    "SELECT accelerate FROM cars_data ORDER BY accelerate DESC LIMIT 1"
+  ],
+  "dev214_turn5": [
+    "SELECT MAX(Edispl) FROM CARS_DATA"
+  ],
+  "dev215_turn1": [
+    "SELECT age from singer where name  =  \"Joe Sharp\""
+  ],
+  "dev215_turn2": [
+    "select count ( * )  from singer where country  =  \"United States\""
+  ],
+  "dev215_turn3": [
+    "SELECT COUNT(*) FROM Singer WHERE Is_Male = 'T'"
+  ],
+  "dev216_turn1": [
+    "SELECT DISTINCT T2.Model FROM CAR_NAMES AS T1 JOIN MODEL_LIST AS T2 ON T1.Model   =   T2.Model JOIN CAR_MAKERS AS T3 ON T2.Maker   =   T3.Id JOIN CARS_DATA AS T4 ON T1.MakeId   =   T4.Id WHERE T3.FullName   =   'General Motors'"
+  ],
+  "dev216_turn2": [
+    "SELECT DISTINCT m.Model\nFROM Car_Makers AS c JOIN Model_List AS m ON m.Maker = c.Id\nJOIN Car_Names AS n ON n.Model = m.Model JOIN Cars_Data AS d ON d.Id = n.MakeId\nWHERE c.FullName = 'General Motors' AND d.Weight > 3500"
+  ],
+  "dev216_turn3": [
+    "WITH rated AS (\n    SELECT m.Model, c.Maker, CAST(d.Horsepower AS REAL) AS horsepower\n    FROM CARS_DATA d JOIN CAR_NAMES n ON n.MakeId = d.Id\n    JOIN MODEL_LIST m ON m.Model = n.Model JOIN CAR_MAKERS c ON c.Id = m.Maker\n    WHERE c.FullName = 'General Motors'\n      AND TRIM(d.Horsepower) GLOB '[0-9]*' AND TRIM(d.Horsepower) NOT GLOB '*[^0-9.]*'\n)\nSELECT DISTINCT Model, Maker FROM rated WHERE horsepower = (SELECT MAX(horsepower) FROM rated)"
+  ],
+  "dev216_turn4": [
+    "SELECT COUNT(DISTINCT d.Id) FROM CARS_DATA d JOIN CAR_NAMES n ON n.MakeId = d.Id JOIN MODEL_LIST m ON m.Model = n.Model JOIN CAR_MAKERS c ON c.Id = m.Maker WHERE c.FullName = 'General Motors' AND TRIM(d.MPG) GLOB '[0-9]*' AND TRIM(d.MPG) NOT GLOB '*[^0-9.]*' AND CAST(d.MPG AS REAL) > 15"
+  ],
+  "dev216_turn5": [
+    "WITH rated AS (SELECT n.Make, n.Model, CAST(d.MPG AS REAL) AS mpg FROM CARS_DATA d JOIN CAR_NAMES n ON n.MakeId = d.Id JOIN MODEL_LIST m ON m.Model = n.Model JOIN CAR_MAKERS c ON c.Id = m.Maker WHERE c.FullName = 'General Motors' AND TRIM(d.MPG) GLOB '[0-9]*' AND TRIM(d.MPG) NOT GLOB '*[^0-9.]*') SELECT DISTINCT Make, Model FROM rated WHERE mpg = (SELECT MAX(mpg) FROM rated)"
+  ],
+  "dev217_turn1": [
+    "SELECT count ( * )  FROM Highschooler"
+  ],
+  "dev217_turn2": [
+    "SELECT avg ( grade )  FROM Highschooler"
+  ],
+  "dev217_turn3": [
+    "SELECT grade FROM Highschooler order by grade desc limit 1"
+  ],
+  "dev217_turn4": [
+    "SELECT grade FROM Highschooler order by grade limit 1"
+  ],
+  "dev218_turn1": [
+    "SELECT DISTINCT c.CountryName FROM Countries AS c JOIN Car_Makers AS m ON m.Country = c.CountryId"
+  ],
+  "dev218_turn2": [
+    "SELECT CountryName FROM countries EXCEPT SELECT T1.CountryName FROM countries AS T1 JOIN CAR_MAKERS AS T2 ON T1.countryId   =   T2.Country"
+  ],
+  "dev219_turn1": [
+    "SELECT student_id, friend_id FROM Friend"
+  ],
+  "dev219_turn2": [
+    "SELECT id FROM Highschooler"
+  ],
+  "dev219_turn3": [
+    "SELECT count ( id )  FROM Highschooler"
+  ],
+  "dev219_turn4": [
+    "SELECT count ( distinct friend_id )  FROM Friend"
+  ],
+  "dev219_turn5": [
+    "SELECT id FROM Highschooler EXCEPT SELECT friend_id FROM Friend"
+  ],
+  "dev219_turn6": [
+    "SELECT name, grade FROM Highschooler where id  =  1510"
+  ],
+  "dev220_turn1": [
+    "SELECT DISTINCT City FROM Employee"
+  ],
+  "dev220_turn2": [
+    "SELECT city FROM employee WHERE age  <  30 GROUP BY city HAVING count ( * )   >  1"
+  ],
+  "dev220_turn3": [
+    "SELECT Age FROM employee WHERE city  =  'Bath'"
+  ],
+  "dev221_turn1": [
+    "SELECT count ( * )  FROM student WHERE age  >  20"
+  ],
+  "dev221_turn2": [
+    "SELECT count ( * )  FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid   =   T2.stuid WHERE T1.age  >  20"
+  ],
+  "dev222_turn1": [
+    "SELECT distinct loser_name from matches where loser_age  =  24.626967830300003"
+  ],
+  "dev222_turn2": [
+    "SELECT count ( * )  from matches where loser_name  =  \"Petra Kvitova\" or winner_name  =  \"Petra Kvitova\""
+  ],
+  "dev222_turn3": [
+    "SELECT distinct loser_id from matches where loser_rank_points > 3500"
+  ],
+  "dev222_turn4": [
+    "WITH wins AS (\n    SELECT Winner_ID, COUNT(*) AS win_count\n    FROM matches\n    WHERE Winner_ID IS NOT NULL\n    GROUP BY Winner_ID\n)\nSELECT DISTINCT m.Winner_Name, m.Winner_Rank_Points\nFROM matches AS m JOIN wins AS w ON w.Winner_ID = m.Winner_ID\nWHERE w.win_count = (SELECT MAX(win_count) FROM wins)\n  AND m.Winner_Rank_Points IS NOT NULL"
+  ],
+  "dev223_turn1": [
+    "SELECT name FROM Highschooler"
+  ],
+  "dev223_turn2": [
+    "SELECT MAX(n)\nFROM (\n    SELECT COUNT(*) AS n\n    FROM Likes AS l JOIN Highschooler AS p ON p.ID = l.liked_id\n    GROUP BY p.ID\n)"
+  ],
+  "dev223_turn3": [
+    "WITH counts AS (\n    SELECT p.ID, p.Name, COUNT(*) AS n\n    FROM Likes AS l JOIN Highschooler AS p ON p.ID = l.liked_id\n    GROUP BY p.ID, p.Name\n)\nSELECT Name FROM counts WHERE n = (SELECT MAX(n) FROM counts)"
+  ],
+  "dev224_turn1": [
+    "SELECT T2.feature_type_name FROM Other_Available_Features AS T1 JOIN Ref_Feature_Types AS T2 ON T1.feature_type_code   =   T2.feature_type_code WHERE T1.feature_name   =   \"AirCon\""
+  ],
+  "dev224_turn2": [
+    "select feature_description from Other_Available_Features  where feature_name  =  \"AirCon\""
+  ],
+  "dev224_turn3": [
+    "select count ( * )  from  ( select distinct feature_id from Other_Available_Features  ) "
+  ],
+  "dev224_turn4": [
+    "select feature_type_code from Other_Available_Features  where feature_name  =  \"AirCon\""
+  ],
+  "dev225_turn1": [
+    "WITH date_counts AS (\n    SELECT Transcript_Date, COUNT(*) AS occurrences\n    FROM Transcripts WHERE Transcript_Date IS NOT NULL\n    GROUP BY Transcript_Date\n)\nSELECT Transcript_Date FROM date_counts\nWHERE occurrences = (SELECT MIN(occurrences) FROM date_counts)"
+  ],
+  "dev225_turn2": [
+    "SELECT count ( * )  FROM Transcripts Where transcript_date  =  \"1975-05-06 12:04:47\""
+  ],
+  "dev225_turn3": [
+    "WITH date_counts AS (\n    SELECT Transcript_Date, COUNT(*) AS occurrences\n    FROM Transcripts WHERE Transcript_Date IS NOT NULL\n    GROUP BY Transcript_Date\n)\nSELECT Transcript_Date FROM date_counts\nWHERE occurrences = (SELECT MAX(occurrences) FROM date_counts)"
+  ],
+  "dev226_turn1": [
+    "SELECT DISTINCT TRIM(f.DestAirport)\nFROM Flights AS f JOIN Airlines AS a ON a.UID = f.Airline\nWHERE a.Airline = 'United Airlines'"
+  ],
+  "dev226_turn2": [
+    "SELECT COUNT(DISTINCT a.uid) FROM Flights f JOIN Airlines a ON a.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'APG'"
+  ],
+  "dev226_turn3": [
+    "SELECT T2.FlightNo FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T1.Airline  =  \"Delta Airlines\""
+  ],
+  "dev227_turn1": [
+    "SELECT count ( * )  FROM MODEL_LIST AS T1 JOIN CAR_MAKERS AS T2 ON T1.Maker   =   T2.Id JOIN COUNTRIES AS T3 ON T2.Country   =   T3.CountryId WHERE T3.CountryName   =   'usa'"
+  ],
+  "dev227_turn2": [
+    "SELECT distinct t1.maker FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country   =   T2.CountryId WHERE T2.CountryName   =   'usa'"
+  ],
+  "dev227_turn3": [
+    "select count (  * )  from model_list as t1 join car_makers as t2 where t1.maker  =  t2.id and t2.maker  =  \"ford\""
+  ],
+  "dev228_turn1": [
+    "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) >= 2"
+  ],
+  "dev228_turn2": [
+    "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) >= 1",
+    "SELECT p.Name\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID, p.Name\nHAVING COUNT(*) = 1"
+  ],
+  "dev228_turn3": [
+    "SELECT p.ID\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID\nHAVING COUNT(*) >= 1",
+    "SELECT p.ID\nFROM Highschooler AS p\nJOIN Likes AS l ON l.liked_id = p.ID\nGROUP BY p.ID\nHAVING COUNT(*) = 1"
+  ],
+  "dev229_turn1": [
+    "SELECT TRIM(DestAirport) FROM Flights WHERE Airline = 1"
+  ],
+  "dev229_turn2": [
+    "SELECT COUNTRY FROM AIRLINES WHERE AIRLINE   =   \"United Airlines\""
+  ],
+  "dev229_turn3": [
+    "SELECT DISTINCT TRIM(SourceAirport) FROM Flights WHERE TRIM(DestAirport) = 'ASY'"
+  ],
+  "dev229_turn4": [
+    "SELECT country FROM Airlines WHERE Airline   =   \"US Airways\""
+  ],
+  "dev229_turn5": [
+    "SELECT Airline FROM Airlines WHERE country   =   \"USA\""
+  ],
+  "dev230_turn1": [
+    "SELECT AVG ( grade )  FROM Highschooler"
+  ],
+  "dev230_turn2": [
+    "SELECT Name FROM Highschooler WHERE Name LIKE 'A%'"
+  ],
+  "dev230_turn3": [
+    "SELECT MAX ( grade )  FROM Highschooler"
+  ],
+  "dev231_turn1": [
+    "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Final_Table_Made"
+  ],
+  "dev231_turn2": [
+    "SELECT T1.Nationality FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Final_Table_Made"
+  ],
+  "dev231_turn3": [
+    "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Earnings desc limit 1"
+  ],
+  "dev231_turn4": [
+    "SELECT T1.Name FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Earnings limit 1"
+  ],
+  "dev231_turn5": [
+    "SELECT T2.Best_Finish FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T2.Earnings  limit 1"
+  ],
+  "dev232_turn1": [
+    "select transcript_date from Transcripts"
+  ],
+  "dev232_turn2": [
+    "SELECT transcript_date FROM Transcripts ORDER BY transcript_date DESC LIMIT 1"
+  ],
+  "dev232_turn3": [
+    "SELECT transcript_date FROM Transcripts ORDER BY transcript_date DESC LIMIT 1"
+  ],
+  "dev233_turn1": [
+    "WITH months(name, month_no) AS (\n    VALUES ('January',1), ('February',2), ('March',3), ('April',4), ('May',5), ('June',6),\n           ('July',7), ('August',8), ('September',9), ('October',10), ('November',11), ('December',12)\n), air_dates AS (\n    SELECT Title, Channel, Production_Code, TRIM(Original_Air_Date) AS raw_date FROM Cartoon\n), parts AS (\n    SELECT c.Title, c.Channel, c.Production_Code, m.month_no,\n           TRIM(SUBSTR(c.raw_date, LENGTH(m.name) + 1, INSTR(c.raw_date, ',') - LENGTH(m.name) - 1)) AS day_part,\n           TRIM(SUBSTR(c.raw_date, INSTR(c.raw_date, ',') + 1)) AS year_part\n    FROM air_dates c JOIN months m ON c.raw_date LIKE m.name || '%'\n    WHERE INSTR(c.raw_date, ',') > LENGTH(m.name) + 1\n), dated AS (\n    SELECT Title, Channel, Production_Code, printf('%04d-%02d-%02d', CAST(year_part AS INTEGER), month_no, CAST(day_part AS INTEGER)) AS day\n    FROM parts\n    WHERE year_part GLOB '[0-9][0-9][0-9][0-9]' AND day_part NOT GLOB '*[^0-9]*' AND CAST(day_part AS INTEGER) BETWEEN 1 AND 31\n) SELECT Title FROM dated WHERE day = (SELECT MAX(day) FROM dated)"
+  ],
+  "dev233_turn2": [
+    "WITH months(name, month_no) AS (\n    VALUES ('January',1), ('February',2), ('March',3), ('April',4), ('May',5), ('June',6),\n           ('July',7), ('August',8), ('September',9), ('October',10), ('November',11), ('December',12)\n), air_dates AS (\n    SELECT Title, Channel, Production_Code, TRIM(Original_Air_Date) AS raw_date FROM Cartoon\n), parts AS (\n    SELECT c.Title, c.Channel, c.Production_Code, m.month_no,\n           TRIM(SUBSTR(c.raw_date, LENGTH(m.name) + 1, INSTR(c.raw_date, ',') - LENGTH(m.name) - 1)) AS day_part,\n           TRIM(SUBSTR(c.raw_date, INSTR(c.raw_date, ',') + 1)) AS year_part\n    FROM air_dates c JOIN months m ON c.raw_date LIKE m.name || '%'\n    WHERE INSTR(c.raw_date, ',') > LENGTH(m.name) + 1\n), dated AS (\n    SELECT Title, Channel, Production_Code, printf('%04d-%02d-%02d', CAST(year_part AS INTEGER), month_no, CAST(day_part AS INTEGER)) AS day\n    FROM parts\n    WHERE year_part GLOB '[0-9][0-9][0-9][0-9]' AND day_part NOT GLOB '*[^0-9]*' AND CAST(day_part AS INTEGER) BETWEEN 1 AND 31\n) SELECT Channel FROM dated WHERE day = (SELECT MAX(day) FROM dated)"
+  ],
+  "dev233_turn3": [
+    "WITH months(name, month_no) AS (\n    VALUES ('January',1), ('February',2), ('March',3), ('April',4), ('May',5), ('June',6),\n           ('July',7), ('August',8), ('September',9), ('October',10), ('November',11), ('December',12)\n), air_dates AS (\n    SELECT Title, Channel, Production_Code, TRIM(Original_Air_Date) AS raw_date FROM Cartoon\n), parts AS (\n    SELECT c.Title, c.Channel, c.Production_Code, m.month_no,\n           TRIM(SUBSTR(c.raw_date, LENGTH(m.name) + 1, INSTR(c.raw_date, ',') - LENGTH(m.name) - 1)) AS day_part,\n           TRIM(SUBSTR(c.raw_date, INSTR(c.raw_date, ',') + 1)) AS year_part\n    FROM air_dates c JOIN months m ON c.raw_date LIKE m.name || '%'\n    WHERE INSTR(c.raw_date, ',') > LENGTH(m.name) + 1\n), dated AS (\n    SELECT Title, Channel, Production_Code, printf('%04d-%02d-%02d', CAST(year_part AS INTEGER), month_no, CAST(day_part AS INTEGER)) AS day\n    FROM parts\n    WHERE year_part GLOB '[0-9][0-9][0-9][0-9]' AND day_part NOT GLOB '*[^0-9]*' AND CAST(day_part AS INTEGER) BETWEEN 1 AND 31\n) SELECT Production_Code, Channel FROM dated WHERE day = (SELECT MAX(day) FROM dated)"
+  ],
+  "dev234_turn1": [
+    "SELECT Version_Number from Templates where Template_ID  =  3"
+  ],
+  "dev234_turn2": [
+    "SELECT t2.Document_Name from Templates as t1 join Documents as t2 on t1.Template_ID  =  t2.Template_ID where t1.Template_ID  =  25"
+  ],
+  "dev234_turn3": [
+    "SELECT template_type_code FROM Templates EXCEPT SELECT template_type_code FROM Templates AS T1 JOIN Documents AS T2 ON T1.template_id  =  T2.template_id"
+  ],
+  "dev234_turn4": [
+    "SELECT Version_Number from Templates where Template_ID  =  4"
+  ],
+  "dev235_turn1": [
+    "SELECT FlightNo FROM Flights WHERE TRIM(SourceAirport) = 'AHD'"
+  ],
+  "dev235_turn2": [
+    "SELECT DISTINCT l.Airline FROM Flights f JOIN Airlines l ON l.uid = f.Airline WHERE TRIM(f.SourceAirport) = 'AHD'"
+  ],
+  "dev236_turn1": [
+    "SELECT count ( * )  FROM stadium WHERE average > 1000"
+  ],
+  "dev236_turn2": [
+    "SELECT name FROM stadium ORDER BY average LIMIT 1"
+  ],
+  "dev236_turn3": [
+    "SELECT name FROM stadium ORDER BY average DESC LIMIT 1"
+  ],
+  "dev237_turn1": [
+    "SELECT Name FROM country WHERE Continent   =   \"Africa\"  AND population  <   ( SELECT min ( population )  FROM country WHERE Continent   =   \"Asia\" ) "
+  ],
+  "dev237_turn2": [
+    "SELECT Name FROM country WHERE Continent   =   \"Asia\"  AND population  <   ( SELECT min ( population )  FROM country WHERE Continent   =   \"Africa\" ) "
+  ],
+  "dev237_turn3": [
+    "SELECT Name FROM country WHERE Continent  =  \"Asia\" ORDER BY LifeExpectancy DESC LIMIT 1"
+  ],
+  "dev238_turn1": [
+    "SELECT count ( * )  FROM Dogs WHERE dog_id NOT IN  (  SELECT dog_id FROM Treatments  ) "
+  ],
+  "dev238_turn2": [
+    "SELECT count ( * )  FROM Dogs WHERE abandoned_yn  =  1 AND dog_id NOT IN  (  SELECT dog_id FROM Treatments  ) "
+  ],
+  "dev238_turn3": [
+    "SELECT T1.dog_id, T2.treatment_type_code FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id  =  T2.dog_id WHERE abandoned_yn  =  1"
+  ],
+  "dev239_turn1": [
+    "select age from employee where name  =  \"George Chuter\""
+  ],
+  "dev239_turn2": [
+    "select city from employee where name  =  \"Lee Mears\""
+  ],
+  "dev240_turn1": [
+    "SELECT T1.degree_program_id ,  T1.degree_summary_name FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id   =   T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev240_turn2": [
+    "SELECT T1.degree_program_id  FROM Degree_Programs AS T1 JOIN Student_Enrolment AS T2 ON T1.degree_program_id   =   T2.degree_program_id GROUP BY T1.degree_program_id ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev240_turn3": [
+    "SELECT COUNT ( * )  FROM Student_Enrolment WHERE degree_program_id  =  \"9\""
+  ],
+  "dev240_turn4": [
+    "SELECT COUNT(DISTINCT e.Student_ID)\nFROM Student_Enrolment AS e JOIN Degree_Programs AS p ON p.Degree_Program_ID = e.Degree_Program_ID\nWHERE p.Degree_Program_ID = 9 AND p.Degree_Summary_Name = 'Master'"
+  ],
+  "dev240_turn5": [
+    "WITH counts AS (\n    SELECT p.Degree_Program_ID, p.Degree_Summary_Name, COUNT(*) AS enrollment_count\n    FROM Degree_Programs AS p JOIN Student_Enrolment AS e ON e.Degree_Program_ID = p.Degree_Program_ID\n    GROUP BY p.Degree_Program_ID, p.Degree_Summary_Name\n)\nSELECT Degree_Program_ID, Degree_Summary_Name FROM counts\nWHERE enrollment_count = (SELECT MIN(enrollment_count) FROM counts)"
+  ],
+  "dev240_turn6": [
+    "SELECT COUNT ( * )  FROM Student_Enrolment where degree_program_id  =  \"3\""
+  ],
+  "dev241_turn1": [
+    "SELECT sum ( cost_of_treatment )  from treatments"
+  ],
+  "dev241_turn2": [
+    "SELECT DISTINCT p.first_name, p.last_name\nFROM Professionals AS p\nJOIN Treatments AS t ON t.professional_id = p.professional_id\nWHERE t.cost_of_treatment = (SELECT MIN(cost_of_treatment) FROM Treatments)"
+  ],
+  "dev241_turn3": [
+    "select dog_id from treatments order by cost_of_treatment asc limit 1"
+  ],
+  "dev242_turn1": [
+    "SELECT ContId ,  Continent  FROM CONTINENTS"
+  ],
+  "dev242_turn2": [
+    "SELECT T1.Continent ,  count ( * )  FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.Continent GROUP BY T1.ContId"
+  ],
+  "dev242_turn3": [
+    "WITH counts AS (\n    SELECT c.ContId, c.Continent, COUNT(n.CountryId) AS country_count\n    FROM Continents AS c LEFT JOIN Countries AS n ON n.Continent = c.ContId\n    GROUP BY c.ContId, c.Continent\n)\nSELECT Continent FROM counts WHERE country_count = (SELECT MAX(country_count) FROM counts)"
+  ],
+  "dev243_turn1": [
+    "SELECT d.Document_ID, d.Document_Name, COUNT(p.Paragraph_ID) FROM Documents d LEFT JOIN Paragraphs p ON p.Document_ID = d.Document_ID GROUP BY d.Document_ID"
+  ],
+  "dev243_turn2": [
+    "SELECT Paragraph_Text FROM Paragraphs"
+  ],
+  "dev243_turn3": [
+    "SELECT Paragraph_Text FROM Paragraphs WHERE Other_Details ! =  \"NULL\""
+  ],
+  "dev244_turn1": [
+    "SELECT Title FROM Cartoon WHERE Written_By = 'Todd Casey'"
+  ],
+  "dev244_turn2": [
+    "select Title from Cartoon where Written_by  =  'Todd Casey'"
+  ],
+  "dev244_turn3": [
+    "SELECT Title, Channel FROM Cartoon WHERE Written_By = 'Todd Casey'"
+  ],
+  "dev245_turn1": [
+    "SELECT sum ( t2.Total_spent )  FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id WHERE t1.Level_of_membership   =   1"
+  ],
+  "dev245_turn2": [
+    "SELECT COUNT ( id )  FROM visitor WHERE Level_of_membership  =  1"
+  ],
+  "dev245_turn3": [
+    "SELECT COUNT ( DISTINCT level_of_membership )  FROM visitor"
+  ],
+  "dev245_turn4": [
+    "SELECT name FROM visitor WHERE Level_of_membership  =  1"
+  ],
+  "dev245_turn5": [
+    "SELECT  t1.level_of_membership, sum ( Total_spent )  FROM visitor AS t1 JOIN visit AS t2 ON t1.id   =   t2.visitor_id group by Level_of_membership"
+  ],
+  "dev246_turn1": [
+    "SELECT first_name FROM players WHERE player_id  =  200001"
+  ],
+  "dev246_turn2": [
+    "SELECT SUBSTR(CAST(Birth_Date AS TEXT), 1, 4) || '-' || SUBSTR(CAST(Birth_Date AS TEXT), 5, 2) || '-' || SUBSTR(CAST(Birth_Date AS TEXT), 7, 2) AS Birth_Date\nFROM Players\nWHERE Player_ID = 200001"
+  ],
+  "dev246_turn3": [
+    "SELECT country_code FROM players WHERE player_id  =  200003"
+  ],
+  "dev246_turn4": [
+    "SELECT last_name FROM players WHERE player_id  =  200003"
+  ],
+  "dev247_turn1": [
+    "SELECT count ( * )  FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id   =   T2.document_id WHERE T2.Document_Name   =   'Welcome to NY'"
+  ],
+  "dev247_turn2": [
+    "SELECT T1.paragraph_text FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id   =   T2.document_id WHERE T2.Document_Name   =   'Welcome to NY'"
+  ],
+  "dev247_turn3": [
+    "SELECT T1.paragraph_id FROM Paragraphs AS T1 JOIN Documents AS T2 ON T1.document_id   =   T2.document_id WHERE T2.Document_Name   =   'Welcome to NY'"
+  ],
+  "dev248_turn1": [
+    "SELECT SUM(r.ranking_points), p.first_name FROM Players p JOIN Rankings r ON r.player_id = p.player_id GROUP BY p.player_id"
+  ],
+  "dev248_turn2": [
+    "SELECT distinct T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id   =   T2.player_id WHERE T2.ranking  =  1"
+  ],
+  "dev249_turn1": [
+    "SELECT Name FROM country WHERE Continent  =  \"Africa\" order by population desc limit 1"
+  ],
+  "dev249_turn2": [
+    "select population from country where Name  =  'Nigeria'"
+  ],
+  "dev249_turn3": [
+    "SELECT Name FROM country WHERE Continent   =   \"Asia\"  order by population desc limit 1"
+  ],
+  "dev249_turn4": [
+    "SELECT population from country where name  =  'China'"
+  ],
+  "dev249_turn5": [
+    "SELECT count ( Name )  FROM country WHERE Continent   =   \"Asia\"  AND population >  ( SELECT population FROM country WHERE name  =  'Nigeria' ) "
+  ],
+  "dev249_turn6": [
+    "SELECT Name FROM country WHERE Continent   =   \"Asia\"  AND population >  ( SELECT population FROM country WHERE name  =  'Nigeria' ) "
+  ],
+  "dev251_turn1": [
+    "SELECT count ( * )  from visitor"
+  ],
+  "dev251_turn2": [
+    "SELECT count ( * )  FROM visitor WHERE Level_of_membership  >  4"
+  ],
+  "dev251_turn3": [
+    "SELECT TRIM(Name) FROM Visitor WHERE Level_Of_Membership > 4"
+  ],
+  "dev251_turn4": [
+    "SELECT TRIM(Name), Level_Of_Membership FROM Visitor WHERE Level_Of_Membership > 4 ORDER BY Level_Of_Membership DESC"
+  ],
+  "dev252_turn1": [
+    "SELECT avg ( ranking )  ,  T1.first_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id   =   T2.player_id GROUP BY T1.player_id"
+  ],
+  "dev252_turn2": [
+    "SELECT avg ( ranking )  ,  T1.first_name, t1.last_name FROM players AS T1 JOIN rankings AS T2 ON T1.player_id   =   T2.player_id GROUP BY T1.player_id"
+  ],
+  "dev252_turn3": [
+    "SELECT  T1.first_name, t1.last_name FROM players AS T1 where t1.hand  =  \"L\""
+  ],
+  "dev252_turn4": [
+    "SELECT T1.last_name FROM players AS T1 where t1.hand  =  \"L\""
+  ],
+  "dev252_turn5": [
+    "SELECT AVG(r.ranking), p.last_name FROM Players p LEFT JOIN Rankings r ON r.player_id = p.player_id WHERE p.hand = 'L' GROUP BY p.player_id"
+  ],
+  "dev253_turn1": [
+    "SELECT avg ( grade )  FROM Highschooler WHERE id IN  ( SELECT T1.student_id FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id   =   T2.id ) "
+  ],
+  "dev253_turn2": [
+    "SELECT h.ID FROM Highschooler AS h\nWHERE NOT EXISTS (SELECT 1 FROM Friend AS f WHERE f.Student_ID = h.ID)"
+  ],
+  "dev253_turn3": [
+    "SELECT grade FROM Highschooler WHERE id not IN  ( SELECT student_id FROM Friend ) "
+  ],
+  "dev253_turn4": [
+    "SELECT name FROM Highschooler WHERE id not IN  ( SELECT student_id FROM Friend ) "
+  ],
+  "dev253_turn5": [
+    "SELECT name FROM Highschooler WHERE id IN  ( SELECT student_id FROM Friend ) "
+  ],
+  "dev254_turn1": [
+    "select count ( * )  from highschooler"
+  ],
+  "dev254_turn2": [
+    "SELECT count ( * )  FROM highschooler WHERE grade   =   9"
+  ],
+  "dev254_turn3": [
+    "SELECT grade from highschooler where name  =  \"Kyle\""
+  ],
+  "dev255_turn1": [
+    "SELECT name FROM stadium WHERE stadium_id NOT IN  ( SELECT stadium_id FROM concert ) "
+  ],
+  "dev255_turn2": [
+    "SELECT Name FROM Stadium WHERE Highest = (SELECT MAX(Highest) FROM Stadium)"
+  ],
+  "dev256_turn1": [
+    "SELECT Citizenship FROM singer GROUP BY Citizenship ORDER BY COUNT ( * )  DESC LIMIT 1"
+  ],
+  "dev256_turn2": [
+    "WITH citizenship_counts AS (\n    SELECT Citizenship, COUNT(*) AS singer_count FROM Singer\n    WHERE Citizenship IS NOT NULL\n    GROUP BY Citizenship\n)\nSELECT Citizenship FROM citizenship_counts WHERE singer_count = (SELECT MIN(singer_count) FROM citizenship_counts)"
+  ],
+  "dev256_turn3": [
+    "SELECT name FROM singer where Citizenship = 'Australia'"
+  ],
+  "dev257_turn1": [
+    "SELECT Nationality FROM people where People_ID = 1"
+  ],
+  "dev257_turn2": [
+    "SELECT Birth_Date FROM people where Name = \"Teodor Salparov\""
+  ],
+  "dev257_turn3": [
+    "SELECT Earnings FROM poker_player where People_ID   =   5"
+  ],
+  "dev257_turn4": [
+    "SELECT T2.Money_Rank FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID   =   T2.People_ID ORDER BY T1.Height DESC LIMIT 1"
+  ],
+  "dev259_turn1": [
+    "SELECT T2.degree_program_id FROM Students AS T1 JOIN Student_Enrolment AS T2 ON T1.student_id  =  T2.student_id WHERE T1.first_name  =  \"Timmothy\""
+  ],
+  "dev259_turn2": [
+    "SELECT date_first_registered, date_left FROM Students WHERE first_name  =  \"Timmothy\""
+  ],
+  "dev259_turn3": [
+    "SELECT middle_name FROM Students WHERE email_address  =  \"johns.unique@example.net\""
+  ],
+  "dev260_turn1": [
+    "SELECT distinct PetType from Pets"
+  ],
+  "dev260_turn2": [
+    "SELECT count ( * )   from Pets where PetType = \"dog\""
+  ],
+  "dev260_turn3": [
+    "SELECT pet_age  from Pets where PetType = \"dog\""
+  ],
+  "dev260_turn4": [
+    "SELECT weight  from Pets where PetType = \"dog\" and pet_age  =   ( select min ( pet_age )  from Pets where PetType = \"dog\" ) "
+  ],
+  "dev261_turn1": [
+    "SELECT T1.last_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+  ],
+  "dev261_turn2": [
+    "SELECT T1.first_name FROM Students AS T1 JOIN Addresses AS T2 ON T1.current_address_id   =   T2.address_id WHERE T2.state_province_county   =   'NorthCarolina'"
+  ],
+  "dev261_turn3": [
+    "SELECT s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id)"
+  ],
+  "dev261_turn4": [
+    "SELECT s.first_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id)"
+  ],
+  "dev262_turn1": [
+    "SELECT winner_name ,  loser_name FROM matches ORDER BY minutes DESC LIMIT 1"
+  ],
+  "dev262_turn2": [
+    "SELECT score FROM matches ORDER BY minutes DESC LIMIT 1"
+  ],
+  "dev263_turn1": [
+    "select distinct Model from car_names"
+  ],
+  "dev263_turn2": [
+    "SELECT DISTINCT T1.model FROM MODEL_LIST AS T1 JOIN CAR_NAMES AS T2 ON T1.model   =   T2.model JOIN CARS_DATA AS T3 ON T2.MakeId   =   T3.id WHERE T3.year  >  1980"
+  ],
+  "dev264_turn1": [
+    "WITH grade_counts AS (\n    SELECT Grade, COUNT(*) AS student_count FROM Highschooler\n    WHERE Grade IS NOT NULL GROUP BY Grade\n)\nSELECT Grade FROM grade_counts WHERE student_count = (SELECT MAX(student_count) FROM grade_counts)"
+  ],
+  "dev264_turn2": [
+    "SELECT name FROM Highschooler WHERE grade  =  9"
+  ],
+  "dev264_turn3": [
+    "SELECT grade FROM Highschooler WHERE name  =  \"Tiffany\""
+  ],
+  "dev264_turn4": [
+    "SELECT count ( * )  FROM Highschooler WHERE grade  =  9"
+  ],
+  "dev264_turn5": [
+    "SELECT grade FROM Highschooler WHERE name  =  \"Gabriel\" AND ID  =  1689"
+  ],
+  "dev264_turn6": [
+    "SELECT ID FROM Highschooler WHERE name  =  \"Tiffany\""
+  ],
+  "dev264_turn7": [
+    "SELECT name FROM Highschooler WHERE ID  =  1510"
+  ],
+  "dev265_turn1": [
+    "SELECT T1.first_name , T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T1.owner_id   =  1"
+  ],
+  "dev265_turn2": [
+    "SELECT name  FROM Dogs  WHERE age  =  6"
+  ],
+  "dev265_turn3": [
+    "SELECT  name  FROM  Dogs WHERE age >5"
+  ],
+  "dev265_turn4": [
+    "SELECT T2.name  FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id WHERE T1.state   = \"Virginia\""
+  ],
+  "dev266_turn1": [
+    "WITH enrollment_counts AS (\n    SELECT c.Course_ID, c.Course_Name, COUNT(*) AS enrollment_count\n    FROM Courses AS c JOIN Student_Enrolment_Courses AS e ON e.Course_ID = c.Course_ID\n    GROUP BY c.Course_ID, c.Course_Name\n)\nSELECT Course_Name FROM enrollment_counts\nWHERE enrollment_count = (SELECT MIN(enrollment_count) FROM enrollment_counts)"
+  ],
+  "dev266_turn2": [
+    "SELECT course_id from courses where course_name  =  \"math\""
+  ],
+  "dev266_turn3": [
+    "SELECT  count ( * )  FROM Courses AS T1 JOIN Student_Enrolment_Courses AS T2 ON T1.course_id   =   T2.course_id GROUP BY T1.course_name having T1.course_id  =  14"
+  ],
+  "dev267_turn1": [
+    "SELECT count ( distinct  Language )  from countrylanguage"
+  ],
+  "dev267_turn2": [
+    "SELECT max ( Percentage )  from countrylanguage"
+  ],
+  "dev268_turn1": [
+    "select name from highschooler"
+  ],
+  "dev268_turn2": [
+    "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Kyle\""
+  ],
+  "dev268_turn3": [
+    "SELECT id FROM highschooler where name  =  \"Kyle\""
+  ],
+  "dev268_turn4": [
+    "SELECT name FROM highschooler where id  =  1709"
+  ],
+  "dev268_turn5": [
+    "WITH kyle AS (\n    SELECT ID FROM Highschooler WHERE Name = 'Kyle'\n), kyles_jordan AS (\n    SELECT j.ID\n    FROM Friend AS f JOIN Highschooler AS j ON j.ID = f.Friend_ID\n    WHERE f.Student_ID IN (SELECT ID FROM kyle) AND j.Name = 'Jordan'\n)\nSELECT h.Name\nFROM Friend AS f JOIN Highschooler AS h ON h.ID = f.Friend_ID\nWHERE f.Student_ID IN (SELECT ID FROM kyles_jordan) AND h.ID NOT IN (SELECT ID FROM kyle)"
+  ],
+  "dev268_turn6": [
+    "SELECT T3.name FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id JOIN Highschooler AS T3 ON T1.friend_id  =  T3.id WHERE T2.name  =  \"Gabriel\""
+  ],
+  "dev269_turn1": [
+    "SELECT c.CountryName FROM Countries c JOIN Continents co ON co.ContId = c.Continent WHERE co.Continent = 'europe'"
+  ],
+  "dev269_turn2": [
+    "SELECT c.CountryName, COUNT(m.Id) FROM Countries c JOIN Continents co ON co.ContId = c.Continent LEFT JOIN Car_Makers m ON m.Country = c.CountryId WHERE co.Continent = 'europe' GROUP BY c.CountryId"
+  ],
+  "dev269_turn3": [
+    "SELECT T1.CountryName FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'europe' GROUP BY T1.CountryName HAVING count ( * )    > =    3"
+  ],
+  "dev269_turn4": [
+    "SELECT T1.CountryName, count ( * )  FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'europe' GROUP BY T1.CountryName HAVING count ( * )    > =    3"
+  ],
+  "dev269_turn5": [
+    "SELECT count ( * )  FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'europe'"
+  ],
+  "dev269_turn6": [
+    "SELECT count ( * )  FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'america'"
+  ],
+  "dev269_turn7": [
+    "SELECT T3.Fullname FROM COUNTRIES AS T1 JOIN CONTINENTS AS T2 ON T1.Continent   =   T2.ContId JOIN CAR_MAKERS AS T3 ON T1.CountryId   =   T3.Country WHERE T2.Continent   =   'america'"
+  ],
+  "dev270_turn1": [
+    "SELECT count ( * )  FROM visitor WHERE id NOT IN  ( SELECT t2.visitor_id FROM museum AS t1 JOIN visit AS t2 ON t1.Museum_ID   =   t2.Museum_ID WHERE t1.open_year  >  2010 ) "
+  ],
+  "dev270_turn2": [
+    "SELECT TRIM(v.Name), v.Level_Of_Membership\nFROM Visitor AS v\nWHERE NOT EXISTS (\n    SELECT 1 FROM Museum AS m JOIN Visit AS s ON s.Museum_ID = m.Museum_ID\n    WHERE m.Open_Year > 2010 AND s.Visitor_ID = v.ID\n)"
+  ],
+  "dev271_turn1": [
+    "SELECT count ( * )  FROM Owners WHERE owner_id NOT IN  (  SELECT owner_id FROM Dogs  ) "
+  ],
+  "dev271_turn2": [
+    "SELECT o.first_name, o.last_name FROM Owners o WHERE NOT EXISTS (SELECT 1 FROM Dogs d WHERE d.owner_id = o.owner_id)"
+  ],
+  "dev272_turn1": [
+    "WITH months(name, month_no) AS (\n    VALUES ('January',1), ('February',2), ('March',3), ('April',4), ('May',5), ('June',6),\n           ('July',7), ('August',8), ('September',9), ('October',10), ('November',11), ('December',12)\n), air_dates AS (\n    SELECT Title, Channel, Production_Code, TRIM(Original_Air_Date) AS raw_date FROM Cartoon\n), parts AS (\n    SELECT c.Title, c.Channel, c.Production_Code, m.month_no,\n           TRIM(SUBSTR(c.raw_date, LENGTH(m.name) + 1, INSTR(c.raw_date, ',') - LENGTH(m.name) - 1)) AS day_part,\n           TRIM(SUBSTR(c.raw_date, INSTR(c.raw_date, ',') + 1)) AS year_part\n    FROM air_dates c JOIN months m ON c.raw_date LIKE m.name || '%'\n    WHERE INSTR(c.raw_date, ',') > LENGTH(m.name) + 1\n), dated AS (\n    SELECT Title, Channel, Production_Code, printf('%04d-%02d-%02d', CAST(year_part AS INTEGER), month_no, CAST(day_part AS INTEGER)) AS day\n    FROM parts\n    WHERE year_part GLOB '[0-9][0-9][0-9][0-9]' AND day_part NOT GLOB '*[^0-9]*' AND CAST(day_part AS INTEGER) BETWEEN 1 AND 31\n) SELECT Title FROM dated WHERE day = (SELECT MIN(day) FROM dated)"
+  ],
+  "dev272_turn2": [
+    "WITH months(name, month_no) AS (\n    VALUES ('January',1), ('February',2), ('March',3), ('April',4), ('May',5), ('June',6),\n           ('July',7), ('August',8), ('September',9), ('October',10), ('November',11), ('December',12)\n), air_dates AS (\n    SELECT Title, Channel, Production_Code, TRIM(Original_Air_Date) AS raw_date FROM Cartoon\n), parts AS (\n    SELECT c.Title, c.Channel, c.Production_Code, m.month_no,\n           TRIM(SUBSTR(c.raw_date, LENGTH(m.name) + 1, INSTR(c.raw_date, ',') - LENGTH(m.name) - 1)) AS day_part,\n           TRIM(SUBSTR(c.raw_date, INSTR(c.raw_date, ',') + 1)) AS year_part\n    FROM air_dates c JOIN months m ON c.raw_date LIKE m.name || '%'\n    WHERE INSTR(c.raw_date, ',') > LENGTH(m.name) + 1\n), dated AS (\n    SELECT Title, Channel, Production_Code, printf('%04d-%02d-%02d', CAST(year_part AS INTEGER), month_no, CAST(day_part AS INTEGER)) AS day\n    FROM parts\n    WHERE year_part GLOB '[0-9][0-9][0-9][0-9]' AND day_part NOT GLOB '*[^0-9]*' AND CAST(day_part AS INTEGER) BETWEEN 1 AND 31\n) SELECT Title FROM dated WHERE day = (SELECT MAX(day) FROM dated)"
+  ],
+  "dev272_turn3": [
+    "WITH months(name, month_no) AS (\n    VALUES ('January',1), ('February',2), ('March',3), ('April',4), ('May',5), ('June',6),\n           ('July',7), ('August',8), ('September',9), ('October',10), ('November',11), ('December',12)\n), air_dates AS (\n    SELECT Title, Channel, Production_Code, TRIM(Original_Air_Date) AS raw_date FROM Cartoon\n), parts AS (\n    SELECT c.Title, c.Channel, c.Production_Code, m.month_no,\n           TRIM(SUBSTR(c.raw_date, LENGTH(m.name) + 1, INSTR(c.raw_date, ',') - LENGTH(m.name) - 1)) AS day_part,\n           TRIM(SUBSTR(c.raw_date, INSTR(c.raw_date, ',') + 1)) AS year_part\n    FROM air_dates c JOIN months m ON c.raw_date LIKE m.name || '%'\n    WHERE INSTR(c.raw_date, ',') > LENGTH(m.name) + 1\n), dated AS (\n    SELECT Title, Channel, Production_Code, printf('%04d-%02d-%02d', CAST(year_part AS INTEGER), month_no, CAST(day_part AS INTEGER)) AS day\n    FROM parts\n    WHERE year_part GLOB '[0-9][0-9][0-9][0-9]' AND day_part NOT GLOB '*[^0-9]*' AND CAST(day_part AS INTEGER) BETWEEN 1 AND 31\n) SELECT Channel FROM dated WHERE day = (SELECT MAX(day) FROM dated)"
+  ],
+  "dev272_turn4": [
+    "WITH months(name, month_no) AS (\n    VALUES ('January',1), ('February',2), ('March',3), ('April',4), ('May',5), ('June',6),\n           ('July',7), ('August',8), ('September',9), ('October',10), ('November',11), ('December',12)\n), air_dates AS (\n    SELECT Title, Channel, Production_Code, TRIM(Original_Air_Date) AS raw_date FROM Cartoon\n), parts AS (\n    SELECT c.Title, c.Channel, c.Production_Code, m.month_no,\n           TRIM(SUBSTR(c.raw_date, LENGTH(m.name) + 1, INSTR(c.raw_date, ',') - LENGTH(m.name) - 1)) AS day_part,\n           TRIM(SUBSTR(c.raw_date, INSTR(c.raw_date, ',') + 1)) AS year_part\n    FROM air_dates c JOIN months m ON c.raw_date LIKE m.name || '%'\n    WHERE INSTR(c.raw_date, ',') > LENGTH(m.name) + 1\n), dated AS (\n    SELECT Title, Channel, Production_Code, printf('%04d-%02d-%02d', CAST(year_part AS INTEGER), month_no, CAST(day_part AS INTEGER)) AS day\n    FROM parts\n    WHERE year_part GLOB '[0-9][0-9][0-9][0-9]' AND day_part NOT GLOB '*[^0-9]*' AND CAST(day_part AS INTEGER) BETWEEN 1 AND 31\n) SELECT Production_Code FROM dated WHERE day = (SELECT MAX(day) FROM dated)"
+  ],
+  "dev273_turn1": [
+    "SELECT Name FROM Singer WHERE Birth_Year < 1945"
+  ],
+  "dev273_turn2": [
+    "SELECT Name FROM Singer WHERE Birth_Year > 1955"
+  ],
+  "dev273_turn3": [
+    "WITH common_citizenships AS (\n    SELECT Citizenship FROM Singer WHERE Birth_Year < 1945\n    INTERSECT\n    SELECT Citizenship FROM Singer WHERE Birth_Year > 1955\n)\nSELECT s.Name, s.Citizenship\nFROM Singer AS s JOIN common_citizenships AS c ON c.Citizenship = s.Citizenship\nWHERE s.Birth_Year < 1945 OR s.Birth_Year > 1955"
+  ],
+  "dev273_turn4": [
+    "SELECT DISTINCT Citizenship FROM Singer WHERE Birth_Year > 1955"
+  ],
+  "dev273_turn5": [
+    "SELECT Name FROM Singer WHERE Birth_Year < 1945 AND Citizenship = 'United States'"
+  ],
+  "dev273_turn6": [
+    "SELECT Name FROM Singer WHERE Citizenship = 'United States' AND Birth_Year > 1955"
+  ],
+  "dev273_turn7": [
+    "SELECT Name FROM Singer WHERE Birth_Year < 1945 AND Citizenship = 'France'"
+  ],
+  "dev273_turn8": [
+    "SELECT Name FROM Singer WHERE Citizenship = 'France' AND Birth_Year > 1955"
+  ],
+  "dev273_turn9": [
+    "SELECT Name FROM Singer WHERE (Birth_Year < 1945 OR Birth_Year > 1955) AND Citizenship = 'Chile'"
+  ],
+  "dev274_turn1": [
+    "select count ( * )  from Country"
+  ],
+  "dev274_turn2": [
+    "select count ( distinct Language )  from countrylanguage"
+  ],
+  "dev274_turn3": [
+    "select SurfaceArea from Country where Code  =  'AFG'"
+  ],
+  "dev275_turn1": [
+    "SELECT sum ( Population )  FROM country WHERE Region  =  \"Caribbean\""
+  ],
+  "dev275_turn2": [
+    "SELECT Continent FROM country GROUP BY Continent HAVING avg ( LifeExpectancy )   <  72"
+  ],
+  "dev275_turn3": [
+    "SELECT sum ( Population ) ,  Continent FROM country GROUP BY Continent HAVING avg ( LifeExpectancy )   <  72"
+  ],
+  "dev275_turn4": [
+    "SELECT avg ( LifeExpectancy )  ,  Continent FROM country GROUP BY Continent HAVING avg ( LifeExpectancy )   <  72"
+  ],
+  "dev275_turn5": [
+    "SELECT sum ( Population )  ,  avg ( LifeExpectancy )  ,  Continent FROM country GROUP BY Continent HAVING avg ( LifeExpectancy )   <  72"
+  ],
+  "dev276_turn1": [
+    "SELECT street FROM Owners WHERE first_name  =  \"Nora\" and last_name  =  \"Haley\""
+  ],
+  "dev276_turn2": [
+    "SELECT home_phone FROM Owners WHERE first_name  =  \"Nora\" and last_name  =  \"Haley\""
+  ],
+  "dev276_turn3": [
+    "SELECT email_address FROM Owners WHERE first_name  =  \"Jaclyn\" and last_name  =  \"Stoltenberg\""
+  ],
+  "dev276_turn4": [
+    "SELECT first_name FROM Owners WHERE last_name  =  \"DuBuque\""
+  ],
+  "dev277_turn1": [
+    "WITH counts AS (\n    SELECT Document_ID, COUNT(*) AS paragraph_count FROM Paragraphs\n    WHERE Document_ID IS NOT NULL GROUP BY Document_ID\n)\nSELECT Document_ID FROM counts WHERE paragraph_count = (SELECT MIN(paragraph_count) FROM counts)"
+  ],
+  "dev277_turn2": [
+    "SELECT document_id FROM Paragraphs GROUP BY document_id ORDER BY count ( * )  desc LIMIT 1"
+  ],
+  "dev277_turn3": [
+    "select count ( paragraph_id )  from Paragraphs where Document_ID  =  2394"
+  ],
+  "dev277_turn4": [
+    "select Paragraph_Text from Paragraphs where Document_ID  =  2394"
+  ],
+  "dev278_turn1": [
+    "SELECT email_address from owners where owner_id  =  1"
+  ],
+  "dev278_turn2": [
+    "SELECT weight from dogs where dog_id  =  1"
+  ],
+  "dev278_turn3": [
+    "SELECT age from dogs where dog_id  =  1"
+  ],
+  "dev278_turn4": [
+    "SELECT T1.owner_id ,  T1.last_name FROM Owners AS T1 JOIN Dogs AS T2 ON T1.owner_id   =   T2.owner_id JOIN Treatments AS T3 ON T2.dog_id   =   T3.dog_id GROUP BY T1.owner_id ORDER BY count ( * )  DESC LIMIT 1"
+  ],
+  "dev279_turn1": [
+    "SELECT count ( * )  FROM matches WHERE YEAR   =   2013"
+  ],
+  "dev279_turn2": [
+    "SELECT count ( * )  FROM matches WHERE YEAR   =   2016"
+  ],
+  "dev279_turn3": [
+    "SELECT distinct loser_id  FROM  matches where loser_name   = \"Petra Kvitova\""
+  ],
+  "dev280_turn1": [
+    "SELECT country FROM TV_Channel EXCEPT SELECT T1.country FROM TV_Channel AS T1 JOIN cartoon AS T2 ON T1.id  =  T2.Channel WHERE T2.written_by   =   'Todd Casey'"
+  ],
+  "dev280_turn2": [
+    "SELECT directed_by from cartoon where title  =  \"The Rise of the Blue Beetle!\" and written_by  =  \"Michael Jelenic\""
+  ],
+  "dev280_turn3": [
+    "SELECT Package_Option from tv_channel where country  =  \"Italy\""
+  ],
+  "dev281_turn1": [
+    "SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1"
+  ],
+  "dev281_turn2": [
+    "SELECT song_name ,  song_release_year FROM singer ORDER BY age desc LIMIT 1"
+  ],
+  "dev281_turn3": [
+    "SELECT Name FROM singer ORDER BY age LIMIT 1"
+  ],
+  "dev281_turn4": [
+    "SELECT Name, age FROM singer ORDER BY age desc LIMIT 1"
+  ],
+  "dev281_turn5": [
+    "SELECT Country FROM singer ORDER BY age desc LIMIT 1"
+  ],
+  "dev281_turn6": [
+    "SELECT Name FROM singer where country  =  'United States'"
+  ],
+  "dev282_turn1": [
+    "SELECT COUNT(*) FROM student s WHERE EXISTS (SELECT 1 FROM has_pet h JOIN pets p ON p.petid = h.petid WHERE h.stuid = s.stuid AND p.pettype = 'dog')"
+  ],
+  "dev282_turn2": [
+    "SELECT COUNT(*) FROM Student s WHERE EXISTS (SELECT 1 FROM has_pet h JOIN pets p ON p.petid = h.petid WHERE h.stuid = s.stuid AND p.pettype = 'cat')"
+  ],
+  "dev282_turn3": [
+    "SELECT s.fname FROM Student s WHERE EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND p.PetType IN ('cat', 'dog'))"
+  ],
+  "dev283_turn1": [
+    "SELECT DISTINCT State FROM Professionals"
+  ],
+  "dev283_turn2": [
+    "SELECT state FROM Owners INTERSECT SELECT state FROM Professionals"
+  ],
+  "dev284_turn1": [
+    "SELECT DISTINCT first_name FROM professionals"
+  ],
+  "dev284_turn2": [
+    "SELECT DISTINCT T1.first_name ,  T3.treatment_type_description FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id   =   T2.professional_id JOIN Treatment_types AS T3 ON T2.treatment_type_code   =   T3.treatment_type_code"
+  ],
+  "dev284_turn3": [
+    "SELECT DISTINCT T1.first_name ,  T3.treatment_type_description FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id   =   T2.professional_id JOIN Treatment_types AS T3 ON T2.treatment_type_code   =   T3.treatment_type_code"
+  ],
+  "dev285_turn1": [
+    "SELECT count ( Course_ID )  FROM course"
+  ],
+  "dev285_turn2": [
+    "SELECT Course FROM course"
+  ],
+  "dev285_turn3": [
+    "SELECT count ( Teacher_ID )  FROM teacher"
+  ],
+  "dev285_turn4": [
+    "SELECT T3.Name FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID   =   T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID   =   T3.Teacher_ID WHERE T2.Course   =   \"Math\""
+  ],
+  "dev286_turn1": [
+    "SELECT co.Continent, COUNT(m.Id) FROM Continents co LEFT JOIN Countries c ON c.Continent = co.ContId LEFT JOIN Car_Makers m ON m.Country = c.CountryId GROUP BY co.ContId"
+  ],
+  "dev286_turn2": [
+    "SELECT T3.fullname,  T2.countryName FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.continent JOIN car_makers AS T3 ON T2.CountryId   =   T3.Country where T1.continent  =  \"asia\""
+  ],
+  "dev286_turn3": [
+    "SELECT T3.fullname,  T2.countryName FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.continent JOIN car_makers AS T3 ON T2.CountryId   =   T3.Country where T1.continent  =  \"europe\""
+  ],
+  "dev286_turn4": [
+    "SELECT T3.fullname,  T2.countryName FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId   =   T2.continent JOIN car_makers AS T3 ON T2.CountryId   =   T3.Country where T1.continent  =  \"america\""
+  ],
+  "dev286_turn5": [
+    "select count ( * )  from car_makers"
+  ],
+  "dev287_turn1": [
+    "SELECT count ( distinct professional_id )  from professionals"
+  ],
+  "dev287_turn2": [
+    "SELECT DISTINCT p.Professional_ID, p.First_Name, t.Treatment_Type_Code\nFROM Professionals AS p LEFT JOIN Treatments AS t ON t.Professional_ID = p.Professional_ID"
+  ],
+  "dev287_turn3": [
+    "SELECT T1.professional_id, T1.first_name, T3.treatment_type_code FROM professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id   =   T2.professional_id JOIN Treatment_types AS T3 ON T2.treatment_type_code   =   T3.treatment_type_code order by T2.date_of_treatment desc limit 5"
+  ],
+  "dev288_turn1": [
+    "SELECT name  FROM battle"
+  ],
+  "dev288_turn2": [
+    "SELECT name, bulgarian_commander FROM battle"
+  ],
+  "dev288_turn3": [
+    "SELECT name  FROM battle EXCEPT SELECT T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.location  =  'English Channel'"
+  ],
+  "dev288_turn4": [
+    "SELECT name , RESULT FROM battle EXCEPT SELECT T1.name , T1.result  FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.location  =  'English Channel'"
+  ],
+  "dev288_turn5": [
+    "SELECT name , RESULT , bulgarian_commander FROM battle EXCEPT SELECT T1.name , T1.result , T1.bulgarian_commander FROM battle AS T1 JOIN ship AS T2 ON T1.id  =  T2.lost_in_battle WHERE T2.location  =  'English Channel'"
+  ],
+  "dev288_turn6": [
+    "SELECT date FROM battle WHERE result  =  \"Bulgarian victory\""
+  ],
+  "dev289_turn1": [
+    "SELECT count ( * )  FROM Likes"
+  ],
+  "dev289_turn2": [
+    "SELECT count ( * )  FROM friend"
+  ],
+  "dev289_turn3": [
+    "SELECT friend_id FROM Friend WHERE student_id = 1689"
+  ],
+  "dev290_turn1": [
+    "SELECT * FROM Documents"
+  ],
+  "dev290_turn2": [
+    "SELECT d.Document_ID, d.Document_Name, t.Template_ID\nFROM Documents AS d JOIN Templates AS t ON t.Template_ID = d.Template_ID"
+  ],
+  "dev290_turn3": [
+    "SELECT count ( * )  FROM Documents AS T1 JOIN Templates AS T2 ON T1.Template_ID   =   T2.Template_ID WHERE T2.Template_Type_Code   =   'PPT'"
+  ],
+  "dev291_turn1": [
+    "SELECT AVG ( Accelerate )  FROM cars_data"
+  ],
+  "dev291_turn2": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT AVG(horsepower) FROM hp"
+  ],
+  "dev291_turn3": [
+    "WITH hp AS (SELECT Id, CAST(Horsepower AS REAL) AS horsepower FROM CARS_DATA WHERE TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*'), four AS (SELECT n.Model, h.horsepower FROM hp h JOIN CARS_DATA d ON d.Id = h.Id JOIN CAR_NAMES n ON n.MakeId = h.Id WHERE d.Cylinders = 4) SELECT DISTINCT Model FROM four WHERE horsepower = (SELECT MAX(horsepower) FROM four)"
+  ],
+  "dev292_turn1": [
+    "SELECT DISTINCT l.Language FROM Country c JOIN CountryLanguage l ON l.CountryCode = c.Code WHERE c.IndepYear < 1930 AND l.IsOfficial = 'T'"
+  ],
+  "dev292_turn2": [
+    "SELECT count ( DISTINCT T2.Language )  FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code   =   T2.CountryCode WHERE  IndepYear  <  1930 AND T2.IsOfficial   =   \"T\""
+  ]
+}

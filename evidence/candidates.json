@@ -1,0 +1,5621 @@
+{
+  "dev3_turn3": {
+    "user_prefix": [
+      [
+        "dev3_turn1",
+        "Find the first name of the students who permanently live in the country Haiti.",
+        ""
+      ],
+      [
+        "dev3_turn2",
+        "Please also find the first name of the students who have the cell phone number 09700166582",
+        ""
+      ],
+      [
+        "dev3_turn3",
+        "For that student, list his last name followed by his current address fields.",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev16_turn2": {
+    "user_prefix": [
+      [
+        "dev16_turn1",
+        "Can you list all the continents?",
+        ""
+      ],
+      [
+        "dev16_turn2",
+        "Okay, now can you list the number of countries belonging to each continent, including the continent id as well?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev16_turn1",
+            "Can you list all the continents?",
+            ""
+          ],
+          [
+            "dev16_turn2",
+            "Okay, now can you list the number of countries belonging to each continent, including the continent id as well?",
+            ""
+          ]
+        ],
+        "sql": "SELECT ct.ContId, ct.Continent, COUNT(c.CountryId) AS CountryCount FROM continents ct LEFT JOIN countries c ON c.Continent = ct.ContId GROUP BY ct.ContId, ct.Continent ORDER BY ct.ContId",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "a4f708921764bbcff19994a6a5fbd6bb265dc389815369263e67284d5b895040",
+        "columns": [
+          "ContId",
+          "Continent",
+          "CountryCount"
+        ],
+        "row_count": 5
+      }
+    ]
+  },
+  "dev17_turn1": {
+    "user_prefix": [
+      [
+        "dev17_turn1",
+        "which models are lighter than 3500?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev17_turn1",
+            "which models are lighter than 3500?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev17_turn1.json",
+          "实验": "候选策略版本对照",
+          "条件": "v1"
+        },
+        "rows_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "columns": [
+          "Model"
+        ],
+        "row_count": 29
+      },
+      {
+        "user_prefix": [
+          [
+            "dev17_turn1",
+            "which models are lighter than 3500?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev17_turn1.json",
+          "实验": "候选策略版本对照",
+          "条件": "v2"
+        },
+        "rows_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "columns": [
+          "Model"
+        ],
+        "row_count": 29
+      },
+      {
+        "user_prefix": [
+          [
+            "dev17_turn1",
+            "which models are lighter than 3500?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev17_turn1.json",
+          "实验": "候选策略版本对照",
+          "条件": "v3"
+        },
+        "rows_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "columns": [
+          "Model"
+        ],
+        "row_count": 29
+      },
+      {
+        "user_prefix": [
+          [
+            "dev17_turn1",
+            "which models are lighter than 3500?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names AS n JOIN cars_data AS d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "columns": [
+          "Model"
+        ],
+        "row_count": 29
+      },
+      {
+        "user_prefix": [
+          [
+            "dev17_turn1",
+            "which models are lighter than 3500?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_cosql_candidate_pilot_v3/state.sqlite3",
+          "实验": "候选表 v3 试跑"
+        },
+        "rows_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "columns": [
+          "Model"
+        ],
+        "row_count": 29
+      },
+      {
+        "user_prefix": [
+          [
+            "dev17_turn1",
+            "which models are lighter than 3500?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id = n.MakeId WHERE d.Weight < 3500 ORDER BY Model",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_cosql_dataset_repairs/实跑抽查/state.sqlite3",
+          "实验": "211 道修订题中的抽查"
+        },
+        "rows_sha256": "059accc7f765c16fca6e4da80869b9c5dbd19584f73cec97d7afd87fee6c2150",
+        "columns": [
+          "Model"
+        ],
+        "row_count": 29
+      }
+    ]
+  },
+  "dev17_turn3": {
+    "user_prefix": [
+      [
+        "dev17_turn1",
+        "which models are lighter than 3500?",
+        ""
+      ],
+      [
+        "dev17_turn2",
+        "For every vehicle in the BMW model group, show its vehicle name and recorded weight.",
+        ""
+      ],
+      [
+        "dev17_turn3",
+        "what is the name of the id 2?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev28_turn1": {
+    "user_prefix": [
+      [
+        "dev28_turn1",
+        "how many flights are landing in the city of aberdeen or abilene",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev28_turn1",
+            "how many flights are landing in the city of aberdeen or abilene",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND LOWER(TRIM(a.City)) IN ('aberdeen','abilene'))",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev28_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · a1bc3c5a8f31542aa18202753e2a422d"
+        },
+        "rows_sha256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev28_turn1",
+            "how many flights are landing in the city of aberdeen or abilene",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND a.City IN ('Aberdeen ', 'Abilene '))",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev28_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev28_turn1",
+            "how many flights are landing in the city of aberdeen or abilene",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights AS f WHERE EXISTS (SELECT 1 FROM airports AS a WHERE TRIM(a.AirportCode) = TRIM(f.DestAirport) AND a.City IN ('Aberdeen ', 'Abilene '))",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev28_turn1",
+            "how many flights are landing in the city of aberdeen or abilene",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND a.City IN ('Aberdeen ', 'Abilene '))",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "fb3c91961e269af8f9566f6b7b8cc7773d6ff20a1933880878080a25b7794317",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev30_turn2": {
+    "user_prefix": [
+      [
+        "dev30_turn1",
+        "Which titles were directed by Ben Jones or Brandon Vietti?",
+        ""
+      ],
+      [
+        "dev30_turn2",
+        "What are their original air dates?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev30_turn1",
+            "Which titles were directed by Ben Jones or Brandon Vietti?",
+            ""
+          ],
+          [
+            "dev30_turn2",
+            "What are their original air dates?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Title, Original_air_date FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev30_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "e1b284ef1bad94cb8052a5547e4ac579ccf61d126fe646234ef2481d67767a25",
+        "columns": [
+          "Title",
+          "Original_air_date"
+        ],
+        "row_count": 8
+      },
+      {
+        "user_prefix": [
+          [
+            "dev30_turn1",
+            "Which titles were directed by Ben Jones or Brandon Vietti?",
+            ""
+          ],
+          [
+            "dev30_turn2",
+            "What are their original air dates?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Title, Original_air_date FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "e1b284ef1bad94cb8052a5547e4ac579ccf61d126fe646234ef2481d67767a25",
+        "columns": [
+          "Title",
+          "Original_air_date"
+        ],
+        "row_count": 8
+      }
+    ]
+  },
+  "dev30_turn3": {
+    "user_prefix": [
+      [
+        "dev30_turn1",
+        "Which titles were directed by Ben Jones or Brandon Vietti?",
+        ""
+      ],
+      [
+        "dev30_turn2",
+        "What are their original air dates?",
+        ""
+      ],
+      [
+        "dev30_turn3",
+        "Who are the writers of these cartoons?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev30_turn1",
+            "Which titles were directed by Ben Jones or Brandon Vietti?",
+            ""
+          ],
+          [
+            "dev30_turn2",
+            "What are their original air dates?",
+            ""
+          ],
+          [
+            "dev30_turn3",
+            "Who are the writers of these cartoons?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Title, Written_by FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev30_turn3.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e",
+        "columns": [
+          "Title",
+          "Written_by"
+        ],
+        "row_count": 8
+      },
+      {
+        "user_prefix": [
+          [
+            "dev30_turn1",
+            "Which titles were directed by Ben Jones or Brandon Vietti?",
+            ""
+          ],
+          [
+            "dev30_turn2",
+            "What are their original air dates?",
+            ""
+          ],
+          [
+            "dev30_turn3",
+            "Who are the writers of these cartoons?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Title, Written_by FROM Cartoon WHERE Directed_by IN ('Ben Jones', 'Brandon Vietti')",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "e391c92d233611769d08c707be47ca00ee84e246fe4247e60122a1756b658a6e",
+        "columns": [
+          "Title",
+          "Written_by"
+        ],
+        "row_count": 8
+      }
+    ]
+  },
+  "dev36_turn3": {
+    "user_prefix": [
+      [
+        "dev36_turn1",
+        "List the distinct departure airport codes of all United Airlines flights. Omit surrounding spaces from the codes.",
+        ""
+      ],
+      [
+        "dev36_turn2",
+        "What are the flight numbers for United Airlines?",
+        ""
+      ],
+      [
+        "dev36_turn3",
+        "Where is flight 28 going to?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev36_turn4": {
+    "user_prefix": [
+      [
+        "dev36_turn1",
+        "List the distinct departure airport codes of all United Airlines flights. Omit surrounding spaces from the codes.",
+        ""
+      ],
+      [
+        "dev36_turn2",
+        "What are the flight numbers for United Airlines?",
+        ""
+      ],
+      [
+        "dev36_turn3",
+        "Where is flight 28 going to?",
+        ""
+      ],
+      [
+        "dev36_turn4",
+        "What about flight 29?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev37_turn1": {
+    "user_prefix": [
+      [
+        "dev37_turn1",
+        "hi, what are the names of the players?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev37_turn1",
+            "hi, what are the names of the players?",
+            ""
+          ]
+        ],
+        "sql": "SELECT first_name, last_name FROM players",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "f1a3f1702ac9d2b6cd8274ed46ca42824d337550b5f14250346478358a94c82c",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 20662
+      }
+    ]
+  },
+  "dev38_turn1": {
+    "user_prefix": [
+      [
+        "dev38_turn1",
+        "How many United Airlines flights go to the city called Aberdeen?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE TRIM(a.Airline)='United Airlines' AND TRIM(p.City)='Aberdeen'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 082dcc56f85952069aad08b1d1547d92"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airlines a WHERE a.uid=f.Airline AND a.Airline='United Airlines') AND EXISTS (SELECT 1 FROM airports p WHERE TRIM(p.AirportCode)=TRIM(f.DestAirport) AND p.City='Aberdeen ')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE a.Airline='United Airlines' AND EXISTS (SELECT 1 FROM airports p WHERE TRIM(p.AirportCode)=TRIM(f.DestAirport) AND p.City='Aberdeen ');",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airlines a WHERE a.uid=f.Airline AND a.Airline='United Airlines') AND EXISTS (SELECT 1 FROM airports p WHERE TRIM(p.AirportCode)=TRIM(f.DestAirport) AND p.City='Aberdeen ')",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev38_turn2": {
+    "user_prefix": [
+      [
+        "dev38_turn1",
+        "How many United Airlines flights go to the city called Aberdeen?",
+        ""
+      ],
+      [
+        "dev38_turn2",
+        "What other cities does United Airlines go to?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev38_turn2",
+            "What other cities does United Airlines go to?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(p.City) AS city FROM flights f JOIN airlines a ON f.Airline=a.uid JOIN airports p ON TRIM(f.DestAirport)=TRIM(p.AirportCode) WHERE TRIM(a.Airline)='United Airlines' AND TRIM(p.City)<>'Aberdeen' ORDER BY city",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 082dcc56f85952069aad08b1d1547d92"
+        },
+        "rows_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+        "columns": [
+          "city"
+        ],
+        "row_count": 53
+      },
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev38_turn2",
+            "What other cities does United Airlines go to?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(p.City) AS City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND TRIM(p.City)<>'Aberdeen' ORDER BY City",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+        "columns": [
+          "City"
+        ],
+        "row_count": 53
+      },
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev38_turn2",
+            "What other cities does United Airlines go to?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(p.City) AS City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND TRIM(p.City) NOT IN ('Aberdeen','') ORDER BY City;",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev38_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+        "columns": [
+          "City"
+        ],
+        "row_count": 53
+      },
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev38_turn2",
+            "What other cities does United Airlines go to?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(p.City) AS City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND TRIM(p.City) NOT IN ('Aberdeen','') ORDER BY City;",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+        "columns": [
+          "City"
+        ],
+        "row_count": 53
+      },
+      {
+        "user_prefix": [
+          [
+            "dev38_turn1",
+            "How many United Airlines flights go to the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev38_turn2",
+            "What other cities does United Airlines go to?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(p.City) AS City FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports p ON TRIM(p.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND TRIM(p.City)<>'Aberdeen' ORDER BY City",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "656cebaed28d8ec8574b3677cd33a669167b358b28ebc31cbc44123827244c8c",
+        "columns": [
+          "City"
+        ],
+        "row_count": 53
+      }
+    ]
+  },
+  "dev42_turn1": {
+    "user_prefix": [
+      [
+        "dev42_turn1",
+        "Can you show me a list of all of the students IDs for students who have dogs as their pet type?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev42_turn1",
+            "Can you show me a list of all of the students IDs for students who have dogs as their pet type?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.StuID FROM Student s WHERE EXISTS (SELECT 1 FROM Has_Pet h JOIN Pets p ON p.PetID = h.PetID WHERE h.StuID = s.StuID AND p.PetType = 'dog') ORDER BY s.StuID",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "ac3adf33337d2683cff4f1bf4be3435a267724de765b5bd44ccf161e55b7626f",
+        "columns": [
+          "StuID"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev47_turn4": {
+    "user_prefix": [
+      [
+        "dev47_turn1",
+        "What is the weight of make id 1?",
+        ""
+      ],
+      [
+        "dev47_turn2",
+        "What is the earliest recorded model year for a Buick vehicle in the database?",
+        ""
+      ],
+      [
+        "dev47_turn3",
+        "Find the horsepower of model plymouth.",
+        ""
+      ],
+      [
+        "dev47_turn4",
+        "For the cars with 4 cylinders, which model has the largest horspower?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev52_turn3": {
+    "user_prefix": [
+      [
+        "dev52_turn1",
+        "List the names of all airports, one per airport, without surrounding spaces.",
+        ""
+      ],
+      [
+        "dev52_turn2",
+        "How many distinct flight numbers are recorded?",
+        ""
+      ],
+      [
+        "dev52_turn3",
+        "how many country name are there",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev62_turn1": {
+    "user_prefix": [
+      [
+        "dev62_turn1",
+        "what are the names of the tourneys?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev62_turn1",
+            "what are the names of the tourneys?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT tourney_name FROM matches ORDER BY tourney_name",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "7321d54fe4ea56ba73783b09b42fae7160196ba9eacd2e6bb14c112fc5ae7a5c",
+        "columns": [
+          "tourney_name"
+        ],
+        "row_count": 53
+      }
+    ]
+  },
+  "dev63_turn1": {
+    "user_prefix": [
+      [
+        "dev63_turn1",
+        "How many graduates of the school are there?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev63_turn1",
+            "How many graduates of the school are there?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS graduate_count FROM Students WHERE NULLIF(TRIM(date_left), '') IS NOT NULL",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "bc54a496c58cd6946984014c34865e5dcc1443494b29dce0c089e80f4690c9c7",
+        "columns": [
+          "graduate_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev64_turn3": {
+    "user_prefix": [
+      [
+        "dev64_turn1",
+        "List the departure airport code for each recorded flight numbered 28, with no surrounding spaces.",
+        ""
+      ],
+      [
+        "dev64_turn2",
+        "What is the city name for airport code APG? Omit surrounding spaces from the name.",
+        ""
+      ],
+      [
+        "dev64_turn3",
+        "Can Show the names of airports which do not have any flight in and out?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev76_turn5": {
+    "user_prefix": [
+      [
+        "dev76_turn1",
+        "how many students are enrolled in a bachelor degree program?",
+        ""
+      ],
+      [
+        "dev76_turn2",
+        "what are their student IDs?",
+        ""
+      ],
+      [
+        "dev76_turn3",
+        "Who are the students with student id 9?",
+        ""
+      ],
+      [
+        "dev76_turn4",
+        "what about id 7?",
+        ""
+      ],
+      [
+        "dev76_turn5",
+        "For students enrolled in a Bachelor's program, give their first, middle and last names and the summary name of their Bachelor's program.",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev76_turn1",
+            "how many students are enrolled in a bachelor degree program?",
+            ""
+          ],
+          [
+            "dev76_turn2",
+            "what are their student IDs?",
+            ""
+          ],
+          [
+            "dev76_turn3",
+            "Who are the students with student id 9?",
+            ""
+          ],
+          [
+            "dev76_turn4",
+            "what about id 7?",
+            ""
+          ],
+          [
+            "dev76_turn5",
+            "For students enrolled in a Bachelor's program, give their first, middle and last names and the summary name of their Bachelor's program.",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name,s.middle_name,s.last_name,d.degree_summary_name FROM Students s JOIN Student_Enrolment e ON e.student_id=s.student_id JOIN Degree_Programs d ON d.degree_program_id=e.degree_program_id WHERE TRIM(d.degree_summary_name)='Bachelor' GROUP BY s.student_id,d.degree_summary_name ORDER BY s.last_name,s.first_name",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev76_turn5.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线"
+        },
+        "rows_sha256": "4d6819f2c326ad00e2ae0be3b376f666a965544f4260456c5ed0057ddbe9e856",
+        "columns": [
+          "first_name",
+          "middle_name",
+          "last_name",
+          "degree_summary_name"
+        ],
+        "row_count": 5
+      }
+    ]
+  },
+  "dev78_turn2": {
+    "user_prefix": [
+      [
+        "dev78_turn1",
+        "Can you show me the names of teachers with the course id for the courses they teach?",
+        ""
+      ],
+      [
+        "dev78_turn2",
+        "Show me the teacher id with the number of courses they teach.",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev78_turn1",
+            "Can you show me the names of teachers with the course id for the courses they teach?",
+            ""
+          ],
+          [
+            "dev78_turn2",
+            "Show me the teacher id with the number of courses they teach.",
+            ""
+          ]
+        ],
+        "sql": "SELECT t.Teacher_ID, COUNT(DISTINCT a.Course_ID) AS course_count FROM teacher AS t JOIN course_arrange AS a ON a.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev78_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "54c99aadcb4a983c0dc863f1ccde7875c40a1b60894bfc5e680c88c6571f2e47",
+        "columns": [
+          "Teacher_ID",
+          "course_count"
+        ],
+        "row_count": 5
+      },
+      {
+        "user_prefix": [
+          [
+            "dev78_turn1",
+            "Can you show me the names of teachers with the course id for the courses they teach?",
+            ""
+          ],
+          [
+            "dev78_turn2",
+            "Show me the teacher id with the number of courses they teach.",
+            ""
+          ]
+        ],
+        "sql": "SELECT t.Teacher_ID, COUNT(DISTINCT a.Course_ID) AS course_count FROM teacher AS t JOIN course_arrange AS a ON a.Teacher_ID = t.Teacher_ID GROUP BY t.Teacher_ID",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "54c99aadcb4a983c0dc863f1ccde7875c40a1b60894bfc5e680c88c6571f2e47",
+        "columns": [
+          "Teacher_ID",
+          "course_count"
+        ],
+        "row_count": 5
+      }
+    ]
+  },
+  "dev85_turn1": {
+    "user_prefix": [
+      [
+        "dev85_turn1",
+        "What is the membership level of Gonzalo Higuaín ?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev85_turn1",
+            "What is the membership level of Gonzalo Higuaín ?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev85_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 70dc93bd4f1154218477d2dcbb71a4d9"
+        },
+        "rows_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "columns": [
+          "Level_of_membership"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev85_turn1",
+            "What is the membership level of Gonzalo Higuaín ?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev85_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "columns": [
+          "Level_of_membership"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev85_turn1",
+            "What is the membership level of Gonzalo Higuaín ?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev85_turn1.json",
+          "实验": "专项引用的查值工具对照",
+          "条件": "开"
+        },
+        "rows_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "columns": [
+          "Level_of_membership"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev85_turn1",
+            "What is the membership level of Gonzalo Higuaín ?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "columns": [
+          "Level_of_membership"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev85_turn1",
+            "What is the membership level of Gonzalo Higuaín ?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Level_of_membership FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "c5d72503b693c7a50a114b1610b0a4f187da3be59d0e738fb0b42f5612bd9ea4",
+        "columns": [
+          "Level_of_membership"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev89_turn3": {
+    "user_prefix": [
+      [
+        "dev89_turn1",
+        "Hello!  How many template IDs have the description of \"Presentation\"?",
+        ""
+      ],
+      [
+        "dev89_turn2",
+        "Thank you!  Can you please provide me with the list of the template ids with the template type description of \"Presentation\"?",
+        ""
+      ],
+      [
+        "dev89_turn3",
+        "Can you provide me with the template type code for these three Temple ids?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev89_turn1",
+            "Hello!  How many template IDs have the description of \"Presentation\"?",
+            ""
+          ],
+          [
+            "dev89_turn2",
+            "Thank you!  Can you please provide me with the list of the template ids with the template type description of \"Presentation\"?",
+            ""
+          ],
+          [
+            "dev89_turn3",
+            "Can you provide me with the template type code for these three Temple ids?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Template_ID, Template_Type_Code FROM Templates WHERE Template_ID IN (6, 7, 10) ORDER BY Template_ID",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev89_turn3.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140",
+        "columns": [
+          "Template_ID",
+          "Template_Type_Code"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev89_turn1",
+            "Hello!  How many template IDs have the description of \"Presentation\"?",
+            ""
+          ],
+          [
+            "dev89_turn2",
+            "Thank you!  Can you please provide me with the list of the template ids with the template type description of \"Presentation\"?",
+            ""
+          ],
+          [
+            "dev89_turn3",
+            "Can you provide me with the template type code for these three Temple ids?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Template_ID, Template_Type_Code FROM Templates WHERE Template_ID IN (6, 7, 10) ORDER BY Template_ID",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "f096682e0607a280ddf60e8b9849b2bb14cb7d7bab38925c1d57339e9093f140",
+        "columns": [
+          "Template_ID",
+          "Template_Type_Code"
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  "dev92_turn2": {
+    "user_prefix": [
+      [
+        "dev92_turn1",
+        "How many airports are there?",
+        ""
+      ],
+      [
+        "dev92_turn2",
+        "How many have departing flights?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS airports_with_departing_flights FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · c80b178d9a445dda9e95ddf71fccefad"
+        },
+        "rows_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "columns": [
+          "airports_with_departing_flights"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS airports_with_departures FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线"
+        },
+        "rows_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "columns": [
+          "airports_with_departures"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "columns": [
+          "airport_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS airports_with_departures FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "答后补问"
+        },
+        "rows_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "columns": [
+          "airports_with_departures"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport) = TRIM(a.AirportCode))",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "columns": [
+          "airport_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS airport_count FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "columns": [
+          "airport_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS airports_with_departures FROM airports a WHERE EXISTS (SELECT 1 FROM flights f WHERE TRIM(f.SourceAirport)=TRIM(a.AirportCode))",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_answer_first_v2/state.sqlite3",
+          "实验": "先交付再补问"
+        },
+        "rows_sha256": "2659a239ccad75d71ccea5625331b6ec5b64a7314d19262f5b24c6a6e51eebfc",
+        "columns": [
+          "airports_with_departures"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev92_turn3": {
+    "user_prefix": [
+      [
+        "dev92_turn1",
+        "How many airports are there?",
+        ""
+      ],
+      [
+        "dev92_turn2",
+        "How many have departing flights?",
+        ""
+      ],
+      [
+        "dev92_turn3",
+        "How many will arrive in ASY?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ],
+          [
+            "dev92_turn3",
+            "How many will arrive in ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS arriving_flights FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · c80b178d9a445dda9e95ddf71fccefad"
+        },
+        "rows_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "columns": [
+          "arriving_flights"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ],
+          [
+            "dev92_turn3",
+            "How many will arrive in ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS arriving_flights FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线"
+        },
+        "rows_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "columns": [
+          "arriving_flights"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ],
+          [
+            "dev92_turn3",
+            "How many will arrive in ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS arriving_flight_count FROM flights WHERE DestAirport = ' ASY'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "columns": [
+          "arriving_flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ],
+          [
+            "dev92_turn3",
+            "How many will arrive in ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flights_arriving_at_ASY FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "答后补问"
+        },
+        "rows_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "columns": [
+          "flights_arriving_at_ASY"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ],
+          [
+            "dev92_turn3",
+            "How many will arrive in ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS arriving_flight_count FROM flights WHERE DestAirport = ' ASY'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "columns": [
+          "arriving_flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ],
+          [
+            "dev92_turn3",
+            "How many will arrive in ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS arriving_flight_count FROM flights WHERE DestAirport = ' ASY'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "columns": [
+          "arriving_flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ],
+          [
+            "dev92_turn3",
+            "How many will arrive in ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flights_arriving_at_ASY FROM flights WHERE TRIM(DestAirport) = 'ASY'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_answer_first_v2/state.sqlite3",
+          "实验": "先交付再补问"
+        },
+        "rows_sha256": "39fcb52cf444ecca51a4eb1391a2e58fab10bf4aa154101609d6930e0fa9d710",
+        "columns": [
+          "flights_arriving_at_ASY"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev92_turn4": {
+    "user_prefix": [
+      [
+        "dev92_turn1",
+        "How many airports are there?",
+        ""
+      ],
+      [
+        "dev92_turn2",
+        "How many have departing flights?",
+        ""
+      ],
+      [
+        "dev92_turn3",
+        "How many will arrive in ASY?",
+        ""
+      ],
+      [
+        "dev92_turn4",
+        "Of those flights arriving in ASY, how many in total depart from either APG or ABR?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev92_turn1",
+            "How many airports are there?",
+            ""
+          ],
+          [
+            "dev92_turn2",
+            "How many have departing flights?",
+            ""
+          ],
+          [
+            "dev92_turn3",
+            "How many will arrive in ASY?",
+            ""
+          ],
+          [
+            "dev92_turn4",
+            "Of those flights arriving in ASY, how many in total depart from either APG or ABR?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights WHERE TRIM(DestAirport) = 'ASY' AND TRIM(SourceAirport) IN ('APG', 'ABR')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev92_turn4.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线"
+        },
+        "rows_sha256": "24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev104_turn3": {
+    "user_prefix": [
+      [
+        "dev104_turn1",
+        "how many flights does United Airlines operate in USA?",
+        ""
+      ],
+      [
+        "dev104_turn2",
+        "and how many destination airports do these flights have?",
+        ""
+      ],
+      [
+        "dev104_turn3",
+        "how many of those flights go to airport \"ASY\"?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev104_turn1",
+            "how many flights does United Airlines operate in USA?",
+            ""
+          ],
+          [
+            "dev104_turn2",
+            "and how many destination airports do these flights have?",
+            ""
+          ],
+          [
+            "dev104_turn3",
+            "how many of those flights go to airport \"ASY\"?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY' AND EXISTS (SELECT 1 FROM airports s WHERE TRIM(s.AirportCode)=TRIM(f.SourceAirport) AND TRIM(s.CountryAbbrev)='US') AND EXISTS (SELECT 1 FROM airports d WHERE TRIM(d.AirportCode)=TRIM(f.DestAirport) AND TRIM(d.CountryAbbrev)='US')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev104_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev104_turn1",
+            "how many flights does United Airlines operate in USA?",
+            ""
+          ],
+          [
+            "dev104_turn2",
+            "and how many destination airports do these flights have?",
+            ""
+          ],
+          [
+            "dev104_turn3",
+            "how many of those flights go to airport \"ASY\"?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline JOIN airports s ON TRIM(s.AirportCode)=TRIM(f.SourceAirport) JOIN airports d ON TRIM(d.AirportCode)=TRIM(f.DestAirport) WHERE a.Airline='United Airlines' AND TRIM(s.Country)='United States' AND TRIM(d.Country)='United States' AND d.AirportCode='ASY'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev104_turn1",
+            "how many flights does United Airlines operate in USA?",
+            ""
+          ],
+          [
+            "dev104_turn2",
+            "and how many destination airports do these flights have?",
+            ""
+          ],
+          [
+            "dev104_turn3",
+            "how many of those flights go to airport \"ASY\"?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY' AND EXISTS (SELECT 1 FROM airports s WHERE TRIM(s.AirportCode)=TRIM(f.SourceAirport) AND TRIM(s.CountryAbbrev)='US') AND EXISTS (SELECT 1 FROM airports d WHERE TRIM(d.AirportCode)=TRIM(f.DestAirport) AND TRIM(d.CountryAbbrev)='US')",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev108_turn2": {
+    "user_prefix": [
+      [
+        "dev108_turn1",
+        "Can you show me document ids?",
+        ""
+      ],
+      [
+        "dev108_turn2",
+        "Can you show the number of paragraphs in each document?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev108_turn1",
+            "Can you show me document ids?",
+            ""
+          ],
+          [
+            "dev108_turn2",
+            "Can you show the number of paragraphs in each document?",
+            ""
+          ]
+        ],
+        "sql": "SELECT d.Document_ID, COUNT(p.Paragraph_ID) AS Paragraph_Count FROM Documents d LEFT JOIN Paragraphs p ON p.Document_ID = d.Document_ID GROUP BY d.Document_ID ORDER BY d.Document_ID",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "ac4ec90865a72ff623080191959de689d43ddfb3965440be27775ec70635844e",
+        "columns": [
+          "Document_ID",
+          "Paragraph_Count"
+        ],
+        "row_count": 15
+      }
+    ]
+  },
+  "dev110_turn4": {
+    "user_prefix": [
+      [
+        "dev110_turn1",
+        "Howdy!  Can you show me a list of all flight numbers?",
+        ""
+      ],
+      [
+        "dev110_turn2",
+        "Add the destination airport code to each row of that flight list. Keep the flight number and omit surrounding spaces from the airport code.",
+        ""
+      ],
+      [
+        "dev110_turn3",
+        "Nice!  Can you tell the quantity of flights that had Aberdeen or Abilene as their destination cities?",
+        ""
+      ],
+      [
+        "dev110_turn4",
+        "Okay!  Can you tell me the airport city that has the most flights landing in it?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev111_turn1": {
+    "user_prefix": [
+      [
+        "dev111_turn1",
+        "How many flights are arriving in the city called Aberdeen?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev111_turn1",
+            "How many flights are arriving in the city called Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS arriving_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND TRIM(a.City)='Aberdeen')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · f04cb4d3434e506c995bc30a23b2086c"
+        },
+        "rows_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "columns": [
+          "arriving_flights"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev111_turn1",
+            "How many flights are arriving in the city called Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS arriving_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND a.City='Aberdeen ')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "columns": [
+          "arriving_flights"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev111_turn1",
+            "How many flights are arriving in the city called Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND a.City='Aberdeen ');",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev111_turn1",
+            "How many flights are arriving in the city called Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS arriving_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.DestAirport) AND a.City='Aberdeen ')",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "columns": [
+          "arriving_flights"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev111_turn2": {
+    "user_prefix": [
+      [
+        "dev111_turn1",
+        "How many flights are arriving in the city called Aberdeen?",
+        ""
+      ],
+      [
+        "dev111_turn2",
+        "How many flights are there departing Aberdeen?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev111_turn1",
+            "How many flights are arriving in the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev111_turn2",
+            "How many flights are there departing Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND TRIM(a.City)='Aberdeen')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · f04cb4d3434e506c995bc30a23b2086c"
+        },
+        "rows_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "columns": [
+          "departing_flights"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev111_turn1",
+            "How many flights are arriving in the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev111_turn2",
+            "How many flights are there departing Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND a.City='Aberdeen ')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev111_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "columns": [
+          "departing_flights"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev111_turn1",
+            "How many flights are arriving in the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev111_turn2",
+            "How many flights are there departing Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND a.City='Aberdeen ');",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev111_turn1",
+            "How many flights are arriving in the city called Aberdeen?",
+            ""
+          ],
+          [
+            "dev111_turn2",
+            "How many flights are there departing Aberdeen?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS departing_flights FROM flights f WHERE EXISTS (SELECT 1 FROM airports a WHERE TRIM(a.AirportCode)=TRIM(f.SourceAirport) AND a.City='Aberdeen ')",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "977fcd5eeec0244935064e75ac0ed382b82b2c3eb4df34f0497181d08e0efdcf",
+        "columns": [
+          "departing_flights"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev114_turn3": {
+    "user_prefix": [
+      [
+        "dev114_turn1",
+        "List the distinct short manufacturer names for manufacturers with at least one vehicle recorded in 1970.",
+        ""
+      ],
+      [
+        "dev114_turn2",
+        "What are the models and makes of the cars produced that year?",
+        ""
+      ],
+      [
+        "dev114_turn3",
+        "What is the full name of the maker that produced the heaviest car in the year 1970?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev119_turn1": {
+    "user_prefix": [
+      [
+        "dev119_turn1",
+        "What are the populations of every country in Africa?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev119_turn1",
+            "What are the populations of every country in Africa?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Name AS Country, Population FROM country WHERE Continent = 'Africa' ORDER BY Name",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev119_turn1.json",
+          "实验": "历史失分题定向复测",
+          "条件": "v3"
+        },
+        "rows_sha256": "9ccd68438be6c3e322d9a3349cc5c515e649efa7fe78967f58f972e432aceaf1",
+        "columns": [
+          "Country",
+          "Population"
+        ],
+        "row_count": 58
+      },
+      {
+        "user_prefix": [
+          [
+            "dev119_turn1",
+            "What are the populations of every country in Africa?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Name, Population FROM country WHERE Continent = 'Africa' ORDER BY Name",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "9ccd68438be6c3e322d9a3349cc5c515e649efa7fe78967f58f972e432aceaf1",
+        "columns": [
+          "Name",
+          "Population"
+        ],
+        "row_count": 58
+      },
+      {
+        "user_prefix": [
+          [
+            "dev119_turn1",
+            "What are the populations of every country in Africa?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Name AS Country, Population FROM country WHERE Continent = 'Africa' ORDER BY Name",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_指代消解任务盘点/抽测/state.sqlite3",
+          "实验": "18 道指代历史错题抽测"
+        },
+        "rows_sha256": "9ccd68438be6c3e322d9a3349cc5c515e649efa7fe78967f58f972e432aceaf1",
+        "columns": [
+          "Country",
+          "Population"
+        ],
+        "row_count": 58
+      }
+    ]
+  },
+  "dev124_turn3": {
+    "user_prefix": [
+      [
+        "dev124_turn1",
+        "How many distinct semester names are listed in the semester table?",
+        ""
+      ],
+      [
+        "dev124_turn2",
+        "Awesome!  Much appreciated!  Can you filter this list to show just the semester names which do not have any \nstudent enrolment ids associated, or in other words semesters which do not have any students enrolled?",
+        ""
+      ],
+      [
+        "dev124_turn3",
+        "Thank you!  Can you update this list to show the associated semester IDs and semester descriptions?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev134_turn4": {
+    "user_prefix": [
+      [
+        "dev134_turn1",
+        "Which students were enrolled in exactly two different degree programs in the same semester? Show their first, middle, and last names.",
+        ""
+      ],
+      [
+        "dev134_turn2",
+        "what are their student_id?",
+        ""
+      ],
+      [
+        "dev134_turn3",
+        "what is student_id 4 email address",
+        ""
+      ],
+      [
+        "dev134_turn4",
+        "what is Timothy Anna Ward's date first registered?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev135_turn2": {
+    "user_prefix": [
+      [
+        "dev135_turn1",
+        "How many dog owners live in Virginia?",
+        ""
+      ],
+      [
+        "dev135_turn2",
+        "What is their name?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT first_name, last_name FROM Owners WHERE UPPER(TRIM(state)) IN ('VA','VIRGINIA')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn2.json",
+          "实验": "历史失分题定向复测",
+          "条件": "v3"
+        },
+        "rows_sha256": "3d425c613b2cc4a04810135e4cfe1baea2d286ca6554e0249a331dd3e345b51c",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT first_name, last_name FROM Owners WHERE trim(state) = 'Virginia' COLLATE NOCASE",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn2.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "遗留题核验 · dev135-1 · 缺项策略"
+        },
+        "rows_sha256": "3d425c613b2cc4a04810135e4cfe1baea2d286ca6554e0249a331dd3e345b51c",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT first_name, last_name FROM Owners WHERE state = 'Virginia';",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "3d425c613b2cc4a04810135e4cfe1baea2d286ca6554e0249a331dd3e345b51c",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT first_name, last_name FROM Owners WHERE state = 'Virginia';",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "3d425c613b2cc4a04810135e4cfe1baea2d286ca6554e0249a331dd3e345b51c",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT first_name, last_name FROM Owners WHERE UPPER(TRIM(state)) IN ('VA','VIRGINIA')",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_指代消解任务盘点/抽测/state.sqlite3",
+          "实验": "18 道指代历史错题抽测"
+        },
+        "rows_sha256": "3d425c613b2cc4a04810135e4cfe1baea2d286ca6554e0249a331dd3e345b51c",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev135_turn4": {
+    "user_prefix": [
+      [
+        "dev135_turn1",
+        "How many dog owners live in Virginia?",
+        ""
+      ],
+      [
+        "dev135_turn2",
+        "What is their name?",
+        ""
+      ],
+      [
+        "dev135_turn3",
+        "And the name of their dog?",
+        ""
+      ],
+      [
+        "dev135_turn4",
+        "What breed of dog is bessie?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ],
+          [
+            "dev135_turn3",
+            "And the name of their dog?",
+            ""
+          ],
+          [
+            "dev135_turn4",
+            "What breed of dog is bessie?",
+            ""
+          ]
+        ],
+        "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Breeds b ON TRIM(d.breed_code)=TRIM(b.breed_code) WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA') AND LOWER(TRIM(d.name))='bessie'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn4.json",
+          "实验": "历史失分题定向复测",
+          "条件": "v3"
+        },
+        "rows_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+        "columns": [
+          "breed_name"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ],
+          [
+            "dev135_turn3",
+            "And the name of their dog?",
+            ""
+          ],
+          [
+            "dev135_turn4",
+            "What breed of dog is bessie?",
+            ""
+          ]
+        ],
+        "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON o.owner_id=d.owner_id JOIN Breeds b ON b.breed_code=d.breed_code WHERE trim(o.state)='Virginia' COLLATE NOCASE AND d.name='Bessie' COLLATE NOCASE",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn4.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "遗留题核验 · dev135-1 · 缺项策略"
+        },
+        "rows_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+        "columns": [
+          "breed_name"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ],
+          [
+            "dev135_turn3",
+            "And the name of their dog?",
+            ""
+          ],
+          [
+            "dev135_turn4",
+            "What breed of dog is bessie?",
+            ""
+          ]
+        ],
+        "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Breeds b ON d.breed_code=b.breed_code WHERE o.state='Virginia';",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+        "columns": [
+          "breed_name"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ],
+          [
+            "dev135_turn3",
+            "And the name of their dog?",
+            ""
+          ],
+          [
+            "dev135_turn4",
+            "What breed of dog is bessie?",
+            ""
+          ]
+        ],
+        "sql": "SELECT b.breed_name FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Breeds b ON TRIM(d.breed_code)=TRIM(b.breed_code) WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA') AND LOWER(TRIM(d.name))='bessie'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_指代消解任务盘点/抽测/state.sqlite3",
+          "实验": "18 道指代历史错题抽测"
+        },
+        "rows_sha256": "68e98a5709e31503a3247a94cb2108bd1b087fc8da70788cdee31ce94c633e2d",
+        "columns": [
+          "breed_name"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev135_turn5": {
+    "user_prefix": [
+      [
+        "dev135_turn1",
+        "How many dog owners live in Virginia?",
+        ""
+      ],
+      [
+        "dev135_turn2",
+        "What is their name?",
+        ""
+      ],
+      [
+        "dev135_turn3",
+        "And the name of their dog?",
+        ""
+      ],
+      [
+        "dev135_turn4",
+        "What breed of dog is bessie?",
+        ""
+      ],
+      [
+        "dev135_turn5",
+        "And what size dog is she?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ],
+          [
+            "dev135_turn3",
+            "And the name of their dog?",
+            ""
+          ],
+          [
+            "dev135_turn4",
+            "What breed of dog is bessie?",
+            ""
+          ],
+          [
+            "dev135_turn5",
+            "And what size dog is she?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.size_description FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Sizes s ON TRIM(d.size_code)=TRIM(s.size_code) WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA') AND LOWER(TRIM(d.name))='bessie'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn5.json",
+          "实验": "历史失分题定向复测",
+          "条件": "v3"
+        },
+        "rows_sha256": "5f010148a819b14b05f9c7810803e9a8a340138d24a7be491121b754d6fb88fe",
+        "columns": [
+          "size_description"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ],
+          [
+            "dev135_turn3",
+            "And the name of their dog?",
+            ""
+          ],
+          [
+            "dev135_turn4",
+            "What breed of dog is bessie?",
+            ""
+          ],
+          [
+            "dev135_turn5",
+            "And what size dog is she?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.size_description FROM Dogs d JOIN Owners o ON o.owner_id=d.owner_id LEFT JOIN Sizes s ON s.size_code=d.size_code WHERE trim(o.state)='Virginia' COLLATE NOCASE AND d.name='Bessie' COLLATE NOCASE",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev135_turn5.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "遗留题核验 · dev135-1 · 缺项策略"
+        },
+        "rows_sha256": "5f010148a819b14b05f9c7810803e9a8a340138d24a7be491121b754d6fb88fe",
+        "columns": [
+          "size_description"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ],
+          [
+            "dev135_turn3",
+            "And the name of their dog?",
+            ""
+          ],
+          [
+            "dev135_turn4",
+            "What breed of dog is bessie?",
+            ""
+          ],
+          [
+            "dev135_turn5",
+            "And what size dog is she?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.size_description FROM Dogs d JOIN Owners o ON o.owner_id=d.owner_id JOIN Sizes s ON s.size_code=d.size_code WHERE o.state='Virginia';",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "5f010148a819b14b05f9c7810803e9a8a340138d24a7be491121b754d6fb88fe",
+        "columns": [
+          "size_description"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev135_turn1",
+            "How many dog owners live in Virginia?",
+            ""
+          ],
+          [
+            "dev135_turn2",
+            "What is their name?",
+            ""
+          ],
+          [
+            "dev135_turn3",
+            "And the name of their dog?",
+            ""
+          ],
+          [
+            "dev135_turn4",
+            "What breed of dog is bessie?",
+            ""
+          ],
+          [
+            "dev135_turn5",
+            "And what size dog is she?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.size_description FROM Dogs d JOIN Owners o ON d.owner_id=o.owner_id JOIN Sizes s ON TRIM(d.size_code)=TRIM(s.size_code) WHERE UPPER(TRIM(o.state)) IN ('VA','VIRGINIA') AND LOWER(TRIM(d.name))='bessie'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-26_指代消解任务盘点/抽测/state.sqlite3",
+          "实验": "18 道指代历史错题抽测"
+        },
+        "rows_sha256": "5f010148a819b14b05f9c7810803e9a8a340138d24a7be491121b754d6fb88fe",
+        "columns": [
+          "size_description"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev137_turn1": {
+    "user_prefix": [
+      [
+        "dev137_turn1",
+        "How many 'United Airlines' flights go to the Airport 'ASY'?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev137_turn1",
+            "How many 'United Airlines' flights go to the Airport 'ASY'?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline=a.uid WHERE a.Airline='United Airlines' AND TRIM(f.DestAirport)='ASY'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · a6b4f68267e45fb19b029839ae428016"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev137_turn1",
+            "How many 'United Airlines' flights go to the Airport 'ASY'?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE a.Airline = 'United Airlines' AND f.DestAirport = ' ASY'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev137_turn1",
+            "How many 'United Airlines' flights go to the Airport 'ASY'?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights AS f JOIN airlines AS a ON f.Airline = a.uid WHERE a.Airline = 'United Airlines' AND f.DestAirport = ' ASY'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev137_turn1",
+            "How many 'United Airlines' flights go to the Airport 'ASY'?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS flight_count FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE a.Airline = 'United Airlines' AND f.DestAirport = ' ASY'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "flight_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev137_turn3": {
+    "user_prefix": [
+      [
+        "dev137_turn1",
+        "How many 'United Airlines' flights go to the Airport 'ASY'?",
+        ""
+      ],
+      [
+        "dev137_turn2",
+        "What is the airline ID of United Airlines?",
+        ""
+      ],
+      [
+        "dev137_turn3",
+        "How many airlines with airline id 1 go to the destination airport ASY?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev137_turn1",
+            "How many 'United Airlines' flights go to the Airport 'ASY'?",
+            ""
+          ],
+          [
+            "dev137_turn2",
+            "What is the airline ID of United Airlines?",
+            ""
+          ],
+          [
+            "dev137_turn3",
+            "How many airlines with airline id 1 go to the destination airport ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(DISTINCT a.uid) AS airline_count FROM airlines a JOIN flights f ON f.Airline=a.uid WHERE a.uid=1 AND TRIM(f.DestAirport)='ASY'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn3.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · a6b4f68267e45fb19b029839ae428016"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "airline_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev137_turn1",
+            "How many 'United Airlines' flights go to the Airport 'ASY'?",
+            ""
+          ],
+          [
+            "dev137_turn2",
+            "What is the airline ID of United Airlines?",
+            ""
+          ],
+          [
+            "dev137_turn3",
+            "How many airlines with airline id 1 go to the destination airport ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(DISTINCT a.uid) AS airline_count FROM airlines a JOIN flights f ON f.Airline = a.uid WHERE a.uid = 1 AND f.DestAirport = ' ASY'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev137_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "airline_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev137_turn1",
+            "How many 'United Airlines' flights go to the Airport 'ASY'?",
+            ""
+          ],
+          [
+            "dev137_turn2",
+            "What is the airline ID of United Airlines?",
+            ""
+          ],
+          [
+            "dev137_turn3",
+            "How many airlines with airline id 1 go to the destination airport ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(DISTINCT Airline) AS airline_count FROM flights WHERE Airline = 1 AND DestAirport = ' ASY'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "airline_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev137_turn1",
+            "How many 'United Airlines' flights go to the Airport 'ASY'?",
+            ""
+          ],
+          [
+            "dev137_turn2",
+            "What is the airline ID of United Airlines?",
+            ""
+          ],
+          [
+            "dev137_turn3",
+            "How many airlines with airline id 1 go to the destination airport ASY?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(DISTINCT a.uid) AS airline_count FROM airlines a JOIN flights f ON f.Airline = a.uid WHERE a.uid = 1 AND f.DestAirport = ' ASY'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "043f347c2cdc0d8ce70c38775d24e556c0290acf6d0c87a3a52aa85471cb8d02",
+        "columns": [
+          "airline_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev140_turn1": {
+    "user_prefix": [
+      [
+        "dev140_turn1",
+        "Which semester did bachelor students enroll? List the id.",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev140_turn1",
+            "Which semester did bachelor students enroll? List the id.",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT e.semester_id FROM Student_Enrolment AS e JOIN Degree_Programs AS d ON d.degree_program_id = e.degree_program_id WHERE d.degree_summary_name = 'Bachelor'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "4e7606db49425ca52c351c92d90e3502235556ce0f2b330b1f3ccbf61f653610",
+        "columns": [
+          "semester_id"
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  "dev145_turn2": {
+    "user_prefix": [
+      [
+        "dev145_turn1",
+        "what models are produced by the make General Motors?",
+        ""
+      ],
+      [
+        "dev145_turn2",
+        "what models have a weight greater than 3500",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev145_turn1",
+            "what models are produced by the make General Motors?",
+            ""
+          ],
+          [
+            "dev145_turn2",
+            "what models have a weight greater than 3500",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT TRIM(n.Model) AS Model FROM car_names n JOIN cars_data d ON d.Id=n.MakeId WHERE d.Weight>3500",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "ff4b2a41799872a68449d943776162a98db7f5a88e59fc96904b751d7933939e",
+        "columns": [
+          "Model"
+        ],
+        "row_count": 14
+      }
+    ]
+  },
+  "dev147_turn4": {
+    "user_prefix": [
+      [
+        "dev147_turn1",
+        "What is the population of Afghanistan?",
+        ""
+      ],
+      [
+        "dev147_turn2",
+        "And for Aruba?",
+        ""
+      ],
+      [
+        "dev147_turn3",
+        "What languages are spoken in Aruba?",
+        ""
+      ],
+      [
+        "dev147_turn4",
+        "Is there an official language for the country?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev147_turn1",
+            "What is the population of Afghanistan?",
+            ""
+          ],
+          [
+            "dev147_turn2",
+            "And for Aruba?",
+            ""
+          ],
+          [
+            "dev147_turn3",
+            "What languages are spoken in Aruba?",
+            ""
+          ],
+          [
+            "dev147_turn4",
+            "Is there an official language for the country?",
+            ""
+          ]
+        ],
+        "sql": "SELECT cl.Language FROM countrylanguage AS cl JOIN country AS c ON c.Code = cl.CountryCode WHERE c.Name = 'Aruba' AND cl.IsOfficial = 'T'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "1856962d0ccf7a746df9ea9e6cb4408eb0cbf6bfebab896c17c29f3586f8e9fc",
+        "columns": [
+          "Language"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev149_turn1": {
+    "user_prefix": [
+      [
+        "dev149_turn1",
+        "What age of Gonzalo Higuaín?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev149_turn1",
+            "What age of Gonzalo Higuaín?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Age FROM visitor WHERE TRIM(Name) = 'Gonzalo Higuaín'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "82712f790a1d18c6fe08d88403992901d6d8833369ef6440019becb434944c2c",
+        "columns": [
+          "Age"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev150_turn1": {
+    "user_prefix": [
+      [
+        "dev150_turn1",
+        "What are the regions that use English, please?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev150_turn1",
+            "What are the regions that use English, please?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT c.Region FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE l.Language='English' ORDER BY c.Region",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn1.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线"
+        },
+        "rows_sha256": "b9da1ea72d016b7d255288fc772174ab9c116004d776d6509a07cbaf886263e5",
+        "columns": [
+          "Region"
+        ],
+        "row_count": 20
+      },
+      {
+        "user_prefix": [
+          [
+            "dev150_turn1",
+            "What are the regions that use English, please?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT c.Region FROM country AS c JOIN countrylanguage AS l ON l.CountryCode = c.Code WHERE l.Language = 'English' ORDER BY c.Region;",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "b9da1ea72d016b7d255288fc772174ab9c116004d776d6509a07cbaf886263e5",
+        "columns": [
+          "Region"
+        ],
+        "row_count": 20
+      }
+    ]
+  },
+  "dev150_turn2": {
+    "user_prefix": [
+      [
+        "dev150_turn1",
+        "What are the regions that use English, please?",
+        ""
+      ],
+      [
+        "dev150_turn2",
+        "What are the regions that use Dutch, please?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev150_turn1",
+            "What are the regions that use English, please?",
+            ""
+          ],
+          [
+            "dev150_turn2",
+            "What are the regions that use Dutch, please?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT c.Region FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE l.Language='Dutch' ORDER BY c.Region",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn2.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线"
+        },
+        "rows_sha256": "37cbc5018b624bf4022326f4f99319584fa1aea273608fca2bcb2d0993459e2b",
+        "columns": [
+          "Region"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev150_turn1",
+            "What are the regions that use English, please?",
+            ""
+          ],
+          [
+            "dev150_turn2",
+            "What are the regions that use Dutch, please?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT c.Region FROM country AS c JOIN countrylanguage AS l ON l.CountryCode = c.Code WHERE l.Language = 'Dutch' ORDER BY c.Region;",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "37cbc5018b624bf4022326f4f99319584fa1aea273608fca2bcb2d0993459e2b",
+        "columns": [
+          "Region"
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  "dev150_turn3": {
+    "user_prefix": [
+      [
+        "dev150_turn1",
+        "What are the regions that use English, please?",
+        ""
+      ],
+      [
+        "dev150_turn2",
+        "What are the regions that use Dutch, please?",
+        ""
+      ],
+      [
+        "dev150_turn3",
+        "Among countries in those regions with a recorded Dutch language entry, list their distinct national life expectancy values.",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev150_turn1",
+            "What are the regions that use English, please?",
+            ""
+          ],
+          [
+            "dev150_turn2",
+            "What are the regions that use Dutch, please?",
+            ""
+          ],
+          [
+            "dev150_turn3",
+            "Among countries in those regions with a recorded Dutch language entry, list their distinct national life expectancy values.",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT c.LifeExpectancy FROM country c JOIN countrylanguage l ON c.Code=l.CountryCode WHERE c.Region IN ('Caribbean','North America','Western Europe') AND l.Language='Dutch' AND c.LifeExpectancy IS NOT NULL ORDER BY c.LifeExpectancy",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev150_turn3.json",
+          "实验": "指代与范围筛查",
+          "条件": "候选基线"
+        },
+        "rows_sha256": "c721090470ea3c222cb926b92e67e334d976f0e94b383f449b7fc28ff6930877",
+        "columns": [
+          "LifeExpectancy"
+        ],
+        "row_count": 5
+      }
+    ]
+  },
+  "dev155_turn4": {
+    "user_prefix": [
+      [
+        "dev155_turn1",
+        "Can you list the number of car makers on each continent?",
+        ""
+      ],
+      [
+        "dev155_turn2",
+        "What about the number of car makers in the country USA?",
+        ""
+      ],
+      [
+        "dev155_turn3",
+        "How about in the country Germany?",
+        ""
+      ],
+      [
+        "dev155_turn4",
+        "What about France?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev155_turn1",
+            "Can you list the number of car makers on each continent?",
+            ""
+          ],
+          [
+            "dev155_turn2",
+            "What about the number of car makers in the country USA?",
+            ""
+          ],
+          [
+            "dev155_turn3",
+            "How about in the country Germany?",
+            ""
+          ],
+          [
+            "dev155_turn4",
+            "What about France?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(m.Id) AS car_maker_count FROM countries c JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE c.CountryName = 'france'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev155_turn4.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "car_maker_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev155_turn1",
+            "Can you list the number of car makers on each continent?",
+            ""
+          ],
+          [
+            "dev155_turn2",
+            "What about the number of car makers in the country USA?",
+            ""
+          ],
+          [
+            "dev155_turn3",
+            "How about in the country Germany?",
+            ""
+          ],
+          [
+            "dev155_turn4",
+            "What about France?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(m.Id) AS car_maker_count FROM countries c JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE c.CountryName = 'france'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "car_maker_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev161_turn2": {
+    "user_prefix": [
+      [
+        "dev161_turn1",
+        "List the distinct countries represented by singers older than 40.",
+        ""
+      ],
+      [
+        "dev161_turn2",
+        "Can you tell me which countries a singer below age 30 are from please?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev172_turn1": {
+    "user_prefix": [
+      [
+        "dev172_turn1",
+        "how many students live in North Carolina?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE lower(replace(trim(a.state_province_county),' ',''))='northcarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "student_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "student_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON s.current_address_id = a.address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn1.json",
+          "实验": "专项引用的查值工具对照",
+          "条件": "开"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "student_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "student_count"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(*) AS student_count FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "a9ae641b7f052c0994d31111f1bb92a40340e57b57c984bf99f03949206426a1",
+        "columns": [
+          "student_count"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev172_turn2": {
+    "user_prefix": [
+      [
+        "dev172_turn1",
+        "how many students live in North Carolina?",
+        ""
+      ],
+      [
+        "dev172_turn2",
+        "What are their first and last names?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name,s.last_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE lower(replace(trim(a.state_province_county),' ',''))='northcarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925"
+        },
+        "rows_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON s.current_address_id = a.address_id WHERE a.state_province_county = 'NorthCarolina' ORDER BY s.last_name, s.first_name",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+          "实验": "专项引用的查值工具对照",
+          "条件": "开"
+        },
+        "rows_sha256": "632b12fc3cb43c8a11a9f6e623f7c6d9c1ab5780e878005095fef19c32eb8e82",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "34c82975651f94608987d463bc07f5936ddec9bd131b3ac7a0dda53c49f9a648",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  "dev172_turn3": {
+    "user_prefix": [
+      [
+        "dev172_turn1",
+        "how many students live in North Carolina?",
+        ""
+      ],
+      [
+        "dev172_turn2",
+        "What are their first and last names?",
+        ""
+      ],
+      [
+        "dev172_turn3",
+        "Which of those do not have degree program id?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ],
+          [
+            "dev172_turn3",
+            "Which of those do not have degree program id?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name,s.last_name FROM Students s JOIN Addresses a ON a.address_id=s.current_address_id WHERE lower(replace(trim(a.state_province_county),' ',''))='northcarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id=s.student_id AND NULLIF(trim(e.degree_program_id),'') IS NOT NULL)",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 57e67f8700045a7890b5ff8beaedb925"
+        },
+        "rows_sha256": "7b10d68661cd0030dd0e3f719bb6f2ca3a591b1304775306a763994e00121559",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 2
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ],
+          [
+            "dev172_turn3",
+            "Which of those do not have degree program id?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id AND NULLIF(TRIM(e.degree_program_id), '') IS NOT NULL)",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "7b10d68661cd0030dd0e3f719bb6f2ca3a591b1304775306a763994e00121559",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 2
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ],
+          [
+            "dev172_turn3",
+            "Which of those do not have degree program id?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name,s.last_name FROM Students s JOIN Addresses a ON a.address_id=s.current_address_id WHERE a.state_province_county='NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id=s.student_id AND e.degree_program_id IS NOT NULL) ORDER BY s.last_name,s.first_name",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+          "实验": "专项引用的查值工具对照",
+          "条件": "开"
+        },
+        "rows_sha256": "7b10d68661cd0030dd0e3f719bb6f2ca3a591b1304775306a763994e00121559",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 2
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ],
+          [
+            "dev172_turn3",
+            "Which of those do not have degree program id?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id AND NULLIF(TRIM(e.degree_program_id), '') IS NOT NULL)",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev172_turn3.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "7b10d68661cd0030dd0e3f719bb6f2ca3a591b1304775306a763994e00121559",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 2
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ],
+          [
+            "dev172_turn3",
+            "Which of those do not have degree program id?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id AND NULLIF(TRIM(e.degree_program_id), '') IS NOT NULL)",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "7b10d68661cd0030dd0e3f719bb6f2ca3a591b1304775306a763994e00121559",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 2
+      },
+      {
+        "user_prefix": [
+          [
+            "dev172_turn1",
+            "how many students live in North Carolina?",
+            ""
+          ],
+          [
+            "dev172_turn2",
+            "What are their first and last names?",
+            ""
+          ],
+          [
+            "dev172_turn3",
+            "Which of those do not have degree program id?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name, s.last_name FROM Students s JOIN Addresses a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina' AND NOT EXISTS (SELECT 1 FROM Student_Enrolment e WHERE e.student_id = s.student_id AND NULLIF(TRIM(e.degree_program_id), '') IS NOT NULL)",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "7b10d68661cd0030dd0e3f719bb6f2ca3a591b1304775306a763994e00121559",
+        "columns": [
+          "first_name",
+          "last_name"
+        ],
+        "row_count": 2
+      }
+    ]
+  },
+  "dev176_turn2": {
+    "user_prefix": [
+      [
+        "dev176_turn1",
+        "What are the ids of the professionals?",
+        ""
+      ],
+      [
+        "dev176_turn2",
+        "What is the role of each of the professionals?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev176_turn1",
+            "What are the ids of the professionals?",
+            ""
+          ],
+          [
+            "dev176_turn2",
+            "What is the role of each of the professionals?",
+            ""
+          ]
+        ],
+        "sql": "SELECT professional_id, role_code FROM Professionals ORDER BY professional_id",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "d1d92b94f9085bdf53803f79aa6c438912996eb2f94e02b72dc79fda536b7f50",
+        "columns": [
+          "professional_id",
+          "role_code"
+        ],
+        "row_count": 15
+      },
+      {
+        "user_prefix": [
+          [
+            "dev176_turn1",
+            "What are the ids of the professionals?",
+            ""
+          ],
+          [
+            "dev176_turn2",
+            "What is the role of each of the professionals?",
+            ""
+          ]
+        ],
+        "sql": "SELECT professional_id, role_code FROM Professionals ORDER BY professional_id",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/49fb929e665c/修订题定向复测/state.sqlite3",
+          "实验": "11-25 修订题复测"
+        },
+        "rows_sha256": "d1d92b94f9085bdf53803f79aa6c438912996eb2f94e02b72dc79fda536b7f50",
+        "columns": [
+          "professional_id",
+          "role_code"
+        ],
+        "row_count": 15
+      }
+    ]
+  },
+  "dev201_turn3": {
+    "user_prefix": [
+      [
+        "dev201_turn1",
+        "Please list the emails of all the professionals who live in the state of Hawaii?",
+        ""
+      ],
+      [
+        "dev201_turn2",
+        "Please list the emails of all the professionals who live in the state of Wisconsin?",
+        ""
+      ],
+      [
+        "dev201_turn3",
+        "Could you tell me the first names of all employees with the role code \" Employee\"?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev201_turn1",
+            "Please list the emails of all the professionals who live in the state of Hawaii?",
+            ""
+          ],
+          [
+            "dev201_turn2",
+            "Please list the emails of all the professionals who live in the state of Wisconsin?",
+            ""
+          ],
+          [
+            "dev201_turn3",
+            "Could you tell me the first names of all employees with the role code \" Employee\"?",
+            ""
+          ]
+        ],
+        "sql": "SELECT first_name FROM Professionals WHERE role_code = 'Employee'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "00ffdfd1088b9952dda8febaead12e44ca963645b54c0c909bec565a615790e9",
+        "columns": [
+          "first_name"
+        ],
+        "row_count": 8
+      }
+    ]
+  },
+  "dev204_turn3": {
+    "user_prefix": [
+      [
+        "dev204_turn1",
+        "Find Flight from CVO to SNA",
+        ""
+      ],
+      [
+        "dev204_turn2",
+        "Flight from CVO to DFW",
+        ""
+      ],
+      [
+        "dev204_turn3",
+        "Which airlines have at least one flight departing from airport CVO? List one name per airline.",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev206_turn1": {
+    "user_prefix": [
+      [
+        "dev206_turn1",
+        "What is the player id for the youngest player?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev206_turn1",
+            "What is the player id for the youngest player?",
+            ""
+          ]
+        ],
+        "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players WHERE typeof(birth_date) = 'integer')",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev206_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 233669017bac5e2ba62979ee91903165"
+        },
+        "rows_sha256": "f90c8199a17009a86b95aa64af11452622a4b309699ab6d323709b04630624af",
+        "columns": [
+          "player_id"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev206_turn1",
+            "What is the player id for the youngest player?",
+            ""
+          ]
+        ],
+        "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players WHERE typeof(birth_date) = 'integer') ORDER BY player_id",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev206_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "f90c8199a17009a86b95aa64af11452622a4b309699ab6d323709b04630624af",
+        "columns": [
+          "player_id"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev206_turn1",
+            "What is the player id for the youngest player?",
+            ""
+          ]
+        ],
+        "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players WHERE typeof(birth_date) = 'integer') ORDER BY player_id",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "f90c8199a17009a86b95aa64af11452622a4b309699ab6d323709b04630624af",
+        "columns": [
+          "player_id"
+        ],
+        "row_count": 1
+      },
+      {
+        "user_prefix": [
+          [
+            "dev206_turn1",
+            "What is the player id for the youngest player?",
+            ""
+          ]
+        ],
+        "sql": "SELECT player_id FROM players WHERE birth_date = (SELECT MAX(birth_date) FROM players WHERE typeof(birth_date) = 'integer') ORDER BY player_id",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "f90c8199a17009a86b95aa64af11452622a4b309699ab6d323709b04630624af",
+        "columns": [
+          "player_id"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev226_turn2": {
+    "user_prefix": [
+      [
+        "dev226_turn1",
+        "List the distinct destination airport codes of all United Airlines flights. Omit surrounding spaces from the codes.",
+        ""
+      ],
+      [
+        "dev226_turn2",
+        "How many airlines have flights departing from APG?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev226_turn1",
+            "List the distinct destination airport codes of all United Airlines flights. Omit surrounding spaces from the codes.",
+            ""
+          ],
+          [
+            "dev226_turn2",
+            "How many airlines have flights departing from APG?",
+            ""
+          ]
+        ],
+        "sql": "SELECT COUNT(DISTINCT Airline) AS AirlineCount FROM flights WHERE TRIM(SourceAirport) = 'APG'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev226_turn2.json",
+          "实验": "指代与范围筛查",
+          "条件": "隐式切换候选"
+        },
+        "rows_sha256": "f61d0f7aee2b3c93c7c0efdf268606eda07dff009674a008e50188bbd9822224",
+        "columns": [
+          "AirlineCount"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev229_turn3": {
+    "user_prefix": [
+      [
+        "dev229_turn1",
+        "For each flight record of airline ID 1, list its destination airport code without surrounding spaces.",
+        ""
+      ],
+      [
+        "dev229_turn2",
+        "what is the country of united airlines",
+        ""
+      ],
+      [
+        "dev229_turn3",
+        "what is the source airport of ASY",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev233_turn2": {
+    "user_prefix": [
+      [
+        "dev233_turn1",
+        "which is the most recently aired cartoon?",
+        ""
+      ],
+      [
+        "dev233_turn2",
+        "find the channel of the most recently aired cartoon.",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev233_turn1",
+            "which is the most recently aired cartoon?",
+            ""
+          ],
+          [
+            "dev233_turn2",
+            "find the channel of the most recently aired cartoon.",
+            ""
+          ]
+        ],
+        "sql": "WITH months(m,n) AS (VALUES ('January',1),('February',2),('March',3),('April',4),('May',5),('June',6),('July',7),('August',8),('September',9),('October',10),('November',11),('December',12)), dated AS (SELECT Channel, CAST(substr(Original_air_date,instr(Original_air_date,',')+1) AS INTEGER)*10000+n*100+CAST(substr(Original_air_date,length(m)+1,instr(Original_air_date,',')-length(m)-1) AS INTEGER) AS d FROM Cartoon JOIN months ON Original_air_date LIKE m||'%' WHERE instr(Original_air_date,',')>0) SELECT Channel FROM dated WHERE d=(SELECT MAX(d) FROM dated)",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "c7e0753d3ab768a4c6b714115cb6198d60b50126516d65a567fef33f0ae7516e",
+        "columns": [
+          "Channel"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev235_turn1": {
+    "user_prefix": [
+      [
+        "dev235_turn1",
+        "Can you list all the flight numbers that have a source airport value of AHD?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ]
+        ],
+        "sql": "SELECT FlightNo FROM flights WHERE TRIM(SourceAirport) = 'AHD' ORDER BY FlightNo",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · e7debf1360af5d1fa094819a89498ca5"
+        },
+        "rows_sha256": "a5bc1c8e08cd97475181cbd1d5c20adebdbe332a2fcaf68a66a3824e578c859e",
+        "columns": [
+          "FlightNo"
+        ],
+        "row_count": 10
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ]
+        ],
+        "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = ' AHD' ORDER BY FlightNo",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev235-1 · 缺项策略"
+        },
+        "rows_sha256": "a5bc1c8e08cd97475181cbd1d5c20adebdbe332a2fcaf68a66a3824e578c859e",
+        "columns": [
+          "FlightNo"
+        ],
+        "row_count": 10
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ]
+        ],
+        "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = ' AHD'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "311c7611dd95fcaf429cec233c8e4207e5ae0d77579abadb027aabc881ee50de",
+        "columns": [
+          "FlightNo"
+        ],
+        "row_count": 10
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT FlightNo FROM flights WHERE SourceAirport = ' AHD' ORDER BY FlightNo",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "答后补问"
+        },
+        "rows_sha256": "a5bc1c8e08cd97475181cbd1d5c20adebdbe332a2fcaf68a66a3824e578c859e",
+        "columns": [
+          "FlightNo"
+        ],
+        "row_count": 10
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ]
+        ],
+        "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = ' AHD';",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "311c7611dd95fcaf429cec233c8e4207e5ae0d77579abadb027aabc881ee50de",
+        "columns": [
+          "FlightNo"
+        ],
+        "row_count": 10
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ]
+        ],
+        "sql": "SELECT FlightNo FROM flights WHERE SourceAirport = ' AHD'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "311c7611dd95fcaf429cec233c8e4207e5ae0d77579abadb027aabc881ee50de",
+        "columns": [
+          "FlightNo"
+        ],
+        "row_count": 10
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT FlightNo FROM flights WHERE SourceAirport = ' AHD' ORDER BY FlightNo",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_answer_first_v2/state.sqlite3",
+          "实验": "先交付再补问"
+        },
+        "rows_sha256": "a5bc1c8e08cd97475181cbd1d5c20adebdbe332a2fcaf68a66a3824e578c859e",
+        "columns": [
+          "FlightNo"
+        ],
+        "row_count": 10
+      }
+    ]
+  },
+  "dev235_turn2": {
+    "user_prefix": [
+      [
+        "dev235_turn1",
+        "Can you list all the flight numbers that have a source airport value of AHD?",
+        ""
+      ],
+      [
+        "dev235_turn2",
+        "Can you list the names of all the unique airlines that belong to those flight numbers?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ],
+          [
+            "dev235_turn2",
+            "Can you list the names of all the unique airlines that belong to those flight numbers?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE TRIM(f.SourceAirport) = 'AHD' ORDER BY a.Airline",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · e7debf1360af5d1fa094819a89498ca5"
+        },
+        "rows_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+        "columns": [
+          "Airline"
+        ],
+        "row_count": 8
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ],
+          [
+            "dev235_turn2",
+            "Can you list the names of all the unique airlines that belong to those flight numbers?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON a.uid=f.Airline WHERE f.SourceAirport=' AHD' ORDER BY a.Airline",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev235-1 · 缺项策略"
+        },
+        "rows_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+        "columns": [
+          "Airline"
+        ],
+        "row_count": 8
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ],
+          [
+            "dev235_turn2",
+            "Can you list the names of all the unique airlines that belong to those flight numbers?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE f.SourceAirport = ' AHD' ORDER BY a.Airline",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "答后补问"
+        },
+        "rows_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+        "columns": [
+          "Airline"
+        ],
+        "row_count": 8
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ],
+          [
+            "dev235_turn2",
+            "Can you list the names of all the unique airlines that belong to those flight numbers?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT a.Airline FROM airlines AS a JOIN flights AS f ON a.uid = f.Airline WHERE f.SourceAirport = ' AHD';",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev235_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb",
+        "columns": [
+          "Airline"
+        ],
+        "row_count": 8
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ],
+          [
+            "dev235_turn2",
+            "Can you list the names of all the unique airlines that belong to those flight numbers?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT a.Airline FROM airlines AS a JOIN flights AS f ON a.uid = f.Airline WHERE f.SourceAirport = ' AHD';",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "85037fab7f7ab35186733d1bd90e8e311badc3926d060c3d58286ffb95386feb",
+        "columns": [
+          "Airline"
+        ],
+        "row_count": 8
+      },
+      {
+        "user_prefix": [
+          [
+            "dev235_turn1",
+            "Can you list all the flight numbers that have a source airport value of AHD?",
+            ""
+          ],
+          [
+            "dev235_turn2",
+            "Can you list the names of all the unique airlines that belong to those flight numbers?",
+            ""
+          ]
+        ],
+        "sql": "SELECT DISTINCT a.Airline FROM flights f JOIN airlines a ON f.Airline = a.uid WHERE f.SourceAirport = ' AHD' ORDER BY a.Airline",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_answer_first_v2/state.sqlite3",
+          "实验": "先交付再补问"
+        },
+        "rows_sha256": "c150b8b375a9ee388c180ca36aff1d2891ee36bb08b68e1464e298d6472a25de",
+        "columns": [
+          "Airline"
+        ],
+        "row_count": 8
+      }
+    ]
+  },
+  "dev242_turn1": {
+    "user_prefix": [
+      [
+        "dev242_turn1",
+        "Show me continent IDs of each continent",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev242_turn1",
+            "Show me continent IDs of each continent",
+            ""
+          ]
+        ],
+        "sql": "SELECT Continent, ContId FROM continents",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "4e2d66ac813b4d890d58e01677be840af8a53fe95a21ad724e38f33d85a77242",
+        "columns": [
+          "Continent",
+          "ContId"
+        ],
+        "row_count": 5
+      }
+    ]
+  },
+  "dev248_turn1": {
+    "user_prefix": [
+      [
+        "dev248_turn1",
+        "find the total ranking point for each player and their first name",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev248_turn1",
+            "find the total ranking point for each player and their first name",
+            ""
+          ]
+        ],
+        "sql": "SELECT p.first_name, SUM(r.ranking_points) AS total_ranking_points FROM players p JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id, p.first_name",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "041f667f5e553147cfb0573b4da4eb0ba874f322d2575441c81210fce69dcf2c",
+        "columns": [
+          "first_name",
+          "total_ranking_points"
+        ],
+        "row_count": 2775
+      },
+      {
+        "user_prefix": [
+          [
+            "dev248_turn1",
+            "find the total ranking point for each player and their first name",
+            ""
+          ]
+        ],
+        "sql": "SELECT p.first_name, SUM(r.ranking_points) AS total_ranking_points FROM players p JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id, p.first_name",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/49fb929e665c/dev248_turn2复测/state.sqlite3",
+          "实验": "榜首题复测"
+        },
+        "rows_sha256": "041f667f5e553147cfb0573b4da4eb0ba874f322d2575441c81210fce69dcf2c",
+        "columns": [
+          "first_name",
+          "total_ranking_points"
+        ],
+        "row_count": 2775
+      }
+    ]
+  },
+  "dev248_turn2": {
+    "user_prefix": [
+      [
+        "dev248_turn1",
+        "find the total ranking point for each player and their first name",
+        ""
+      ],
+      [
+        "dev248_turn2",
+        "which player got first rank and their name",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev252_turn1": {
+    "user_prefix": [
+      [
+        "dev252_turn1",
+        "Could you list the average ranking for each player with their first name?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev252_turn1",
+            "Could you list the average ranking for each player with their first name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players AS p LEFT JOIN rankings AS r ON r.player_id = p.player_id AND TRIM(CAST(r.player_id AS TEXT)) <> '' GROUP BY p.player_id ORDER BY first_name, p.player_id",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 76b8dfc1e2d85f629bd2afab5c36495d"
+        },
+        "rows_sha256": "1e3b078b72243a89923482c5a6655d71255468eb4eb161b982eb3c5ff54cab63",
+        "columns": [
+          "first_name",
+          "average_ranking"
+        ],
+        "row_count": 20662
+      },
+      {
+        "user_prefix": [
+          [
+            "dev252_turn1",
+            "Could you list the average ranking for each player with their first name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT p.first_name, AVG(NULLIF(TRIM(r.ranking),'')) AS average_ranking FROM players p JOIN rankings r ON r.player_id=p.player_id AND TRIM(r.player_id)<>'' WHERE NULLIF(TRIM(r.ranking),'') IS NOT NULL GROUP BY p.player_id ORDER BY p.first_name,p.player_id",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "范围与交付复测 · dev252-1 · 缺项策略"
+        },
+        "rows_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+        "columns": [
+          "first_name",
+          "average_ranking"
+        ],
+        "row_count": 2775
+      },
+      {
+        "user_prefix": [
+          [
+            "dev252_turn1",
+            "Could you list the average ranking for each player with their first name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(NULLIF(TRIM(r.ranking),'')) AS average_ranking FROM players p JOIN rankings r ON p.player_id=r.player_id AND TRIM(r.player_id)<>'' WHERE NULLIF(TRIM(r.ranking),'') IS NOT NULL GROUP BY p.player_id ORDER BY first_name, p.player_id",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev252-1 · 缺项策略"
+        },
+        "rows_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+        "columns": [
+          "first_name",
+          "average_ranking"
+        ],
+        "row_count": 2775
+      },
+      {
+        "user_prefix": [
+          [
+            "dev252_turn1",
+            "Could you list the average ranking for each player with their first name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(r.ranking) AS average_ranking FROM players p JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' WHERE typeof(r.ranking) IN ('integer','real') GROUP BY p.player_id ORDER BY first_name, p.player_id",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev252-2 · 缺项策略"
+        },
+        "rows_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+        "columns": [
+          "first_name",
+          "average_ranking"
+        ],
+        "row_count": 2775
+      },
+      {
+        "user_prefix": [
+          [
+            "dev252_turn1",
+            "Could you list the average ranking for each player with their first name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT TRIM(p.first_name) AS first_name, AVG(NULLIF(TRIM(r.ranking),'')) AS average_ranking FROM players p JOIN rankings r ON r.player_id=p.player_id AND TRIM(r.player_id)<>'' GROUP BY p.player_id HAVING COUNT(NULLIF(TRIM(r.ranking),''))>0 ORDER BY first_name,p.player_id",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "首轮 · dev252-3 · 缺项策略"
+        },
+        "rows_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+        "columns": [
+          "first_name",
+          "average_ranking"
+        ],
+        "row_count": 2775
+      },
+      {
+        "user_prefix": [
+          [
+            "dev252_turn1",
+            "Could you list the average ranking for each player with their first name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT p.first_name, AVG(r.ranking) AS average_ranking FROM players p JOIN rankings r ON r.player_id=p.player_id AND r.player_id<>'' WHERE NULLIF(TRIM(r.ranking),'') IS NOT NULL GROUP BY p.player_id ORDER BY p.first_name,p.player_id",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev252_turn1.json",
+          "实验": "缺项与报表范围对照",
+          "条件": "遗留题核验/dev252全段 · dev252-1 · 缺项策略"
+        },
+        "rows_sha256": "bc3375cf2e47d96acc7e43cd6eed4110a59f597207885c8fbbf40188004da7b7",
+        "columns": [
+          "first_name",
+          "average_ranking"
+        ],
+        "row_count": 2775
+      },
+      {
+        "user_prefix": [
+          [
+            "dev252_turn1",
+            "Could you list the average ranking for each player with their first name?",
+            ""
+          ]
+        ],
+        "sql": "SELECT p.first_name, AVG(r.ranking) AS average_ranking FROM players p JOIN rankings r ON r.player_id = p.player_id AND r.player_id <> '' GROUP BY p.player_id",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "2b7367abcee88422a2a52dca60c6fcda9ad14f23c700933206fce801fc1eb826",
+        "columns": [
+          "first_name",
+          "average_ranking"
+        ],
+        "row_count": 2775
+      }
+    ]
+  },
+  "dev252_turn5": {
+    "user_prefix": [
+      [
+        "dev252_turn1",
+        "Could you list the average ranking for each player with their first name?",
+        ""
+      ],
+      [
+        "dev252_turn2",
+        "Could you add in their last names please?",
+        ""
+      ],
+      [
+        "dev252_turn3",
+        "For all left-handed players with hand code L, return the first and last names in separate columns.",
+        ""
+      ],
+      [
+        "dev252_turn4",
+        "Could you just show their last names, please?",
+        ""
+      ],
+      [
+        "dev252_turn5",
+        "Would you also add in their rankings?",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev255_turn1": {
+    "user_prefix": [
+      [
+        "dev255_turn1",
+        "show the stadium names without any concern",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev255_turn1",
+            "show the stadium names without any concern",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.Name FROM stadium AS s WHERE NOT EXISTS (SELECT 1 FROM concert AS c WHERE CAST(c.Stadium_ID AS INTEGER) = s.Stadium_ID)",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "0bdd62ebf7d1ff3cab44e777da1c788121ff6f32644273ebd09925b22d44bb00",
+        "columns": [
+          "Name"
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  "dev261_turn1": {
+    "user_prefix": [
+      [
+        "dev261_turn1",
+        "Could you tell me the last names of all the students who live in the state of North Carolina?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.last_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE trim(a.state_province_county)='NorthCarolina' ORDER BY s.last_name",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn1.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 1dfc22fb19b8568b99481ca5fbfb8564"
+        },
+        "rows_sha256": "b7af839f78bdfae72ceffc662a4a24d7bed6a51a8456c09c22c6b38000c89cf5",
+        "columns": [
+          "last_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.last_name FROM Students AS s JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn1.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "fe36d449fb5f9f6f7193fcc458cb46ee718866c606ced6aef23b6219ccc9beee",
+        "columns": [
+          "last_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.last_name FROM Students AS s JOIN Addresses AS a ON s.current_address_id = a.address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "fe36d449fb5f9f6f7193fcc458cb46ee718866c606ced6aef23b6219ccc9beee",
+        "columns": [
+          "last_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.last_name FROM Students AS s JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "fe36d449fb5f9f6f7193fcc458cb46ee718866c606ced6aef23b6219ccc9beee",
+        "columns": [
+          "last_name"
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  "dev261_turn2": {
+    "user_prefix": [
+      [
+        "dev261_turn1",
+        "Could you tell me the last names of all the students who live in the state of North Carolina?",
+        ""
+      ],
+      [
+        "dev261_turn2",
+        "What about their first names?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ],
+          [
+            "dev261_turn2",
+            "What about their first names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name FROM Students s JOIN Addresses a ON s.current_address_id=a.address_id WHERE trim(a.state_province_county)='NorthCarolina' ORDER BY s.last_name",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn2.json",
+          "实验": "RSI 连续对话",
+          "条件": "v3 · 1dfc22fb19b8568b99481ca5fbfb8564"
+        },
+        "rows_sha256": "3b35eefd209fdc2ee958204722bd61bf8d7b76fe16bd1853f71ef89de1e79228",
+        "columns": [
+          "first_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ],
+          [
+            "dev261_turn2",
+            "What about their first names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name FROM Students AS s JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn2.json",
+          "实验": "专项引用的存值历史对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "c55b4325c217a3017f97de3ac4a572b22a05e2909418e11b41e1c45b304b1e97",
+        "columns": [
+          "first_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ],
+          [
+            "dev261_turn2",
+            "What about their first names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name FROM Students AS s JOIN Addresses AS a ON s.current_address_id = a.address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev261_turn2.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "c55b4325c217a3017f97de3ac4a572b22a05e2909418e11b41e1c45b304b1e97",
+        "columns": [
+          "first_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ],
+          [
+            "dev261_turn2",
+            "What about their first names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name FROM Students AS s JOIN Addresses AS a ON s.current_address_id = a.address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "c55b4325c217a3017f97de3ac4a572b22a05e2909418e11b41e1c45b304b1e97",
+        "columns": [
+          "first_name"
+        ],
+        "row_count": 3
+      },
+      {
+        "user_prefix": [
+          [
+            "dev261_turn1",
+            "Could you tell me the last names of all the students who live in the state of North Carolina?",
+            ""
+          ],
+          [
+            "dev261_turn2",
+            "What about their first names?",
+            ""
+          ]
+        ],
+        "sql": "SELECT s.first_name FROM Students AS s JOIN Addresses AS a ON a.address_id = s.current_address_id WHERE a.state_province_county = 'NorthCarolina'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/2026-11-22_cosql_adaptive_values/state.sqlite3",
+          "实验": "早期查值定向"
+        },
+        "rows_sha256": "c55b4325c217a3017f97de3ac4a572b22a05e2909418e11b41e1c45b304b1e97",
+        "columns": [
+          "first_name"
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  "dev264_turn5": {
+    "user_prefix": [
+      [
+        "dev264_turn1",
+        "Which grades have the most high schoolers? List all grade numbers tied for the highest count.",
+        ""
+      ],
+      [
+        "dev264_turn2",
+        "what are the name of high schoolers in grade 9",
+        ""
+      ],
+      [
+        "dev264_turn3",
+        "what grade is tiffany",
+        ""
+      ],
+      [
+        "dev264_turn4",
+        "how many high schoolers in grade 9",
+        ""
+      ],
+      [
+        "dev264_turn5",
+        "what grade is gabriel",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev269_turn3": {
+    "user_prefix": [
+      [
+        "dev269_turn1",
+        "Hi! which countries are in europe?",
+        ""
+      ],
+      [
+        "dev269_turn2",
+        "How many car manufacturers are in each of those countries?",
+        ""
+      ],
+      [
+        "dev269_turn3",
+        "which of those has at least 3?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev269_turn1",
+            "Hi! which countries are in europe?",
+            ""
+          ],
+          [
+            "dev269_turn2",
+            "How many car manufacturers are in each of those countries?",
+            ""
+          ],
+          [
+            "dev269_turn3",
+            "which of those has at least 3?",
+            ""
+          ]
+        ],
+        "sql": "SELECT c.CountryName FROM countries c JOIN continents t ON c.Continent = t.ContId JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE t.Continent = 'europe' GROUP BY c.CountryId, c.CountryName HAVING COUNT(m.Id) >= 3 ORDER BY c.CountryName",
+        "origin": {
+          "专项": true,
+          "来源": "工程交付/rsi-data-spring-boot/harness/results/studies/dev269_turn3.json",
+          "实验": "专项引用的续问版本对照",
+          "条件": "存值版"
+        },
+        "rows_sha256": "235db92f516de408896bc344687a5cd8f71acb19b3e5792d9d26b63de1e987b8",
+        "columns": [
+          "CountryName"
+        ],
+        "row_count": 2
+      },
+      {
+        "user_prefix": [
+          [
+            "dev269_turn1",
+            "Hi! which countries are in europe?",
+            ""
+          ],
+          [
+            "dev269_turn2",
+            "How many car manufacturers are in each of those countries?",
+            ""
+          ],
+          [
+            "dev269_turn3",
+            "which of those has at least 3?",
+            ""
+          ]
+        ],
+        "sql": "SELECT c.CountryName FROM countries c JOIN continents t ON c.Continent = t.ContId JOIN car_makers m ON CAST(m.Country AS INTEGER) = c.CountryId WHERE t.Continent = 'europe' GROUP BY c.CountryId, c.CountryName HAVING COUNT(m.Id) >= 3 ORDER BY c.CountryName",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "235db92f516de408896bc344687a5cd8f71acb19b3e5792d9d26b63de1e987b8",
+        "columns": [
+          "CountryName"
+        ],
+        "row_count": 2
+      }
+    ]
+  },
+  "dev272_turn2": {
+    "user_prefix": [
+      [
+        "dev272_turn1",
+        "Which cartoon aired first?",
+        ""
+      ],
+      [
+        "dev272_turn2",
+        "What was the last cartoon to air?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev272_turn1",
+            "Which cartoon aired first?",
+            ""
+          ],
+          [
+            "dev272_turn2",
+            "What was the last cartoon to air?",
+            ""
+          ]
+        ],
+        "sql": "WITH months(m,n) AS (VALUES ('January',1),('February',2),('March',3),('April',4),('May',5),('June',6),('July',7),('August',8),('September',9),('October',10),('November',11),('December',12)), dates AS (SELECT Title, cast(substr(Original_air_date,instr(Original_air_date,',')+1) AS integer)*10000+n*100+cast(substr(Original_air_date,length(m)+1) AS integer) AS d FROM Cartoon JOIN months ON Original_air_date LIKE m||'%' WHERE instr(Original_air_date,',')>0) SELECT Title FROM dates WHERE d=(SELECT max(d) FROM dates)",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "68cb29713b55f375f7f9a7251acf5cfcdf5d8a9b685b857a27cad2f8c41c0ae3",
+        "columns": [
+          "Title"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev272_turn3": {
+    "user_prefix": [
+      [
+        "dev272_turn1",
+        "Which cartoon aired first?",
+        ""
+      ],
+      [
+        "dev272_turn2",
+        "What was the last cartoon to air?",
+        ""
+      ],
+      [
+        "dev272_turn3",
+        "What channel was it on?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev272_turn1",
+            "Which cartoon aired first?",
+            ""
+          ],
+          [
+            "dev272_turn2",
+            "What was the last cartoon to air?",
+            ""
+          ],
+          [
+            "dev272_turn3",
+            "What channel was it on?",
+            ""
+          ]
+        ],
+        "sql": "SELECT c.Channel FROM Cartoon c WHERE c.Title = 'Deep Cover for Batman!'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "c7e0753d3ab768a4c6b714115cb6198d60b50126516d65a567fef33f0ae7516e",
+        "columns": [
+          "Channel"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev272_turn4": {
+    "user_prefix": [
+      [
+        "dev272_turn1",
+        "Which cartoon aired first?",
+        ""
+      ],
+      [
+        "dev272_turn2",
+        "What was the last cartoon to air?",
+        ""
+      ],
+      [
+        "dev272_turn3",
+        "What channel was it on?",
+        ""
+      ],
+      [
+        "dev272_turn4",
+        "What is the production code?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev272_turn1",
+            "Which cartoon aired first?",
+            ""
+          ],
+          [
+            "dev272_turn2",
+            "What was the last cartoon to air?",
+            ""
+          ],
+          [
+            "dev272_turn3",
+            "What channel was it on?",
+            ""
+          ],
+          [
+            "dev272_turn4",
+            "What is the production code?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Production_code FROM Cartoon WHERE Title = 'Deep Cover for Batman!'",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "69ad39ea00a101a203122bad390828de37c849c9ba56dc1d2fb7b0bf5ae63ea9",
+        "columns": [
+          "Production_code"
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  "dev275_turn5": {
+    "user_prefix": [
+      [
+        "dev275_turn1",
+        "Hi, what is the population of the Caribbean?",
+        ""
+      ],
+      [
+        "dev275_turn2",
+        "What continents have an average life expectancy shorter than 72?",
+        ""
+      ],
+      [
+        "dev275_turn3",
+        "Can you give me the total population for each of those continents?",
+        ""
+      ],
+      [
+        "dev275_turn4",
+        "What is the average life expectancy of those continents?",
+        ""
+      ],
+      [
+        "dev275_turn5",
+        "Find the average life expectancy and total population for each continent where the average life expectancy is shorter than 72?",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev275_turn1",
+            "Hi, what is the population of the Caribbean?",
+            ""
+          ],
+          [
+            "dev275_turn2",
+            "What continents have an average life expectancy shorter than 72?",
+            ""
+          ],
+          [
+            "dev275_turn3",
+            "Can you give me the total population for each of those continents?",
+            ""
+          ],
+          [
+            "dev275_turn4",
+            "What is the average life expectancy of those continents?",
+            ""
+          ],
+          [
+            "dev275_turn5",
+            "Find the average life expectancy and total population for each continent where the average life expectancy is shorter than 72?",
+            ""
+          ]
+        ],
+        "sql": "SELECT Continent, AVG(LifeExpectancy) AS AverageLifeExpectancy, SUM(Population) AS TotalPopulation FROM country GROUP BY Continent HAVING AVG(LifeExpectancy) < 72 ORDER BY Continent",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "aac5ce9f149baf4da93fc5fc7908aabe56b544bfdc0a0e3e4fc9967d6f40f988",
+        "columns": [
+          "Continent",
+          "AverageLifeExpectancy",
+          "TotalPopulation"
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  "dev287_turn2": {
+    "user_prefix": [
+      [
+        "dev287_turn1",
+        "How many distinct professional IDs are listed in the professionals table?",
+        ""
+      ],
+      [
+        "dev287_turn2",
+        "For each professional, list the professional ID, first name and each distinct treatment type code they have performed. Keep professionals with no recorded treatments, with a blank code.",
+        ""
+      ]
+    ],
+    "candidates": []
+  },
+  "dev291_turn3": {
+    "user_prefix": [
+      [
+        "dev291_turn1",
+        "whats the average acceleration",
+        ""
+      ],
+      [
+        "dev291_turn2",
+        "whats the average horse power",
+        ""
+      ],
+      [
+        "dev291_turn3",
+        "for the cars with 4 cylinders which model has the largest horsepower",
+        ""
+      ]
+    ],
+    "candidates": [
+      {
+        "user_prefix": [
+          [
+            "dev291_turn1",
+            "whats the average acceleration",
+            ""
+          ],
+          [
+            "dev291_turn2",
+            "whats the average horse power",
+            ""
+          ],
+          [
+            "dev291_turn3",
+            "for the cars with 4 cylinders which model has the largest horsepower",
+            ""
+          ]
+        ],
+        "sql": "WITH ranked AS (SELECT Id, RANK() OVER (ORDER BY CAST(Horsepower AS REAL) DESC) AS r FROM cars_data WHERE Cylinders = 4 AND TRIM(Horsepower) GLOB '[0-9]*' AND TRIM(Horsepower) NOT GLOB '*[^0-9.]*') SELECT DISTINCT TRIM(n.Model) AS Model FROM ranked JOIN car_names n ON n.MakeId = ranked.Id WHERE r = 1",
+        "origin": {
+          "专项": false,
+          "来源": "cosql/reports/formal/f393cf65cd7c/adaptive_ask_first_full/state.sqlite3",
+          "实验": "11-25 全量基线"
+        },
+        "rows_sha256": "983fe3f6212a0e7cdb14c96a342633f6c8470149e3bfc77fb6dfea8a9766e704",
+        "columns": [
+          "Model"
+        ],
+        "row_count": 2
+      }
+    ]
+  }
+}
